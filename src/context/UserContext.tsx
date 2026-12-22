@@ -8,6 +8,8 @@ import {
   type OnboardingResumePayload,
 } from '../utils/onboardingResumeStorage';
 import { useOnboardingStore } from '../../store/onboardingStore';
+import { usePathStore, THIRTY_DAY_PATH_STORAGE_KEY } from '../../store/pathStore';
+import { DAILY_BLUEPRINT_DATA_KEY, LAST_FETCHED_DATE_KEY } from '../utils/dailyBlueprintStorage';
 
 // Define the shape of UserProfile
 export interface UserProfile {
@@ -147,13 +149,28 @@ export const UserProvider = ({ children }: { children: ReactNode }) => {
 
   const clearUserData = useCallback(async () => {
     try {
+      const allKeys = await AsyncStorage.getAllKeys();
+      const dynamic = allKeys.filter(
+        (k) => k.startsWith('daily_action_guide_') || k.startsWith('daily_oracle_v1'),
+      );
       await AsyncStorage.multiRemove([
         'userProfile',
         'numerologyResults',
+        DAILY_BLUEPRINT_DATA_KEY,
+        LAST_FETCHED_DATE_KEY,
         'user_language',
         ONBOARDING_RESUME_FLAG_KEY,
         ONBOARDING_RESUME_PAYLOAD_KEY,
+        'oracle_history',
+        'profile_notifications_enabled',
+        'home_walkthrough_v2',
+        'notification_first_home_prompt_v1',
+        'vault_connections',
+        'rc_is_pro_cached',
+        THIRTY_DAY_PATH_STORAGE_KEY,
+        ...dynamic,
       ]);
+      usePathStore.getState().resetPath();
       setUserProfile(null);
       setNumerologyResults(null);
       setOnboardingResume({ active: false, payload: null });

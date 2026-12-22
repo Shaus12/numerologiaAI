@@ -1,0 +1,1512 @@
+{
+  "career": {
+    "1": {
+      "day": 1,
+      "stage": "clarity",
+      "titleKey": "path_career_d1_title",
+      "intentKey": "path_career_d1_intent",
+      "title": "Name it",
+      "intent": "Write one sentence describing what you actually want to change about your work.",
+      "isReviewDay": false,
+      "checkInQuestion": "How clear are you about your next move?"
+    },
+    "2": {
+      "day": 2,
+      "stage": "clarity",
+      "titleKey": "path_career_d2_title",
+      "intentKey": "path_career_d2_intent",
+      "title": "Where it goes",
+      "intent": "List where your working hours actually went last week.",
+      "isReviewDay": false,
+      "checkInQuestion": "How clear are you about your next move?"
+    },
+    "3": {
+      "day": 3,
+      "stage": "clarity",
+      "titleKey": "path_career_d3_title",
+      "intentKey": "path_career_d3_intent",
+      "title": "The drain list",
+      "intent": "Name three things at work that empty you.",
+      "isReviewDay": false,
+      "checkInQuestion": "How clear are you about your next move?"
+    },
+    "4": {
+      "day": 4,
+      "stage": "clarity",
+      "titleKey": "path_career_d4_title",
+      "intentKey": "path_career_d4_intent",
+      "title": "The charge list",
+      "intent": "Name three things that give you energy.",
+      "isReviewDay": false,
+      "checkInQuestion": "How clear are you about your next move?"
+    },
+    "5": {
+      "day": 5,
+      "stage": "clarity",
+      "titleKey": "path_career_d5_title",
+      "intentKey": "path_career_d5_intent",
+      "title": "The number",
+      "intent": "Write what you earn now, and the number that would change how you feel.",
+      "isReviewDay": false,
+      "checkInQuestion": "How clear are you about your next move?"
+    },
+    "6": {
+      "day": 6,
+      "stage": "clarity",
+      "titleKey": "path_career_d6_title",
+      "intentKey": "path_career_d6_intent",
+      "title": "Who decides",
+      "intent": "Name who actually controls the thing you want to change.",
+      "isReviewDay": false,
+      "checkInQuestion": "How clear are you about your next move?"
+    },
+    "7": {
+      "day": 7,
+      "stage": "clarity",
+      "titleKey": "path_career_d7_title",
+      "intentKey": "path_career_d7_intent",
+      "title": "Week review",
+      "intent": "Read your six answers. Which one surprised you?",
+      "isReviewDay": true,
+      "checkInQuestion": "How clear are you about your next move?"
+    },
+    "8": {
+      "day": 8,
+      "stage": "release",
+      "titleKey": "path_career_d8_title",
+      "intentKey": "path_career_d8_intent",
+      "title": "The story",
+      "intent": "Write the reason you give people for why you haven't moved.",
+      "isReviewDay": false,
+      "checkInQuestion": "How clear are you about your next move?"
+    },
+    "9": {
+      "day": 9,
+      "stage": "release",
+      "titleKey": "path_career_d9_title",
+      "intentKey": "path_career_d9_intent",
+      "title": "Test it",
+      "intent": "Write one piece of evidence that the reason isn't fully true.",
+      "isReviewDay": false,
+      "checkInQuestion": "How clear are you about your next move?"
+    },
+    "10": {
+      "day": 10,
+      "stage": "release",
+      "titleKey": "path_career_d10_title",
+      "intentKey": "path_career_d10_intent",
+      "title": "Permission",
+      "intent": "Name who you're waiting for permission from.",
+      "isReviewDay": false,
+      "checkInQuestion": "How clear are you about your next move?"
+    },
+    "11": {
+      "day": 11,
+      "stage": "release",
+      "titleKey": "path_career_d11_title",
+      "intentKey": "path_career_d11_intent",
+      "title": "Sunk cost",
+      "intent": "Write what you'd be \"wasting\" if you changed, and what it's actually worth today.",
+      "isReviewDay": false,
+      "checkInQuestion": "How clear are you about your next move?"
+    },
+    "12": {
+      "day": 12,
+      "stage": "release",
+      "titleKey": "path_career_d12_title",
+      "intentKey": "path_career_d12_intent",
+      "title": "Worst case",
+      "intent": "Describe it in full. Then write what you'd do the day after.",
+      "isReviewDay": false,
+      "checkInQuestion": "How clear are you about your next move?"
+    },
+    "13": {
+      "day": 13,
+      "stage": "release",
+      "titleKey": "path_career_d13_title",
+      "intentKey": "path_career_d13_intent",
+      "title": "Drop one",
+      "intent": "Take one item off your drain list and decide how you stop doing it.",
+      "isReviewDay": false,
+      "checkInQuestion": "How clear are you about your next move?"
+    },
+    "14": {
+      "day": 14,
+      "stage": "release",
+      "titleKey": "path_career_d14_title",
+      "intentKey": "path_career_d14_intent",
+      "title": "Week review",
+      "intent": "What are you no longer carrying?",
+      "isReviewDay": true,
+      "checkInQuestion": "How clear are you about your next move?"
+    },
+    "15": {
+      "day": 15,
+      "stage": "action",
+      "titleKey": "path_career_d15_title",
+      "intentKey": "path_career_d15_intent",
+      "title": "The smallest move",
+      "intent": "Name the one action that would make this real, small enough to do this week.",
+      "isReviewDay": false,
+      "checkInQuestion": "How clear are you about your next move?"
+    },
+    "16": {
+      "day": 16,
+      "stage": "action",
+      "titleKey": "path_career_d16_title",
+      "intentKey": "path_career_d16_intent",
+      "title": "Do it",
+      "intent": "Take that action today, in your peak hour.",
+      "isReviewDay": false,
+      "checkInQuestion": "How clear are you about your next move?"
+    },
+    "17": {
+      "day": 17,
+      "stage": "action",
+      "titleKey": "path_career_d17_title",
+      "intentKey": "path_career_d17_intent",
+      "title": "Say it out loud",
+      "intent": "Tell one person what you're working toward.",
+      "isReviewDay": false,
+      "checkInQuestion": "How clear are you about your next move?"
+    },
+    "18": {
+      "day": 18,
+      "stage": "action",
+      "titleKey": "path_career_d18_title",
+      "intentKey": "path_career_d18_intent",
+      "title": "Ask",
+      "intent": "Send one message to someone who's already done what you want to do.",
+      "isReviewDay": false,
+      "checkInQuestion": "How clear are you about your next move?"
+    },
+    "19": {
+      "day": 19,
+      "stage": "action",
+      "titleKey": "path_career_d19_title",
+      "intentKey": "path_career_d19_intent",
+      "title": "Price it",
+      "intent": "Write what your work is worth, and where that number came from.",
+      "isReviewDay": false,
+      "checkInQuestion": "How clear are you about your next move?"
+    },
+    "20": {
+      "day": 20,
+      "stage": "action",
+      "titleKey": "path_career_d20_title",
+      "intentKey": "path_career_d20_intent",
+      "title": "Draft the ask",
+      "intent": "Write the exact sentence you'd use to ask for it.",
+      "isReviewDay": false,
+      "checkInQuestion": "How clear are you about your next move?"
+    },
+    "21": {
+      "day": 21,
+      "stage": "action",
+      "titleKey": "path_career_d21_title",
+      "intentKey": "path_career_d21_intent",
+      "title": "Week review",
+      "intent": "What actually moved?",
+      "isReviewDay": true,
+      "checkInQuestion": "How clear are you about your next move?"
+    },
+    "22": {
+      "day": 22,
+      "stage": "integration",
+      "titleKey": "path_career_d22_title",
+      "intentKey": "path_career_d22_intent",
+      "title": "What worked",
+      "intent": "Which action created the most movement?",
+      "isReviewDay": false,
+      "checkInQuestion": "How clear are you about your next move?"
+    },
+    "23": {
+      "day": 23,
+      "stage": "integration",
+      "titleKey": "path_career_d23_title",
+      "intentKey": "path_career_d23_intent",
+      "title": "Build the slot",
+      "intent": "Pick the hour each week you'll keep for this.",
+      "isReviewDay": false,
+      "checkInQuestion": "How clear are you about your next move?"
+    },
+    "24": {
+      "day": 24,
+      "stage": "integration",
+      "titleKey": "path_career_d24_title",
+      "intentKey": "path_career_d24_intent",
+      "title": "Next 30 days",
+      "intent": "Write the one goal for next month.",
+      "isReviewDay": false,
+      "checkInQuestion": "How clear are you about your next move?"
+    },
+    "25": {
+      "day": 25,
+      "stage": "integration",
+      "titleKey": "path_career_d25_title",
+      "intentKey": "path_career_d25_intent",
+      "title": "Guard it",
+      "intent": "Name what will try to take that hour back.",
+      "isReviewDay": false,
+      "checkInQuestion": "How clear are you about your next move?"
+    },
+    "26": {
+      "day": 26,
+      "stage": "integration",
+      "titleKey": "path_career_d26_title",
+      "intentKey": "path_career_d26_intent",
+      "title": "Your people",
+      "intent": "List three people to keep close for this.",
+      "isReviewDay": false,
+      "checkInQuestion": "How clear are you about your next move?"
+    },
+    "27": {
+      "day": 27,
+      "stage": "integration",
+      "titleKey": "path_career_d27_title",
+      "intentKey": "path_career_d27_intent",
+      "title": "The signal",
+      "intent": "Decide how you'll know it's working.",
+      "isReviewDay": false,
+      "checkInQuestion": "How clear are you about your next move?"
+    },
+    "28": {
+      "day": 28,
+      "stage": "integration",
+      "titleKey": "path_career_d28_title",
+      "intentKey": "path_career_d28_intent",
+      "title": "Report back",
+      "intent": "Tell the person from Day 17 what changed.",
+      "isReviewDay": false,
+      "checkInQuestion": "How clear are you about your next move?"
+    },
+    "29": {
+      "day": 29,
+      "stage": "integration",
+      "titleKey": "path_career_d29_title",
+      "intentKey": "path_career_d29_intent",
+      "title": "Reread Day 1",
+      "intent": "Compare your answer then and now.",
+      "isReviewDay": false,
+      "checkInQuestion": "How clear are you about your next move?"
+    },
+    "30": {
+      "day": 30,
+      "stage": "integration",
+      "titleKey": "path_career_d30_title",
+      "intentKey": "path_career_d30_intent",
+      "title": "Close the cycle",
+      "intent": "Write the sentence you'd tell yourself on Day 1.",
+      "isReviewDay": false,
+      "checkInQuestion": "How clear are you about your next move?"
+    }
+  },
+  "love_single": {
+    "1": {
+      "day": 1,
+      "stage": "clarity",
+      "titleKey": "path_love_single_d1_title",
+      "intentKey": "path_love_single_d1_intent",
+      "title": "The pattern",
+      "intent": "Name the type you keep choosing.",
+      "isReviewDay": false,
+      "checkInQuestion": "How open did you feel today?"
+    },
+    "2": {
+      "day": 2,
+      "stage": "clarity",
+      "titleKey": "path_love_single_d2_title",
+      "intentKey": "path_love_single_d2_intent",
+      "title": "Needs, not wants",
+      "intent": "Write five things you actually need from a partner.",
+      "isReviewDay": false,
+      "checkInQuestion": "How open did you feel today?"
+    },
+    "3": {
+      "day": 3,
+      "stage": "clarity",
+      "titleKey": "path_love_single_d3_title",
+      "intentKey": "path_love_single_d3_intent",
+      "title": "The cost",
+      "intent": "What has the pattern cost you so far?",
+      "isReviewDay": false,
+      "checkInQuestion": "How open did you feel today?"
+    },
+    "4": {
+      "day": 4,
+      "stage": "clarity",
+      "titleKey": "path_love_single_d4_title",
+      "intentKey": "path_love_single_d4_intent",
+      "title": "Your availability",
+      "intent": "How many hours a week are you genuinely available for someone?",
+      "isReviewDay": false,
+      "checkInQuestion": "How open did you feel today?"
+    },
+    "5": {
+      "day": 5,
+      "stage": "clarity",
+      "titleKey": "path_love_single_d5_title",
+      "intentKey": "path_love_single_d5_intent",
+      "title": "The story",
+      "intent": "Write how you describe your love life to friends.",
+      "isReviewDay": false,
+      "checkInQuestion": "How open did you feel today?"
+    },
+    "6": {
+      "day": 6,
+      "stage": "clarity",
+      "titleKey": "path_love_single_d6_title",
+      "intentKey": "path_love_single_d6_intent",
+      "title": "What you bring",
+      "intent": "Three things you offer someone.",
+      "isReviewDay": false,
+      "checkInQuestion": "How open did you feel today?"
+    },
+    "7": {
+      "day": 7,
+      "stage": "clarity",
+      "titleKey": "path_love_single_d7_title",
+      "intentKey": "path_love_single_d7_intent",
+      "title": "Week review",
+      "intent": "Which answer was hardest to write?",
+      "isReviewDay": true,
+      "checkInQuestion": "How open did you feel today?"
+    },
+    "8": {
+      "day": 8,
+      "stage": "release",
+      "titleKey": "path_love_single_d8_title",
+      "intentKey": "path_love_single_d8_intent",
+      "title": "Still carrying",
+      "intent": "Write what you haven't put down from the last one.",
+      "isReviewDay": false,
+      "checkInQuestion": "How open did you feel today?"
+    },
+    "9": {
+      "day": 9,
+      "stage": "release",
+      "titleKey": "path_love_single_d9_title",
+      "intentKey": "path_love_single_d9_intent",
+      "title": "Unsent",
+      "intent": "Write the message you'd send them. Don't send it.",
+      "isReviewDay": false,
+      "checkInQuestion": "How open did you feel today?"
+    },
+    "10": {
+      "day": 10,
+      "stage": "release",
+      "titleKey": "path_love_single_d10_title",
+      "intentKey": "path_love_single_d10_intent",
+      "title": "The fear",
+      "intent": "Name what you're actually afraid of finding.",
+      "isReviewDay": false,
+      "checkInQuestion": "How open did you feel today?"
+    },
+    "11": {
+      "day": 11,
+      "stage": "release",
+      "titleKey": "path_love_single_d11_title",
+      "intentKey": "path_love_single_d11_intent",
+      "title": "The excuse",
+      "intent": "Write the reason you give for not dating right now.",
+      "isReviewDay": false,
+      "checkInQuestion": "How open did you feel today?"
+    },
+    "12": {
+      "day": 12,
+      "stage": "release",
+      "titleKey": "path_love_single_d12_title",
+      "intentKey": "path_love_single_d12_intent",
+      "title": "Standards or armor",
+      "intent": "Take your Day 2 list and mark which items are needs and which are armor.",
+      "isReviewDay": false,
+      "checkInQuestion": "How open did you feel today?"
+    },
+    "13": {
+      "day": 13,
+      "stage": "release",
+      "titleKey": "path_love_single_d13_title",
+      "intentKey": "path_love_single_d13_intent",
+      "title": "Let one go",
+      "intent": "Cross off one item that's armor.",
+      "isReviewDay": false,
+      "checkInQuestion": "How open did you feel today?"
+    },
+    "14": {
+      "day": 14,
+      "stage": "release",
+      "titleKey": "path_love_single_d14_title",
+      "intentKey": "path_love_single_d14_intent",
+      "title": "Week review",
+      "intent": "What feels lighter?",
+      "isReviewDay": true,
+      "checkInQuestion": "How open did you feel today?"
+    },
+    "15": {
+      "day": 15,
+      "stage": "action",
+      "titleKey": "path_love_single_d15_title",
+      "intentKey": "path_love_single_d15_intent",
+      "title": "Be seen",
+      "intent": "Update one photo or line that shows who you actually are.",
+      "isReviewDay": false,
+      "checkInQuestion": "How open did you feel today?"
+    },
+    "16": {
+      "day": 16,
+      "stage": "action",
+      "titleKey": "path_love_single_d16_title",
+      "intentKey": "path_love_single_d16_intent",
+      "title": "Reach out",
+      "intent": "Start one conversation with someone new.",
+      "isReviewDay": false,
+      "checkInQuestion": "How open did you feel today?"
+    },
+    "17": {
+      "day": 17,
+      "stage": "action",
+      "titleKey": "path_love_single_d17_title",
+      "intentKey": "path_love_single_d17_intent",
+      "title": "The true thing",
+      "intent": "In a conversation, say one honest thing you'd normally soften.",
+      "isReviewDay": false,
+      "checkInQuestion": "How open did you feel today?"
+    },
+    "18": {
+      "day": 18,
+      "stage": "action",
+      "titleKey": "path_love_single_d18_title",
+      "intentKey": "path_love_single_d18_intent",
+      "title": "Be in the room",
+      "intent": "Put yourself somewhere with people this week.",
+      "isReviewDay": false,
+      "checkInQuestion": "How open did you feel today?"
+    },
+    "19": {
+      "day": 19,
+      "stage": "action",
+      "titleKey": "path_love_single_d19_title",
+      "intentKey": "path_love_single_d19_intent",
+      "title": "The no",
+      "intent": "Decline one thing that doesn't match your Day 2 list.",
+      "isReviewDay": false,
+      "checkInQuestion": "How open did you feel today?"
+    },
+    "20": {
+      "day": 20,
+      "stage": "action",
+      "titleKey": "path_love_single_d20_title",
+      "intentKey": "path_love_single_d20_intent",
+      "title": "Ask a friend",
+      "intent": "Ask what they see in you that you don't.",
+      "isReviewDay": false,
+      "checkInQuestion": "How open did you feel today?"
+    },
+    "21": {
+      "day": 21,
+      "stage": "action",
+      "titleKey": "path_love_single_d21_title",
+      "intentKey": "path_love_single_d21_intent",
+      "title": "Week review",
+      "intent": "What felt different?",
+      "isReviewDay": true,
+      "checkInQuestion": "How open did you feel today?"
+    },
+    "22": {
+      "day": 22,
+      "stage": "integration",
+      "titleKey": "path_love_single_d22_title",
+      "intentKey": "path_love_single_d22_intent",
+      "title": "What worked",
+      "intent": "Which move brought you closest to someone?",
+      "isReviewDay": false,
+      "checkInQuestion": "How open did you feel today?"
+    },
+    "23": {
+      "day": 23,
+      "stage": "integration",
+      "titleKey": "path_love_single_d23_title",
+      "intentKey": "path_love_single_d23_intent",
+      "title": "The rhythm",
+      "intent": "Decide how often you'll do that.",
+      "isReviewDay": false,
+      "checkInQuestion": "How open did you feel today?"
+    },
+    "24": {
+      "day": 24,
+      "stage": "integration",
+      "titleKey": "path_love_single_d24_title",
+      "intentKey": "path_love_single_d24_intent",
+      "title": "Non-negotiables",
+      "intent": "Write the three you won't trade.",
+      "isReviewDay": false,
+      "checkInQuestion": "How open did you feel today?"
+    },
+    "25": {
+      "day": 25,
+      "stage": "integration",
+      "titleKey": "path_love_single_d25_title",
+      "intentKey": "path_love_single_d25_intent",
+      "title": "The early sign",
+      "intent": "Name the red flag you'll act on next time.",
+      "isReviewDay": false,
+      "checkInQuestion": "How open did you feel today?"
+    },
+    "26": {
+      "day": 26,
+      "stage": "integration",
+      "titleKey": "path_love_single_d26_title",
+      "intentKey": "path_love_single_d26_intent",
+      "title": "Your people",
+      "intent": "Who do you call when it goes wrong?",
+      "isReviewDay": false,
+      "checkInQuestion": "How open did you feel today?"
+    },
+    "27": {
+      "day": 27,
+      "stage": "integration",
+      "titleKey": "path_love_single_d27_title",
+      "intentKey": "path_love_single_d27_intent",
+      "title": "Be kind",
+      "intent": "Write what you'd tell a friend in your position.",
+      "isReviewDay": false,
+      "checkInQuestion": "How open did you feel today?"
+    },
+    "28": {
+      "day": 28,
+      "stage": "integration",
+      "titleKey": "path_love_single_d28_title",
+      "intentKey": "path_love_single_d28_intent",
+      "title": "Next 30 days",
+      "intent": "One thing you'll do differently.",
+      "isReviewDay": false,
+      "checkInQuestion": "How open did you feel today?"
+    },
+    "29": {
+      "day": 29,
+      "stage": "integration",
+      "titleKey": "path_love_single_d29_title",
+      "intentKey": "path_love_single_d29_intent",
+      "title": "Reread Day 1",
+      "intent": "Has the pattern changed?",
+      "isReviewDay": false,
+      "checkInQuestion": "How open did you feel today?"
+    },
+    "30": {
+      "day": 30,
+      "stage": "integration",
+      "titleKey": "path_love_single_d30_title",
+      "intentKey": "path_love_single_d30_intent",
+      "title": "Close the cycle",
+      "intent": "Write who you're becoming.",
+      "isReviewDay": false,
+      "checkInQuestion": "How open did you feel today?"
+    }
+  },
+  "love_rel": {
+    "1": {
+      "day": 1,
+      "stage": "clarity",
+      "titleKey": "path_love_rel_d1_title",
+      "intentKey": "path_love_rel_d1_intent",
+      "title": "The gap",
+      "intent": "Name what's missing between you.",
+      "isReviewDay": false,
+      "checkInQuestion": "How close did you feel to them today?"
+    },
+    "2": {
+      "day": 2,
+      "stage": "clarity",
+      "titleKey": "path_love_rel_d2_title",
+      "intentKey": "path_love_rel_d2_intent",
+      "title": "The good",
+      "intent": "Write three things that still work.",
+      "isReviewDay": false,
+      "checkInQuestion": "How close did you feel to them today?"
+    },
+    "3": {
+      "day": 3,
+      "stage": "clarity",
+      "titleKey": "path_love_rel_d3_title",
+      "intentKey": "path_love_rel_d3_intent",
+      "title": "The loop",
+      "intent": "Describe the argument you keep having.",
+      "isReviewDay": false,
+      "checkInQuestion": "How close did you feel to them today?"
+    },
+    "4": {
+      "day": 4,
+      "stage": "clarity",
+      "titleKey": "path_love_rel_d4_title",
+      "intentKey": "path_love_rel_d4_intent",
+      "title": "Your part",
+      "intent": "Write your role in that loop.",
+      "isReviewDay": false,
+      "checkInQuestion": "How close did you feel to them today?"
+    },
+    "5": {
+      "day": 5,
+      "stage": "clarity",
+      "titleKey": "path_love_rel_d5_title",
+      "intentKey": "path_love_rel_d5_intent",
+      "title": "Their world",
+      "intent": "Write what you think they're carrying right now.",
+      "isReviewDay": false,
+      "checkInQuestion": "How close did you feel to them today?"
+    },
+    "6": {
+      "day": 6,
+      "stage": "clarity",
+      "titleKey": "path_love_rel_d6_title",
+      "intentKey": "path_love_rel_d6_intent",
+      "title": "Last time",
+      "intent": "When did you last feel close? What was happening?",
+      "isReviewDay": false,
+      "checkInQuestion": "How close did you feel to them today?"
+    },
+    "7": {
+      "day": 7,
+      "stage": "clarity",
+      "titleKey": "path_love_rel_d7_title",
+      "intentKey": "path_love_rel_d7_intent",
+      "title": "Week review",
+      "intent": "Which of your answers would surprise them?",
+      "isReviewDay": true,
+      "checkInQuestion": "How close did you feel to them today?"
+    },
+    "8": {
+      "day": 8,
+      "stage": "release",
+      "titleKey": "path_love_rel_d8_title",
+      "intentKey": "path_love_rel_d8_intent",
+      "title": "The grudge",
+      "intent": "Write what you haven't forgiven.",
+      "isReviewDay": false,
+      "checkInQuestion": "How close did you feel to them today?"
+    },
+    "9": {
+      "day": 9,
+      "stage": "release",
+      "titleKey": "path_love_rel_d9_title",
+      "intentKey": "path_love_rel_d9_intent",
+      "title": "Old or new",
+      "intent": "Decide whether it's about now, or about something older.",
+      "isReviewDay": false,
+      "checkInQuestion": "How close did you feel to them today?"
+    },
+    "10": {
+      "day": 10,
+      "stage": "release",
+      "titleKey": "path_love_rel_d10_title",
+      "intentKey": "path_love_rel_d10_intent",
+      "title": "The scoreboard",
+      "intent": "List what you've been keeping score of.",
+      "isReviewDay": false,
+      "checkInQuestion": "How close did you feel to them today?"
+    },
+    "11": {
+      "day": 11,
+      "stage": "release",
+      "titleKey": "path_love_rel_d11_title",
+      "intentKey": "path_love_rel_d11_intent",
+      "title": "Drop one",
+      "intent": "Take one thing off the scoreboard.",
+      "isReviewDay": false,
+      "checkInQuestion": "How close did you feel to them today?"
+    },
+    "12": {
+      "day": 12,
+      "stage": "release",
+      "titleKey": "path_love_rel_d12_title",
+      "intentKey": "path_love_rel_d12_intent",
+      "title": "The assumption",
+      "intent": "Name one thing you assume about them that you've never checked.",
+      "isReviewDay": false,
+      "checkInQuestion": "How close did you feel to them today?"
+    },
+    "13": {
+      "day": 13,
+      "stage": "release",
+      "titleKey": "path_love_rel_d13_title",
+      "intentKey": "path_love_rel_d13_intent",
+      "title": "Ask it",
+      "intent": "Ask them the question instead of assuming.",
+      "isReviewDay": false,
+      "checkInQuestion": "How close did you feel to them today?"
+    },
+    "14": {
+      "day": 14,
+      "stage": "release",
+      "titleKey": "path_love_rel_d14_title",
+      "intentKey": "path_love_rel_d14_intent",
+      "title": "Week review",
+      "intent": "What did they say?",
+      "isReviewDay": true,
+      "checkInQuestion": "How close did you feel to them today?"
+    },
+    "15": {
+      "day": 15,
+      "stage": "action",
+      "titleKey": "path_love_rel_d15_title",
+      "intentKey": "path_love_rel_d15_intent",
+      "title": "Say the real thing",
+      "intent": "Tell them one thing from week 1.",
+      "isReviewDay": false,
+      "checkInQuestion": "How close did you feel to them today?"
+    },
+    "16": {
+      "day": 16,
+      "stage": "action",
+      "titleKey": "path_love_rel_d16_title",
+      "intentKey": "path_love_rel_d16_intent",
+      "title": "Change your move",
+      "intent": "Next time the loop starts, do the opposite of your usual.",
+      "isReviewDay": false,
+      "checkInQuestion": "How close did you feel to them today?"
+    },
+    "17": {
+      "day": 17,
+      "stage": "action",
+      "titleKey": "path_love_rel_d17_title",
+      "intentKey": "path_love_rel_d17_intent",
+      "title": "Ask what they need",
+      "intent": "Then just listen.",
+      "isReviewDay": false,
+      "checkInQuestion": "How close did you feel to them today?"
+    },
+    "18": {
+      "day": 18,
+      "stage": "action",
+      "titleKey": "path_love_rel_d18_title",
+      "intentKey": "path_love_rel_d18_intent",
+      "title": "Give one",
+      "intent": "Do the thing they've asked for more than once.",
+      "isReviewDay": false,
+      "checkInQuestion": "How close did you feel to them today?"
+    },
+    "19": {
+      "day": 19,
+      "stage": "action",
+      "titleKey": "path_love_rel_d19_title",
+      "intentKey": "path_love_rel_d19_intent",
+      "title": "Time",
+      "intent": "Put one hour with them in the calendar this week.",
+      "isReviewDay": false,
+      "checkInQuestion": "How close did you feel to them today?"
+    },
+    "20": {
+      "day": 20,
+      "stage": "action",
+      "titleKey": "path_love_rel_d20_title",
+      "intentKey": "path_love_rel_d20_intent",
+      "title": "Out loud",
+      "intent": "Tell them one specific thing you noticed and appreciated.",
+      "isReviewDay": false,
+      "checkInQuestion": "How close did you feel to them today?"
+    },
+    "21": {
+      "day": 21,
+      "stage": "action",
+      "titleKey": "path_love_rel_d21_title",
+      "intentKey": "path_love_rel_d21_intent",
+      "title": "Week review",
+      "intent": "What shifted?",
+      "isReviewDay": true,
+      "checkInQuestion": "How close did you feel to them today?"
+    },
+    "22": {
+      "day": 22,
+      "stage": "integration",
+      "titleKey": "path_love_rel_d22_title",
+      "intentKey": "path_love_rel_d22_intent",
+      "title": "What worked",
+      "intent": "Which move landed?",
+      "isReviewDay": false,
+      "checkInQuestion": "How close did you feel to them today?"
+    },
+    "23": {
+      "day": 23,
+      "stage": "integration",
+      "titleKey": "path_love_rel_d23_title",
+      "intentKey": "path_love_rel_d23_intent",
+      "title": "The ritual",
+      "intent": "Pick one thing you'll keep doing weekly.",
+      "isReviewDay": false,
+      "checkInQuestion": "How close did you feel to them today?"
+    },
+    "24": {
+      "day": 24,
+      "stage": "integration",
+      "titleKey": "path_love_rel_d24_title",
+      "intentKey": "path_love_rel_d24_intent",
+      "title": "The signal",
+      "intent": "Agree on how you'll flag it when the loop starts.",
+      "isReviewDay": false,
+      "checkInQuestion": "How close did you feel to them today?"
+    },
+    "25": {
+      "day": 25,
+      "stage": "integration",
+      "titleKey": "path_love_rel_d25_title",
+      "intentKey": "path_love_rel_d25_intent",
+      "title": "The repair",
+      "intent": "Decide how you come back after a fight.",
+      "isReviewDay": false,
+      "checkInQuestion": "How close did you feel to them today?"
+    },
+    "26": {
+      "day": 26,
+      "stage": "integration",
+      "titleKey": "path_love_rel_d26_title",
+      "intentKey": "path_love_rel_d26_intent",
+      "title": "Your limit",
+      "intent": "Name what you won't accept long-term.",
+      "isReviewDay": false,
+      "checkInQuestion": "How close did you feel to them today?"
+    },
+    "27": {
+      "day": 27,
+      "stage": "integration",
+      "titleKey": "path_love_rel_d27_title",
+      "intentKey": "path_love_rel_d27_intent",
+      "title": "The honest check",
+      "intent": "Is this getting better, or are you managing it?",
+      "isReviewDay": false,
+      "checkInQuestion": "How close did you feel to them today?"
+    },
+    "28": {
+      "day": 28,
+      "stage": "integration",
+      "titleKey": "path_love_rel_d28_title",
+      "intentKey": "path_love_rel_d28_intent",
+      "title": "Next 30 days",
+      "intent": "One thing to keep building.",
+      "isReviewDay": false,
+      "checkInQuestion": "How close did you feel to them today?"
+    },
+    "29": {
+      "day": 29,
+      "stage": "integration",
+      "titleKey": "path_love_rel_d29_title",
+      "intentKey": "path_love_rel_d29_intent",
+      "title": "Reread Day 1",
+      "intent": "Has the gap changed?",
+      "isReviewDay": false,
+      "checkInQuestion": "How close did you feel to them today?"
+    },
+    "30": {
+      "day": 30,
+      "stage": "integration",
+      "titleKey": "path_love_rel_d30_title",
+      "intentKey": "path_love_rel_d30_intent",
+      "title": "Close the cycle",
+      "intent": "Write what you want this to look like in a year.",
+      "isReviewDay": false,
+      "checkInQuestion": "How close did you feel to them today?"
+    }
+  },
+  "growth": {
+    "1": {
+      "day": 1,
+      "stage": "clarity",
+      "titleKey": "path_growth_d1_title",
+      "intentKey": "path_growth_d1_intent",
+      "title": "The sentence",
+      "intent": "Write what you want to be different in 30 days.",
+      "isReviewDay": false,
+      "checkInQuestion": "How much did you act like the person you want to be?"
+    },
+    "2": {
+      "day": 2,
+      "stage": "clarity",
+      "titleKey": "path_growth_d2_title",
+      "intentKey": "path_growth_d2_intent",
+      "title": "Your day",
+      "intent": "Map where your hours actually go.",
+      "isReviewDay": false,
+      "checkInQuestion": "How much did you act like the person you want to be?"
+    },
+    "3": {
+      "day": 3,
+      "stage": "clarity",
+      "titleKey": "path_growth_d3_title",
+      "intentKey": "path_growth_d3_intent",
+      "title": "The pull",
+      "intent": "What do you reach for when you're avoiding something?",
+      "isReviewDay": false,
+      "checkInQuestion": "How much did you act like the person you want to be?"
+    },
+    "4": {
+      "day": 4,
+      "stage": "clarity",
+      "titleKey": "path_growth_d4_title",
+      "intentKey": "path_growth_d4_intent",
+      "title": "The voice",
+      "intent": "Write what you say to yourself when you fail.",
+      "isReviewDay": false,
+      "checkInQuestion": "How much did you act like the person you want to be?"
+    },
+    "5": {
+      "day": 5,
+      "stage": "clarity",
+      "titleKey": "path_growth_d5_title",
+      "intentKey": "path_growth_d5_intent",
+      "title": "Your evidence",
+      "intent": "Three times you did something hard.",
+      "isReviewDay": false,
+      "checkInQuestion": "How much did you act like the person you want to be?"
+    },
+    "6": {
+      "day": 6,
+      "stage": "clarity",
+      "titleKey": "path_growth_d6_title",
+      "intentKey": "path_growth_d6_intent",
+      "title": "The unspoken want",
+      "intent": "What do you want that you don't say out loud?",
+      "isReviewDay": false,
+      "checkInQuestion": "How much did you act like the person you want to be?"
+    },
+    "7": {
+      "day": 7,
+      "stage": "clarity",
+      "titleKey": "path_growth_d7_title",
+      "intentKey": "path_growth_d7_intent",
+      "title": "Week review",
+      "intent": "What pattern showed up?",
+      "isReviewDay": true,
+      "checkInQuestion": "How much did you act like the person you want to be?"
+    },
+    "8": {
+      "day": 8,
+      "stage": "release",
+      "titleKey": "path_growth_d8_title",
+      "intentKey": "path_growth_d8_intent",
+      "title": "The label",
+      "intent": "Write the label you've given yourself.",
+      "isReviewDay": false,
+      "checkInQuestion": "How much did you act like the person you want to be?"
+    },
+    "9": {
+      "day": 9,
+      "stage": "release",
+      "titleKey": "path_growth_d9_title",
+      "intentKey": "path_growth_d9_intent",
+      "title": "Where it came from",
+      "intent": "Who said it first?",
+      "isReviewDay": false,
+      "checkInQuestion": "How much did you act like the person you want to be?"
+    },
+    "10": {
+      "day": 10,
+      "stage": "release",
+      "titleKey": "path_growth_d10_title",
+      "intentKey": "path_growth_d10_intent",
+      "title": "Test it",
+      "intent": "One piece of evidence against it.",
+      "isReviewDay": false,
+      "checkInQuestion": "How much did you act like the person you want to be?"
+    },
+    "11": {
+      "day": 11,
+      "stage": "release",
+      "titleKey": "path_growth_d11_title",
+      "intentKey": "path_growth_d11_intent",
+      "title": "The comparison",
+      "intent": "Who are you measuring against, and why them?",
+      "isReviewDay": false,
+      "checkInQuestion": "How much did you act like the person you want to be?"
+    },
+    "12": {
+      "day": 12,
+      "stage": "release",
+      "titleKey": "path_growth_d12_title",
+      "intentKey": "path_growth_d12_intent",
+      "title": "Stop one",
+      "intent": "Name one thing you'll stop doing this week.",
+      "isReviewDay": false,
+      "checkInQuestion": "How much did you act like the person you want to be?"
+    },
+    "13": {
+      "day": 13,
+      "stage": "release",
+      "titleKey": "path_growth_d13_title",
+      "intentKey": "path_growth_d13_intent",
+      "title": "Forgive one",
+      "intent": "Write one thing you'll stop holding against yourself.",
+      "isReviewDay": false,
+      "checkInQuestion": "How much did you act like the person you want to be?"
+    },
+    "14": {
+      "day": 14,
+      "stage": "release",
+      "titleKey": "path_growth_d14_title",
+      "intentKey": "path_growth_d14_intent",
+      "title": "Week review",
+      "intent": "What's quieter?",
+      "isReviewDay": true,
+      "checkInQuestion": "How much did you act like the person you want to be?"
+    },
+    "15": {
+      "day": 15,
+      "stage": "action",
+      "titleKey": "path_growth_d15_title",
+      "intentKey": "path_growth_d15_intent",
+      "title": "The smallest version",
+      "intent": "Shrink your Day 1 goal to something you can do today.",
+      "isReviewDay": false,
+      "checkInQuestion": "How much did you act like the person you want to be?"
+    },
+    "16": {
+      "day": 16,
+      "stage": "action",
+      "titleKey": "path_growth_d16_title",
+      "intentKey": "path_growth_d16_intent",
+      "title": "Do it",
+      "intent": "Today, in your peak hour.",
+      "isReviewDay": false,
+      "checkInQuestion": "How much did you act like the person you want to be?"
+    },
+    "17": {
+      "day": 17,
+      "stage": "action",
+      "titleKey": "path_growth_d17_title",
+      "intentKey": "path_growth_d17_intent",
+      "title": "Again",
+      "intent": "Do it again.",
+      "isReviewDay": false,
+      "checkInQuestion": "How much did you act like the person you want to be?"
+    },
+    "18": {
+      "day": 18,
+      "stage": "action",
+      "titleKey": "path_growth_d18_title",
+      "intentKey": "path_growth_d18_intent",
+      "title": "Tell someone",
+      "intent": "Say the goal out loud to one person.",
+      "isReviewDay": false,
+      "checkInQuestion": "How much did you act like the person you want to be?"
+    },
+    "19": {
+      "day": 19,
+      "stage": "action",
+      "titleKey": "path_growth_d19_title",
+      "intentKey": "path_growth_d19_intent",
+      "title": "The hard one",
+      "intent": "Do the thing you've been putting off for weeks.",
+      "isReviewDay": false,
+      "checkInQuestion": "How much did you act like the person you want to be?"
+    },
+    "20": {
+      "day": 20,
+      "stage": "action",
+      "titleKey": "path_growth_d20_title",
+      "intentKey": "path_growth_d20_intent",
+      "title": "Rest on purpose",
+      "intent": "Take an hour that isn't productive, without guilt.",
+      "isReviewDay": false,
+      "checkInQuestion": "How much did you act like the person you want to be?"
+    },
+    "21": {
+      "day": 21,
+      "stage": "action",
+      "titleKey": "path_growth_d21_title",
+      "intentKey": "path_growth_d21_intent",
+      "title": "Week review",
+      "intent": "How many days did you show up?",
+      "isReviewDay": true,
+      "checkInQuestion": "How much did you act like the person you want to be?"
+    },
+    "22": {
+      "day": 22,
+      "stage": "integration",
+      "titleKey": "path_growth_d22_title",
+      "intentKey": "path_growth_d22_intent",
+      "title": "What worked",
+      "intent": "Which day was easiest? Why?",
+      "isReviewDay": false,
+      "checkInQuestion": "How much did you act like the person you want to be?"
+    },
+    "23": {
+      "day": 23,
+      "stage": "integration",
+      "titleKey": "path_growth_d23_title",
+      "intentKey": "path_growth_d23_intent",
+      "title": "The anchor",
+      "intent": "Attach the habit to something you already do daily.",
+      "isReviewDay": false,
+      "checkInQuestion": "How much did you act like the person you want to be?"
+    },
+    "24": {
+      "day": 24,
+      "stage": "integration",
+      "titleKey": "path_growth_d24_title",
+      "intentKey": "path_growth_d24_intent",
+      "title": "The miss plan",
+      "intent": "Decide what you do the day after you skip.",
+      "isReviewDay": false,
+      "checkInQuestion": "How much did you act like the person you want to be?"
+    },
+    "25": {
+      "day": 25,
+      "stage": "integration",
+      "titleKey": "path_growth_d25_title",
+      "intentKey": "path_growth_d25_intent",
+      "title": "Your people",
+      "intent": "Who makes this easier?",
+      "isReviewDay": false,
+      "checkInQuestion": "How much did you act like the person you want to be?"
+    },
+    "26": {
+      "day": 26,
+      "stage": "integration",
+      "titleKey": "path_growth_d26_title",
+      "intentKey": "path_growth_d26_intent",
+      "title": "The next level",
+      "intent": "What's the version of this that's slightly harder?",
+      "isReviewDay": false,
+      "checkInQuestion": "How much did you act like the person you want to be?"
+    },
+    "27": {
+      "day": 27,
+      "stage": "integration",
+      "titleKey": "path_growth_d27_title",
+      "intentKey": "path_growth_d27_intent",
+      "title": "The proof",
+      "intent": "Write what you've actually done in 30 days.",
+      "isReviewDay": false,
+      "checkInQuestion": "How much did you act like the person you want to be?"
+    },
+    "28": {
+      "day": 28,
+      "stage": "integration",
+      "titleKey": "path_growth_d28_title",
+      "intentKey": "path_growth_d28_intent",
+      "title": "The new label",
+      "intent": "Rewrite your Day 8 sentence.",
+      "isReviewDay": false,
+      "checkInQuestion": "How much did you act like the person you want to be?"
+    },
+    "29": {
+      "day": 29,
+      "stage": "integration",
+      "titleKey": "path_growth_d29_title",
+      "intentKey": "path_growth_d29_intent",
+      "title": "Reread Day 1",
+      "intent": "How close are you?",
+      "isReviewDay": false,
+      "checkInQuestion": "How much did you act like the person you want to be?"
+    },
+    "30": {
+      "day": 30,
+      "stage": "integration",
+      "titleKey": "path_growth_d30_title",
+      "intentKey": "path_growth_d30_intent",
+      "title": "Close the cycle",
+      "intent": "Write the next 30 days in one sentence.",
+      "isReviewDay": false,
+      "checkInQuestion": "How much did you act like the person you want to be?"
+    }
+  },
+  "wellness": {
+    "1": {
+      "day": 1,
+      "stage": "clarity",
+      "titleKey": "path_wellness_d1_title",
+      "intentKey": "path_wellness_d1_intent",
+      "title": "The drain",
+      "intent": "Name what takes the most out of you right now.",
+      "isReviewDay": false,
+      "checkInQuestion": "How much did you have in the tank today?"
+    },
+    "2": {
+      "day": 2,
+      "stage": "clarity",
+      "titleKey": "path_wellness_d2_title",
+      "intentKey": "path_wellness_d2_intent",
+      "title": "Energy map",
+      "intent": "Note your energy on a scale of 1 to 5 at three points today.",
+      "isReviewDay": false,
+      "checkInQuestion": "How much did you have in the tank today?"
+    },
+    "3": {
+      "day": 3,
+      "stage": "clarity",
+      "titleKey": "path_wellness_d3_title",
+      "intentKey": "path_wellness_d3_intent",
+      "title": "Sleep truth",
+      "intent": "Write when you actually go to bed, and when you want to.",
+      "isReviewDay": false,
+      "checkInQuestion": "How much did you have in the tank today?"
+    },
+    "4": {
+      "day": 4,
+      "stage": "clarity",
+      "titleKey": "path_wellness_d4_title",
+      "intentKey": "path_wellness_d4_intent",
+      "title": "The stack",
+      "intent": "List everything you're carrying right now, work and home.",
+      "isReviewDay": false,
+      "checkInQuestion": "How much did you have in the tank today?"
+    },
+    "5": {
+      "day": 5,
+      "stage": "clarity",
+      "titleKey": "path_wellness_d5_title",
+      "intentKey": "path_wellness_d5_intent",
+      "title": "The recharge",
+      "intent": "What actually restores you, not what you think should.",
+      "isReviewDay": false,
+      "checkInQuestion": "How much did you have in the tank today?"
+    },
+    "6": {
+      "day": 6,
+      "stage": "clarity",
+      "titleKey": "path_wellness_d6_title",
+      "intentKey": "path_wellness_d6_intent",
+      "title": "Your signal",
+      "intent": "How does your body tell you you've pushed too far?",
+      "isReviewDay": false,
+      "checkInQuestion": "How much did you have in the tank today?"
+    },
+    "7": {
+      "day": 7,
+      "stage": "clarity",
+      "titleKey": "path_wellness_d7_title",
+      "intentKey": "path_wellness_d7_intent",
+      "title": "Week review",
+      "intent": "What pattern showed up in your energy map?",
+      "isReviewDay": true,
+      "checkInQuestion": "How much did you have in the tank today?"
+    },
+    "8": {
+      "day": 8,
+      "stage": "release",
+      "titleKey": "path_wellness_d8_title",
+      "intentKey": "path_wellness_d8_intent",
+      "title": "The obligation",
+      "intent": "Name one thing you do because you think you should.",
+      "isReviewDay": false,
+      "checkInQuestion": "How much did you have in the tank today?"
+    },
+    "9": {
+      "day": 9,
+      "stage": "release",
+      "titleKey": "path_wellness_d9_title",
+      "intentKey": "path_wellness_d9_intent",
+      "title": "Drop it",
+      "intent": "Decide how you stop doing it for a month.",
+      "isReviewDay": false,
+      "checkInQuestion": "How much did you have in the tank today?"
+    },
+    "10": {
+      "day": 10,
+      "stage": "release",
+      "titleKey": "path_wellness_d10_title",
+      "intentKey": "path_wellness_d10_intent",
+      "title": "Always on",
+      "intent": "Where are you never off?",
+      "isReviewDay": false,
+      "checkInQuestion": "How much did you have in the tank today?"
+    },
+    "11": {
+      "day": 11,
+      "stage": "release",
+      "titleKey": "path_wellness_d11_title",
+      "intentKey": "path_wellness_d11_intent",
+      "title": "One boundary",
+      "intent": "Pick one hour or one place that stays off-limits.",
+      "isReviewDay": false,
+      "checkInQuestion": "How much did you have in the tank today?"
+    },
+    "12": {
+      "day": 12,
+      "stage": "release",
+      "titleKey": "path_wellness_d12_title",
+      "intentKey": "path_wellness_d12_intent",
+      "title": "The guilt",
+      "intent": "Write what you feel guilty resting from.",
+      "isReviewDay": false,
+      "checkInQuestion": "How much did you have in the tank today?"
+    },
+    "13": {
+      "day": 13,
+      "stage": "release",
+      "titleKey": "path_wellness_d13_title",
+      "intentKey": "path_wellness_d13_intent",
+      "title": "Say no once",
+      "intent": "Decline one thing this week.",
+      "isReviewDay": false,
+      "checkInQuestion": "How much did you have in the tank today?"
+    },
+    "14": {
+      "day": 14,
+      "stage": "release",
+      "titleKey": "path_wellness_d14_title",
+      "intentKey": "path_wellness_d14_intent",
+      "title": "Week review",
+      "intent": "What did you get back?",
+      "isReviewDay": true,
+      "checkInQuestion": "How much did you have in the tank today?"
+    },
+    "15": {
+      "day": 15,
+      "stage": "action",
+      "titleKey": "path_wellness_d15_title",
+      "intentKey": "path_wellness_d15_intent",
+      "title": "Protect the peak",
+      "intent": "Put your hardest task in your highest-energy hour.",
+      "isReviewDay": false,
+      "checkInQuestion": "How much did you have in the tank today?"
+    },
+    "16": {
+      "day": 16,
+      "stage": "action",
+      "titleKey": "path_wellness_d16_title",
+      "intentKey": "path_wellness_d16_intent",
+      "title": "Move",
+      "intent": "Do one thing that moves your body today, however small.",
+      "isReviewDay": false,
+      "checkInQuestion": "How much did you have in the tank today?"
+    },
+    "17": {
+      "day": 17,
+      "stage": "action",
+      "titleKey": "path_wellness_d17_title",
+      "intentKey": "path_wellness_d17_intent",
+      "title": "Outside",
+      "intent": "Spend time outdoors today.",
+      "isReviewDay": false,
+      "checkInQuestion": "How much did you have in the tank today?"
+    },
+    "18": {
+      "day": 18,
+      "stage": "action",
+      "titleKey": "path_wellness_d18_title",
+      "intentKey": "path_wellness_d18_intent",
+      "title": "Wind down",
+      "intent": "Do one thing before bed that isn't a screen.",
+      "isReviewDay": false,
+      "checkInQuestion": "How much did you have in the tank today?"
+    },
+    "19": {
+      "day": 19,
+      "stage": "action",
+      "titleKey": "path_wellness_d19_title",
+      "intentKey": "path_wellness_d19_intent",
+      "title": "Hand it over",
+      "intent": "Give one task to someone else.",
+      "isReviewDay": false,
+      "checkInQuestion": "How much did you have in the tank today?"
+    },
+    "20": {
+      "day": 20,
+      "stage": "action",
+      "titleKey": "path_wellness_d20_title",
+      "intentKey": "path_wellness_d20_intent",
+      "title": "Do nothing",
+      "intent": "Take twenty minutes with no input at all.",
+      "isReviewDay": false,
+      "checkInQuestion": "How much did you have in the tank today?"
+    },
+    "21": {
+      "day": 21,
+      "stage": "action",
+      "titleKey": "path_wellness_d21_title",
+      "intentKey": "path_wellness_d21_intent",
+      "title": "Week review",
+      "intent": "Which one changed how you felt?",
+      "isReviewDay": true,
+      "checkInQuestion": "How much did you have in the tank today?"
+    },
+    "22": {
+      "day": 22,
+      "stage": "integration",
+      "titleKey": "path_wellness_d22_title",
+      "intentKey": "path_wellness_d22_intent",
+      "title": "What worked",
+      "intent": "Which practice was easiest to keep?",
+      "isReviewDay": false,
+      "checkInQuestion": "How much did you have in the tank today?"
+    },
+    "23": {
+      "day": 23,
+      "stage": "integration",
+      "titleKey": "path_wellness_d23_title",
+      "intentKey": "path_wellness_d23_intent",
+      "title": "The anchor",
+      "intent": "Attach it to an existing part of your day.",
+      "isReviewDay": false,
+      "checkInQuestion": "How much did you have in the tank today?"
+    },
+    "24": {
+      "day": 24,
+      "stage": "integration",
+      "titleKey": "path_wellness_d24_title",
+      "intentKey": "path_wellness_d24_intent",
+      "title": "The warning system",
+      "intent": "Decide what you do when your Day 6 signal shows up.",
+      "isReviewDay": false,
+      "checkInQuestion": "How much did you have in the tank today?"
+    },
+    "25": {
+      "day": 25,
+      "stage": "integration",
+      "titleKey": "path_wellness_d25_title",
+      "intentKey": "path_wellness_d25_intent",
+      "title": "The weekly reset",
+      "intent": "Pick the time you check in with yourself.",
+      "isReviewDay": false,
+      "checkInQuestion": "How much did you have in the tank today?"
+    },
+    "26": {
+      "day": 26,
+      "stage": "integration",
+      "titleKey": "path_wellness_d26_title",
+      "intentKey": "path_wellness_d26_intent",
+      "title": "Your limit",
+      "intent": "Name what you won't push past again.",
+      "isReviewDay": false,
+      "checkInQuestion": "How much did you have in the tank today?"
+    },
+    "27": {
+      "day": 27,
+      "stage": "integration",
+      "titleKey": "path_wellness_d27_title",
+      "intentKey": "path_wellness_d27_intent",
+      "title": "Ask for it",
+      "intent": "Tell one person what you need from them.",
+      "isReviewDay": false,
+      "checkInQuestion": "How much did you have in the tank today?"
+    },
+    "28": {
+      "day": 28,
+      "stage": "integration",
+      "titleKey": "path_wellness_d28_title",
+      "intentKey": "path_wellness_d28_intent",
+      "title": "Next 30 days",
+      "intent": "One thing to protect.",
+      "isReviewDay": false,
+      "checkInQuestion": "How much did you have in the tank today?"
+    },
+    "29": {
+      "day": 29,
+      "stage": "integration",
+      "titleKey": "path_wellness_d29_title",
+      "intentKey": "path_wellness_d29_intent",
+      "title": "Reread Day 2",
+      "intent": "Compare your energy map then and now.",
+      "isReviewDay": false,
+      "checkInQuestion": "How much did you have in the tank today?"
+    },
+    "30": {
+      "day": 30,
+      "stage": "integration",
+      "titleKey": "path_wellness_d30_title",
+      "intentKey": "path_wellness_d30_intent",
+      "title": "Close the cycle",
+      "intent": "Write what \"well\" looks like for you.",
+      "isReviewDay": false,
+      "checkInQuestion": "How much did you have in the tank today?"
+    }
+  }
+}

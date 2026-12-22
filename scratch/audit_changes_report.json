@@ -1,0 +1,2977 @@
+[
+  {
+    "lang": "Russian",
+    "key": "path_career_d30_intent",
+    "oldVal": "Запишите совет, который вы бы дали себе в день 1.",
+    "newVal": "Запишите предложение, которое вы бы сказали себе в день 1.",
+    "reason": "Changed \"совет\" (advice) to \"предложение\" (sentence)"
+  },
+  {
+    "lang": "Russian",
+    "key": "path_love_single_d24_title",
+    "oldVal": "Красные флаги",
+    "newVal": "Без компромиссов",
+    "reason": "Changed from \"Красные флаги\""
+  },
+  {
+    "lang": "Russian",
+    "key": "path_love_single_d24_intent",
+    "oldVal": "Запишите три вещи, увидев которые, вы сразу отойдете в сторону.",
+    "newVal": "Запишите три вещи, от которых вы не откажетесь.",
+    "reason": "Retranslated faithfully: \"Write the three you won't trade\""
+  },
+  {
+    "lang": "Russian",
+    "key": "path_love_single_d25_title",
+    "oldVal": "Зеленые флаги",
+    "newVal": "Ранний сигнал",
+    "reason": "Changed from \"Зеленые флаги\""
+  },
+  {
+    "lang": "Russian",
+    "key": "path_love_single_d25_intent",
+    "oldVal": "Запишите три вещи, увидев которые, вы сделаете шаг навстречу.",
+    "newVal": "Назовите красный флаг, на который вы отреагируете в следующий раз.",
+    "reason": "Retranslated faithfully: \"Name the red flag you'll act on next time\""
+  },
+  {
+    "lang": "Russian",
+    "key": "path_love_single_d26_title",
+    "oldVal": "Ваша поддержка",
+    "newVal": "Ваши люди",
+    "reason": "Faithful title"
+  },
+  {
+    "lang": "Russian",
+    "key": "path_love_single_d26_intent",
+    "oldVal": "Кто тот человек, с кем вы будете честно обсуждать свидания?",
+    "newVal": "Кому вы звоните, когда что-то идет не так?",
+    "reason": "Retranslated faithfully: \"Who do you call when it goes wrong?\""
+  },
+  {
+    "lang": "Russian",
+    "key": "path_love_single_d27_title",
+    "oldVal": "Следующие 30 дней",
+    "newVal": "Будьте добры к себе",
+    "reason": "Changed from \"Следующие 30 дней\""
+  },
+  {
+    "lang": "Russian",
+    "key": "path_love_single_d27_intent",
+    "oldVal": "Одно простое обязательство перед своей личной жизнью на месяц вперед.",
+    "newVal": "Запишите, что бы вы сказали другу в вашем положении.",
+    "reason": "Retranslated faithfully: \"Write what you'd tell a friend in your position\""
+  },
+  {
+    "lang": "Russian",
+    "key": "path_love_single_d28_title",
+    "oldVal": "Обратная связь",
+    "newVal": "Следующие 30 дней",
+    "reason": "Changed from \"Обратная связь\""
+  },
+  {
+    "lang": "Russian",
+    "key": "path_love_single_d28_intent",
+    "oldVal": "Расскажите другу из дня 20 о своем прогрессе.",
+    "newVal": "Одно действие, которое вы сделаете иначе.",
+    "reason": "Retranslated faithfully: \"One thing you'll do differently\""
+  },
+  {
+    "lang": "Russian",
+    "key": "path_love_single_d30_intent",
+    "oldVal": "Запишите обещание, которое вы даете самому себе в сфере любви.",
+    "newVal": "Запишите, кем вы становитесь.",
+    "reason": "Retranslated faithfully: \"Write who you're becoming\""
+  },
+  {
+    "lang": "Russian",
+    "key": "path_love_rel_d1_title",
+    "oldVal": "Реальность",
+    "newVal": "Дистанция",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Russian",
+    "key": "path_love_rel_d1_intent",
+    "oldVal": "Опишите состояние ваших отношений одним честным предложением.",
+    "newVal": "Назовите то, чего не хватает между вами.",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Russian",
+    "key": "path_love_rel_d2_title",
+    "oldVal": "Повторяющийся круг",
+    "newVal": "Хорошее",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Russian",
+    "key": "path_love_rel_d2_intent",
+    "oldVal": "Опишите спор или разногласие, которое происходит у вас снова и снова.",
+    "newVal": "Запишите три вещи, которые все еще работают.",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Russian",
+    "key": "path_love_rel_d3_title",
+    "oldVal": "Что не высказано",
+    "newVal": "Замкнутый круг",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Russian",
+    "key": "path_love_rel_d3_intent",
+    "oldVal": "Запишите то, что вы не решаетесь сказать партнеру.",
+    "newVal": "Опишите спор, который повторяется у вас снова и снова.",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Russian",
+    "key": "path_love_rel_d4_title",
+    "oldVal": "Скрытая обида",
+    "newVal": "Ваша роль",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Russian",
+    "key": "path_love_rel_d4_intent",
+    "oldVal": "Назовите то, за что вы все еще держите затаенную обиду.",
+    "newVal": "Напишите свою роль в этом замкнутом круге.",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Russian",
+    "key": "path_love_rel_d5_title",
+    "oldVal": "Дар признания",
+    "newVal": "Их мир",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Russian",
+    "key": "path_love_rel_d5_intent",
+    "oldVal": "Напишите три вещи, за которые вы искренне благодарны партнеру, но редко говорите об этом.",
+    "newVal": "Напишите, какой груз, по вашему мнению, партнер несет прямо сейчас.",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Russian",
+    "key": "path_love_rel_d6_title",
+    "oldVal": "Ваша роль",
+    "newVal": "В прошлый раз",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Russian",
+    "key": "path_love_rel_d6_intent",
+    "oldVal": "Каков ваш личный вклад в тот повторяющийся спор из дня 2?",
+    "newVal": "Когда вы в последний раз чувствовали близость? Что происходило?",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Russian",
+    "key": "path_love_rel_d7_intent",
+    "oldVal": "Какое осознание на этой неделе потребовало наибольшей смелости?",
+    "newVal": "Какой из ваших ответов удивил бы партнера?",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Russian",
+    "key": "path_love_rel_d8_title",
+    "oldVal": "Разговор",
+    "newVal": "Обида",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Russian",
+    "key": "path_love_rel_d8_intent",
+    "oldVal": "Выберите одну тему из невысказанного на этой неделе для честного обсуждения.",
+    "newVal": "Запишите то, что вы еще не простили.",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Russian",
+    "key": "path_love_rel_d9_title",
+    "oldVal": "Время разговора",
+    "newVal": "Старое или новое",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Russian",
+    "key": "path_love_rel_d9_intent",
+    "oldVal": "Выберите время, когда вы оба спокойны, сыты и не отвлекаетесь.",
+    "newVal": "Определите, относится ли это к настоящему или к чему-то более старому.",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Russian",
+    "key": "path_love_rel_d10_title",
+    "oldVal": "Слушайте без спора",
+    "newVal": "Счет обид",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Russian",
+    "key": "path_love_rel_d10_intent",
+    "oldVal": "Послушайте партнера 10 минут, не перебивая и не защищаясь.",
+    "newVal": "Перечислите претензии, которые вы мысленно копите.",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Russian",
+    "key": "path_love_rel_d11_title",
+    "oldVal": "Чего вы хотите",
+    "newVal": "Сбросьте счет",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Russian",
+    "key": "path_love_rel_d11_intent",
+    "oldVal": "Сформулируйте свое желание через 'мне важно', а не через 'ты должен'.",
+    "newVal": "Уберите одну претензию из своего списка.",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Russian",
+    "key": "path_love_rel_d12_title",
+    "oldVal": "Точка соприкосновения",
+    "newVal": "Домысел",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Russian",
+    "key": "path_love_rel_d12_intent",
+    "oldVal": "В чем вы оба согласны, даже если расходитесь в деталях?",
+    "newVal": "Назовите то, что вы предполагаете о партнере, но никогда не проверяли.",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Russian",
+    "key": "path_love_rel_d13_title",
+    "oldVal": "Маленький жест",
+    "newVal": "Спросите",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Russian",
+    "key": "path_love_rel_d13_intent",
+    "oldVal": "Сделайте для партнера то, что приносит ему радость, не ожидая ничего взамен.",
+    "newVal": "Задайте этот вопрос вместо домыслов.",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Russian",
+    "key": "path_love_rel_d14_intent",
+    "oldVal": "Изменилась ли атмосфера между вами?",
+    "newVal": "Что ответил партнер?",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Russian",
+    "key": "path_love_rel_d15_title",
+    "oldVal": "Время только для двоих",
+    "newVal": "Скажите правду",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Russian",
+    "key": "path_love_rel_d15_intent",
+    "oldVal": "Запланируйте один час на этой неделе исключительно для вас двоих без телефонов.",
+    "newVal": "Расскажите партнеру об одной вещи из первой недели.",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Russian",
+    "key": "path_love_rel_d16_title",
+    "oldVal": "Без старых счетов",
+    "newVal": "Измените ход",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Russian",
+    "key": "path_love_rel_d16_intent",
+    "oldVal": "Проведите этот час вместе, не вспоминая прошлые обиды и проблемы.",
+    "newVal": "Когда спор начнется снова, поступите противоположно обычному.",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Russian",
+    "key": "path_love_rel_d17_title",
+    "oldVal": "Спросите партнера",
+    "newVal": "Спросите о нужном",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Russian",
+    "key": "path_love_rel_d17_intent",
+    "oldVal": "Спросите партнера: 'В чем ты больше всего нуждаешься от меня на этой неделе?'",
+    "newVal": "Спросите, что партнеру нужно, и просто выслушайте.",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Russian",
+    "key": "path_love_rel_d18_title",
+    "oldVal": "Услышьте ответ",
+    "newVal": "Сделайте шаг",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Russian",
+    "key": "path_love_rel_d18_intent",
+    "oldVal": "Сделайте то, о чем партнер попросил, если это в ваших силах.",
+    "newVal": "Сделайте то, о чем вас просили больше одного раза.",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Russian",
+    "key": "path_love_rel_d19_title",
+    "oldVal": "Граница",
+    "newVal": "Время",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Russian",
+    "key": "path_love_rel_d19_intent",
+    "oldVal": "Определите границу вокруг ваших отношений, которую вам обоим важно беречь.",
+    "newVal": "Запланируйте один час с партнером на этой неделе.",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Russian",
+    "key": "path_love_rel_d20_title",
+    "oldVal": "Договоренность",
+    "newVal": "Вслух",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Russian",
+    "key": "path_love_rel_d20_intent",
+    "oldVal": "Пересмотрите одно бытовое или эмоциональное правило, которое устарело.",
+    "newVal": "Скажите вслух об одной конкретной вещи, которую вы заметили и оценили.",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Russian",
+    "key": "path_love_rel_d21_intent",
+    "oldVal": "Какое действие принесло наибольшее ощущение близости?",
+    "newVal": "Что сдвинулось с места?",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Russian",
+    "key": "path_love_rel_d22_title",
+    "oldVal": "Что помогло",
+    "newVal": "Что сработало",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Russian",
+    "key": "path_love_rel_d22_intent",
+    "oldVal": "Какой момент за эту неделю вызвал у вас обоих улыбку и тепло?",
+    "newVal": "Какой шаг дал лучший результат?",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Russian",
+    "key": "path_love_rel_d23_title",
+    "oldVal": "Ваш ритуал",
+    "newVal": "Ритуал",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Russian",
+    "key": "path_love_rel_d23_intent",
+    "oldVal": "Создайте один маленький ежедневный или еженедельный ритуал для вас двоих.",
+    "newVal": "Выберите одну вещь, которую вы продолжите делать еженедельно.",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Russian",
+    "key": "path_love_rel_d24_title",
+    "oldVal": "План при напряжении",
+    "newVal": "Сигнал",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Russian",
+    "key": "path_love_rel_d24_intent",
+    "oldVal": "Договоритесь, что вы делаете, когда спор из дня 2 начинается снова.",
+    "newVal": "Договоритесь, как подавать знак, когда спор начинается снова.",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Russian",
+    "key": "path_love_rel_d25_title",
+    "oldVal": "Следующие 30 дней",
+    "newVal": "Примирение",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Russian",
+    "key": "path_love_rel_d25_intent",
+    "oldVal": "Одно главное намерение для углубления вашей связи на следующий месяц.",
+    "newVal": "Решите, как вы будете мириться после ссоры.",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Russian",
+    "key": "path_love_rel_d26_title",
+    "oldVal": "Слова благодарности",
+    "newVal": "Ваш предел",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Russian",
+    "key": "path_love_rel_d26_intent",
+    "oldVal": "Скажите партнеру вслух то, что вы записали в день 5.",
+    "newVal": "Назовите то, с чем вы не станете мириться в будущем.",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Russian",
+    "key": "path_love_rel_d27_title",
+    "oldVal": "Проверка курса",
+    "newVal": "Честная проверка",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Russian",
+    "key": "path_love_rel_d27_intent",
+    "oldVal": "Оцените атмосферу отношений по шкале от 1 до 5.",
+    "newVal": "Становится ли лучше, или вы просто терпите?",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Russian",
+    "key": "path_love_rel_d28_title",
+    "oldVal": "Перечитайте день 3",
+    "newVal": "Следующие 30 дней",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Russian",
+    "key": "path_love_rel_d28_intent",
+    "oldVal": "Осталось ли в списке невысказанного что-то важное?",
+    "newVal": "Одна вещь, которую вы продолжите строить.",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Russian",
+    "key": "path_love_rel_d29_intent",
+    "oldVal": "Сравните ваше первое предложение с тем, что вы чувствуете сегодня.",
+    "newVal": "Изменилась ли дистанция между вами?",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Russian",
+    "key": "path_love_rel_d30_intent",
+    "oldVal": "Запишите общее обещание или надежду на будущее ваших отношений.",
+    "newVal": "Запишите, какими вы хотите видеть ваши отношения через год.",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Russian",
+    "key": "path_growth_d1_title",
+    "oldVal": "Точка отсчета",
+    "newVal": "Одно предложение",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Russian",
+    "key": "path_growth_d1_intent",
+    "oldVal": "Опишите человека, которым вы являетесь сегодня, в трех честных предложениях.",
+    "newVal": "Запишите, что именно должно измениться через 30 дней.",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Russian",
+    "key": "path_growth_d2_title",
+    "oldVal": "Старая привычка",
+    "newVal": "Ваш день",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Russian",
+    "key": "path_growth_d2_intent",
+    "oldVal": "Назовите одну реакцию или привычку, которую вы давно переросли.",
+    "newVal": "Отследите, куда на самом деле уходят ваши часы.",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Russian",
+    "key": "path_growth_d3_title",
+    "oldVal": "Что вас сдерживает",
+    "newVal": "Привычное бегство",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Russian",
+    "key": "path_growth_d3_intent",
+    "oldVal": "Запишите сомнение, которое чаще всего шепчет ваш внутренний критик.",
+    "newVal": "К чему вы тянетесь, когда чего-то избегаете?",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Russian",
+    "key": "path_growth_d4_title",
+    "oldVal": "Ваша суперсила",
+    "newVal": "Внутренний голос",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Russian",
+    "key": "path_growth_d4_intent",
+    "oldVal": "В чем вы по-настоящему сильны, даже если привыкли обесценивать это?",
+    "newVal": "Запишите, что вы говорите себе при неудаче.",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Russian",
+    "key": "path_growth_d5_title",
+    "oldVal": "Где вы прячетесь",
+    "newVal": "Доказательства",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Russian",
+    "key": "path_growth_d5_intent",
+    "oldVal": "В какой сфере жизни вы намеренно остаетесь незаметным?",
+    "newVal": "Три случая, когда вы справились с трудным делом.",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Russian",
+    "key": "path_growth_d6_title",
+    "oldVal": "Чужие ожидания",
+    "newVal": "Тайное желание",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Russian",
+    "key": "path_growth_d6_intent",
+    "oldVal": "Назовите то, что вы делаете только для того, чтобы соответствовать ожиданиям других.",
+    "newVal": "Чего вы хотите, но не говорите вслух?",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Russian",
+    "key": "path_growth_d7_intent",
+    "oldVal": "Что из записанного на этой неделе прозвучало для вас наиболее правдиво?",
+    "newVal": "Какая закономерность проявилась?",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Russian",
+    "key": "path_growth_d8_title",
+    "oldVal": "Отпустите роль",
+    "newVal": "Ярлык",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Russian",
+    "key": "path_growth_d8_intent",
+    "oldVal": "Откажитесь от одного действия, продиктованного лишь желанием угодить окружающим.",
+    "newVal": "Запишите ярлык, который вы сами себе дали.",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Russian",
+    "key": "path_growth_d9_title",
+    "oldVal": "Честный ответ",
+    "newVal": "Откуда он взялся",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Russian",
+    "key": "path_growth_d9_intent",
+    "oldVal": "Скажите 'нет' тому, на что раньше соглашались из вежливости.",
+    "newVal": "Кто сказал это первым?",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Russian",
+    "key": "path_growth_d10_title",
+    "oldVal": "Внутренний диалог",
+    "newVal": "Проверьте это",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Russian",
+    "key": "path_growth_d10_intent",
+    "oldVal": "Запишите то, что вы говорите себе при ошибке, и замените это на слова поддержки.",
+    "newVal": "Одно доказательство против этого ярлыка.",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Russian",
+    "key": "path_growth_d11_title",
+    "oldVal": "Зона роста",
+    "newVal": "Сравнение",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Russian",
+    "key": "path_growth_d11_intent",
+    "oldVal": "В чем вы чувствуете себя новичком, но очень хотите научиться?",
+    "newVal": "С кем вы себя сравниваете и почему именно с ними?",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Russian",
+    "key": "path_growth_d12_title",
+    "oldVal": "Один смелый поступок",
+    "newVal": "Остановите одно",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Russian",
+    "key": "path_growth_d12_intent",
+    "oldVal": "Сделайте то, что вызывает легкое волнение, но расширяет ваши границы.",
+    "newVal": "Назовите одну вещь, которую вы перестанете делать на этой неделе.",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Russian",
+    "key": "path_growth_d13_title",
+    "oldVal": "Дневник побед",
+    "newVal": "Простите себе одно",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Russian",
+    "key": "path_growth_d13_intent",
+    "oldVal": "Запишите три вещи, с которыми вы отлично справились за последнее время.",
+    "newVal": "Запишите одну вещь, за которую перестанете себя корить.",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Russian",
+    "key": "path_growth_d14_intent",
+    "oldVal": "Какое чувство появилось, когда вы перестали угождать всем вокруг?",
+    "newVal": "Что стало тише?",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Russian",
+    "key": "path_growth_d15_title",
+    "oldVal": "Время на себя",
+    "newVal": "Минимальная версия",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Russian",
+    "key": "path_growth_d15_intent",
+    "oldVal": "Выделите 30 минут исключительно на то, что зажигает вас изнутри.",
+    "newVal": "Уменьшите цель из дня 1 до простого действия на сегодня.",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Russian",
+    "key": "path_growth_d16_title",
+    "oldVal": "Чистый фокус",
+    "newVal": "Сделайте это",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Russian",
+    "key": "path_growth_d16_intent",
+    "oldVal": "Проведите этот день, не сравнивая себя ни с кем в социальных сетях.",
+    "newVal": "Сделайте это сегодня, в час вашей лучшей энергии.",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Russian",
+    "key": "path_growth_d17_title",
+    "oldVal": "Вдохновляющий пример",
+    "newVal": "Снова",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Russian",
+    "key": "path_growth_d17_intent",
+    "oldVal": "Вспомните человека, чей путь вас вдохновляет, и определите его ключевое качество.",
+    "newVal": "Сделайте это снова.",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Russian",
+    "key": "path_growth_d18_title",
+    "oldVal": "Практика смелости",
+    "newVal": "Скажите кому-то",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Russian",
+    "key": "path_growth_d18_intent",
+    "oldVal": "Выскажите свое настоящее мнение в ситуации, где раньше промолчали бы.",
+    "newVal": "Назовите эту цель вслух одному человеку.",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Russian",
+    "key": "path_growth_d19_title",
+    "oldVal": "Простите себя",
+    "newVal": "Трудное дело",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Russian",
+    "key": "path_growth_d19_intent",
+    "oldVal": "Отпустите одну прошлую ошибку, признав, что тогда вы поступили исходя из сил, которые были.",
+    "newVal": "Сделайте то, что откладывали неделями.",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Russian",
+    "key": "path_growth_d20_title",
+    "oldVal": "Ваши ценности",
+    "newVal": "Осознанный отдых",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Russian",
+    "key": "path_growth_d20_intent",
+    "oldVal": "Запишите три главные ценности, определяющие ваши жизненные решения.",
+    "newVal": "Проведите один час без дел и без чувства вины.",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Russian",
+    "key": "path_growth_d21_intent",
+    "oldVal": "Что стало казаться более легким и естественным?",
+    "newVal": "Сколько дней вы действительно действовали?",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Russian",
+    "key": "path_growth_d22_title",
+    "oldVal": "Точка опоры",
+    "newVal": "Что сработало",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Russian",
+    "key": "path_growth_d22_intent",
+    "oldVal": "Какая внутренняя опора помогла вам больше всего за эти три недели?",
+    "newVal": "Какой день был самым легким? Почему?",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Russian",
+    "key": "path_growth_d23_title",
+    "oldVal": "Утреннее намерение",
+    "newVal": "Якорь",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Russian",
+    "key": "path_growth_d23_intent",
+    "oldVal": "Начинайте утро с одного вопроса: 'Что сегодня сделает меня сильнее и радостнее?'",
+    "newVal": "Привяжите эту привычку к тому, что вы уже делаете каждый день.",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Russian",
+    "key": "path_growth_d24_title",
+    "oldVal": "Окружение",
+    "newVal": "План при пропуске",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Russian",
+    "key": "path_growth_d24_intent",
+    "oldVal": "Запишите, кто в вашем окружении питает ваш рост, а кто тянет назад.",
+    "newVal": "Решите, что вы сделаете на следующий день после пропуска.",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Russian",
+    "key": "path_growth_d25_title",
+    "oldVal": "Следующие 30 дней",
+    "newVal": "Ваши люди",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Russian",
+    "key": "path_growth_d25_intent",
+    "oldVal": "Сформулируйте главное направление своего развития на месяц вперед.",
+    "newVal": "Кто делает этот путь легче?",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Russian",
+    "key": "path_growth_d26_title",
+    "oldVal": "Инвестиция в себя",
+    "newVal": "Следующий уровень",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Russian",
+    "key": "path_growth_d26_intent",
+    "oldVal": "Решите, какой ресурс (время, средства, внимание) вы вложите в свой рост.",
+    "newVal": "Какая версия этого шага чуть сложнее?",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Russian",
+    "key": "path_growth_d27_title",
+    "oldVal": "Празднование пути",
+    "newVal": "Доказательство",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Russian",
+    "key": "path_growth_d27_intent",
+    "oldVal": "Сделайте себе подарок или устройте праздник в честь своего пути.",
+    "newVal": "Запишите, что вы реально сделали за 30 дней.",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Russian",
+    "key": "path_growth_d28_title",
+    "oldVal": "Перечитайте день 3",
+    "newVal": "Новый ярлык",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Russian",
+    "key": "path_growth_d28_intent",
+    "oldVal": "Как изменился голос внутреннего критика за это время?",
+    "newVal": "Перепишите предложение из дня 8.",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Russian",
+    "key": "path_growth_d29_intent",
+    "oldVal": "Сравните свои первые три предложения с вашим сегодняшним состоянием.",
+    "newVal": "Насколько вы приблизились к цели?",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Russian",
+    "key": "path_growth_d30_intent",
+    "oldVal": "Напишите письмо признания и благодарности самому себе.",
+    "newVal": "Опишите следующие 30 дней одним предложением.",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Russian",
+    "key": "path_wellness_d1_title",
+    "oldVal": "Тело сегодня",
+    "newVal": "Главная утечка",
+    "reason": "Faithful translation matching EN skeleton (no food/diet)"
+  },
+  {
+    "lang": "Russian",
+    "key": "path_wellness_d1_intent",
+    "oldVal": "Опишите свое физическое и эмоциональное состояние прямо сейчас.",
+    "newVal": "Назовите то, что отнимает у вас больше всего сил прямо сейчас.",
+    "reason": "Faithful translation matching EN skeleton (no food/diet)"
+  },
+  {
+    "lang": "Russian",
+    "key": "path_wellness_d2_title",
+    "oldVal": "График энергии",
+    "newVal": "Карта энергии",
+    "reason": "Faithful translation matching EN skeleton (no food/diet)"
+  },
+  {
+    "lang": "Russian",
+    "key": "path_wellness_d2_intent",
+    "oldVal": "Отметьте часы дня, когда вы чувствуете прилив сил и когда происходит спад.",
+    "newVal": "Отметьте уровень энергии по шкале от 1 до 5 в трех точках сегодня.",
+    "reason": "Faithful translation matching EN skeleton (no food/diet)"
+  },
+  {
+    "lang": "Russian",
+    "key": "path_wellness_d3_title",
+    "oldVal": "Что забирает силы",
+    "newVal": "Правда о сне",
+    "reason": "Faithful translation matching EN skeleton (no food/diet)"
+  },
+  {
+    "lang": "Russian",
+    "key": "path_wellness_d3_intent",
+    "oldVal": "Назовите привычку, которая сильнее всего подтачивает ваше самочувствие.",
+    "newVal": "Запишите, во сколько вы реально ложитесь спать и во сколько хотите.",
+    "reason": "Faithful translation matching EN skeleton (no food/diet)"
+  },
+  {
+    "lang": "Russian",
+    "key": "path_wellness_d4_title",
+    "oldVal": "Что восстанавливает",
+    "newVal": "Общий груз",
+    "reason": "Faithful translation matching EN skeleton (no food/diet)"
+  },
+  {
+    "lang": "Russian",
+    "key": "path_wellness_d4_intent",
+    "oldVal": "Запишите то, после чего вы гарантированно чувствуете себя отдохнувшим.",
+    "newVal": "Перечислите все, что вы сейчас несете на себе, по работе и дома.",
+    "reason": "Faithful translation matching EN skeleton (no food/diet)"
+  },
+  {
+    "lang": "Russian",
+    "key": "path_wellness_d5_title",
+    "oldVal": "Сон",
+    "newVal": "Восстановление",
+    "reason": "Faithful translation matching EN skeleton (no food/diet)"
+  },
+  {
+    "lang": "Russian",
+    "key": "path_wellness_d5_intent",
+    "oldVal": "Сколько часов вы спали на этой неделе в среднем и как чувствуете себя по утрам?",
+    "newVal": "Что действительно восстанавливает вас, а не то, что, как вы думаете, должно.",
+    "reason": "Faithful translation matching EN skeleton (no food/diet)"
+  },
+  {
+    "lang": "Russian",
+    "key": "path_wellness_d6_title",
+    "oldVal": "Сигнал перегрузки",
+    "newVal": "Ваш сигнал",
+    "reason": "Faithful translation matching EN skeleton (no food/diet)"
+  },
+  {
+    "lang": "Russian",
+    "key": "path_wellness_d6_intent",
+    "oldVal": "По какому первому симптому тело дает вам знать, что пора остановиться?",
+    "newVal": "Как ваше тело сообщает вам, что вы зашли слишком далеко?",
+    "reason": "Faithful translation matching EN skeleton (no food/diet)"
+  },
+  {
+    "lang": "Russian",
+    "key": "path_wellness_d7_intent",
+    "oldVal": "Что из этих наблюдений стало для вас самым явным звоночком?",
+    "newVal": "Какая закономерность проявилась в вашей карте энергии?",
+    "reason": "Faithful translation matching EN skeleton (no food/diet)"
+  },
+  {
+    "lang": "Russian",
+    "key": "path_wellness_d8_title",
+    "oldVal": "Один шаг к воде и телу",
+    "newVal": "Обязанность",
+    "reason": "Faithful translation matching EN skeleton (no food/diet)"
+  },
+  {
+    "lang": "Russian",
+    "key": "path_wellness_d8_intent",
+    "oldVal": "Добавьте один простой физический ритуал заботы о теле сегодня.",
+    "newVal": "Назовите одну вещь, которую вы делаете лишь потому, что считаете, что должны.",
+    "reason": "Faithful translation matching EN skeleton (no food/diet)"
+  },
+  {
+    "lang": "Russian",
+    "key": "path_wellness_d9_title",
+    "oldVal": "Пауза для дыхания",
+    "newVal": "Отказ",
+    "reason": "Faithful translation matching EN skeleton (no food/diet)"
+  },
+  {
+    "lang": "Russian",
+    "key": "path_wellness_d9_intent",
+    "oldVal": "Сделайте три глубоких цикла дыхания в момент рабочего напряжения.",
+    "newVal": "Решите, как вы перестанете делать это на месяц.",
+    "reason": "Faithful translation matching EN skeleton (no food/diet)"
+  },
+  {
+    "lang": "Russian",
+    "key": "path_wellness_d10_title",
+    "oldVal": "Граница экрана",
+    "newVal": "Всегда включены",
+    "reason": "Faithful translation matching EN skeleton (no food/diet)"
+  },
+  {
+    "lang": "Russian",
+    "key": "path_wellness_d10_intent",
+    "oldVal": "Отложите телефон за час до сна сегодня вечером.",
+    "newVal": "Где вы никогда не отключаетесь?",
+    "reason": "Faithful translation matching EN skeleton (no food/diet)"
+  },
+  {
+    "lang": "Russian",
+    "key": "path_wellness_d11_title",
+    "oldVal": "Питание для жизни",
+    "newVal": "Одна граница",
+    "reason": "Faithful translation matching EN skeleton (no food/diet)"
+  },
+  {
+    "lang": "Russian",
+    "key": "path_wellness_d11_intent",
+    "oldVal": "Обратите внимание на то, какая еда дает вам легкость, а какая тяжесть.",
+    "newVal": "Выберите один час или одно место, куда вход закрыт.",
+    "reason": "Faithful translation matching EN skeleton (no food/diet)"
+  },
+  {
+    "lang": "Russian",
+    "key": "path_wellness_d12_title",
+    "oldVal": "Чувство вины за отдых",
+    "newVal": "Чувство вины",
+    "reason": "Faithful translation matching EN skeleton (no food/diet)"
+  },
+  {
+    "lang": "Russian",
+    "key": "path_wellness_d12_intent",
+    "oldVal": "Запишите, за что вы чувствуете вину, когда просто отдыхаете, и отпустите это.",
+    "newVal": "Запишите, от отдыха от чего вы чувствуете вину.",
+    "reason": "Faithful translation matching EN skeleton (no food/diet)"
+  },
+  {
+    "lang": "Russian",
+    "key": "path_wellness_d13_intent",
+    "oldVal": "Откажитесь от одного второстепенного дела на этой неделе ради сна или отдыха.",
+    "newVal": "Откажитесь от одного дела на этой неделе.",
+    "reason": "Faithful translation matching EN skeleton (no food/diet)"
+  },
+  {
+    "lang": "Russian",
+    "key": "path_wellness_d14_intent",
+    "oldVal": "Сколько сил вернулось к вам благодаря этому отказу?",
+    "newVal": "Что к вам вернулось?",
+    "reason": "Faithful translation matching EN skeleton (no food/diet)"
+  },
+  {
+    "lang": "Russian",
+    "key": "path_wellness_d16_title",
+    "oldVal": "Движение в радость",
+    "newVal": "Движение",
+    "reason": "Faithful translation matching EN skeleton (no food/diet)"
+  },
+  {
+    "lang": "Russian",
+    "key": "path_wellness_d16_intent",
+    "oldVal": "Сделайте сегодня любое приятное движение: прогулка, растяжка или танец.",
+    "newVal": "Сделайте сегодня одно движение телом, пусть даже самое малое.",
+    "reason": "Faithful translation matching EN skeleton (no food/diet)"
+  },
+  {
+    "lang": "Russian",
+    "key": "path_wellness_d20_title",
+    "oldVal": "Тишина",
+    "newVal": "Ничего не делайте",
+    "reason": "Faithful translation matching EN skeleton (no food/diet)"
+  },
+  {
+    "lang": "Russian",
+    "key": "path_wellness_d20_intent",
+    "oldVal": "Проведите 20 минут в полной тишине без музыки, подкастов и разговоров.",
+    "newVal": "Проведите двадцать минут совсем без внешнего шума и информации.",
+    "reason": "Faithful translation matching EN skeleton (no food/diet)"
+  },
+  {
+    "lang": "Russian",
+    "key": "path_wellness_d21_intent",
+    "oldVal": "Какое изменение подарило телу больше всего спокойствия и тонуса?",
+    "newVal": "Что из этого изменило ваше самочувствие?",
+    "reason": "Faithful translation matching EN skeleton (no food/diet)"
+  },
+  {
+    "lang": "Russian",
+    "key": "path_wellness_d22_title",
+    "oldVal": "Что прижилось",
+    "newVal": "Что сработало",
+    "reason": "Faithful translation matching EN skeleton (no food/diet)"
+  },
+  {
+    "lang": "Russian",
+    "key": "path_wellness_d22_intent",
+    "oldVal": "Какая полезная привычка дается вам легче всего?",
+    "newVal": "Какую практику было легче всего сохранять?",
+    "reason": "Faithful translation matching EN skeleton (no food/diet)"
+  },
+  {
+    "lang": "Russian",
+    "key": "path_wellness_d25_title",
+    "oldVal": "Еженедельный чек-ин",
+    "newVal": "Еженедельный сброс",
+    "reason": "Faithful translation matching EN skeleton (no food/diet)"
+  },
+  {
+    "lang": "Russian",
+    "key": "path_wellness_d25_intent",
+    "oldVal": "Выберите день и время, когда вы будете спрашивать себя: 'Как мое тело?'",
+    "newVal": "Выберите время, когда вы сверяетесь с собой.",
+    "reason": "Faithful translation matching EN skeleton (no food/diet)"
+  },
+  {
+    "lang": "Russian",
+    "key": "path_wellness_d27_title",
+    "oldVal": "Попросите о поддержке",
+    "newVal": "Попросите",
+    "reason": "Faithful translation matching EN skeleton (no food/diet)"
+  },
+  {
+    "lang": "Russian",
+    "key": "path_wellness_d27_intent",
+    "oldVal": "Скажите близким, в чем вам нужна помощь для сохранения здоровья.",
+    "newVal": "Скажите одному человеку, что вам от него нужно.",
+    "reason": "Faithful translation matching EN skeleton (no food/diet)"
+  },
+  {
+    "lang": "Russian",
+    "key": "path_wellness_d28_intent",
+    "oldVal": "Одно главное правило благополучия, которое вы будете твердо защищать.",
+    "newVal": "Одна вещь, которую вы будете защищать.",
+    "reason": "Faithful translation matching EN skeleton (no food/diet)"
+  },
+  {
+    "lang": "Russian",
+    "key": "path_wellness_d30_intent",
+    "oldVal": "Запишите, что означает истинное благополучие и здоровье лично для вас.",
+    "newVal": "Запишите, как выглядит настоящее благополучие для вас.",
+    "reason": "Faithful translation matching EN skeleton (no food/diet)"
+  },
+  {
+    "lang": "Bulgarian",
+    "key": "path_career_d30_intent",
+    "oldVal": "Запишете съвета, който бихте дали на себе си от ден 1.",
+    "newVal": "Запишете изречението, което бихте казали на себе си в ден 1.",
+    "reason": "Changed \"съвет\" (advice) to \"изречение\" (sentence)"
+  },
+  {
+    "lang": "Bulgarian",
+    "key": "path_love_single_d24_title",
+    "oldVal": "Червени флагове",
+    "newVal": "Без компромиси",
+    "reason": "Changed from \"Червени флагове\""
+  },
+  {
+    "lang": "Bulgarian",
+    "key": "path_love_single_d24_intent",
+    "oldVal": "Запишете три предупредителни знака, заради които ще се отдръпнете веднага.",
+    "newVal": "Запишете трите неща, с които няма да направите компромис.",
+    "reason": "Retranslated faithfully"
+  },
+  {
+    "lang": "Bulgarian",
+    "key": "path_love_single_d25_title",
+    "oldVal": "Зелени флагове",
+    "newVal": "Ранният знак",
+    "reason": "Changed from \"Зелени флагове\""
+  },
+  {
+    "lang": "Bulgarian",
+    "key": "path_love_single_d25_intent",
+    "oldVal": "Запишете три признака, които ви насърчават да се отворите.",
+    "newVal": "Посочете червения флаг, според който ще действате следващия път.",
+    "reason": "Retranslated faithfully"
+  },
+  {
+    "lang": "Bulgarian",
+    "key": "path_love_single_d26_title",
+    "oldVal": "Вашата подкрепа",
+    "newVal": "Вашите хора",
+    "reason": "Faithful title"
+  },
+  {
+    "lang": "Bulgarian",
+    "key": "path_love_single_d26_intent",
+    "oldVal": "Кой е човекът, с когото ще обсъждате срещите си без преструвки?",
+    "newVal": "На кого се обаждате, когато нещата се объркат?",
+    "reason": "Retranslated faithfully"
+  },
+  {
+    "lang": "Bulgarian",
+    "key": "path_love_single_d27_title",
+    "oldVal": "Следващите 30 дни",
+    "newVal": "Проявете състрадание",
+    "reason": "Changed from \"Следващите 30 дни\""
+  },
+  {
+    "lang": "Bulgarian",
+    "key": "path_love_single_d27_intent",
+    "oldVal": "Едно ясно обещание към любовния ви живот за предстоящия месец.",
+    "newVal": "Запишете какво бихте казали на приятел във вашето положение.",
+    "reason": "Retranslated faithfully"
+  },
+  {
+    "lang": "Bulgarian",
+    "key": "path_love_single_d28_title",
+    "oldVal": "Споделете напредъка",
+    "newVal": "Следващите 30 дни",
+    "reason": "Changed from \"Споделете напредъка\""
+  },
+  {
+    "lang": "Bulgarian",
+    "key": "path_love_single_d28_intent",
+    "oldVal": "Разкажете на приятеля от ден 20 как се развиват нещата.",
+    "newVal": "Едно нещо, което ще направите по различен начин.",
+    "reason": "Retranslated faithfully"
+  },
+  {
+    "lang": "Bulgarian",
+    "key": "path_love_single_d30_intent",
+    "oldVal": "Запишете обещание към себе си в любовта.",
+    "newVal": "Запишете в кого се превръщате.",
+    "reason": "Retranslated faithfully"
+  },
+  {
+    "lang": "Bulgarian",
+    "key": "path_love_rel_d1_title",
+    "oldVal": "Реалността",
+    "newVal": "Пропастта",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Bulgarian",
+    "key": "path_love_rel_d1_intent",
+    "oldVal": "Опишете състоянието на връзката си в едно честно изречение.",
+    "newVal": "Посочете какво липсва между вас.",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Bulgarian",
+    "key": "path_love_rel_d2_title",
+    "oldVal": "Порочният кръг",
+    "newVal": "Доброто",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Bulgarian",
+    "key": "path_love_rel_d2_intent",
+    "oldVal": "Опишете спора, който се повтаря отново и отново между вас.",
+    "newVal": "Запишете три неща, които все още работят.",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Bulgarian",
+    "key": "path_love_rel_d3_title",
+    "oldVal": "Неизказаното",
+    "newVal": "Омагьосаният кръг",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Bulgarian",
+    "key": "path_love_rel_d3_intent",
+    "oldVal": "Запишете това, което се колебаете да кажете на партньора си.",
+    "newVal": "Опишете спора, който продължавате да водите.",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Bulgarian",
+    "key": "path_love_rel_d4_title",
+    "oldVal": "Скритата обида",
+    "newVal": "Вашата роля",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Bulgarian",
+    "key": "path_love_rel_d4_intent",
+    "oldVal": "Посочете нещо, за което все още таите горчивина.",
+    "newVal": "Запишете своята роля в този омагьосан кръг.",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Bulgarian",
+    "key": "path_love_rel_d5_title",
+    "oldVal": "Признателност",
+    "newVal": "Техният свят",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Bulgarian",
+    "key": "path_love_rel_d5_intent",
+    "oldVal": "Запишете три неща, за които искрено цените партньора си, но рядко го казвате.",
+    "newVal": "Запишете какъв товар според вас носи партньорът ви в момента.",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Bulgarian",
+    "key": "path_love_rel_d6_title",
+    "oldVal": "Вашата роля",
+    "newVal": "Последният път",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Bulgarian",
+    "key": "path_love_rel_d6_intent",
+    "oldVal": "Какъв е личният ви принос в онзи повтарящ се спор от ден 2?",
+    "newVal": "Кога за последно се почувствахте близки? Какво се случваше?",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Bulgarian",
+    "key": "path_love_rel_d7_intent",
+    "oldVal": "Кое осъзнаване през тази седмица изискваше най-много смелост?",
+    "newVal": "Кой от вашите отговори би изненадал партньора ви?",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Bulgarian",
+    "key": "path_love_rel_d8_title",
+    "oldVal": "Разговорът",
+    "newVal": "Огорчението",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Bulgarian",
+    "key": "path_love_rel_d8_intent",
+    "oldVal": "Изберете една тема от неизказаното за спокоен и откровен разговор.",
+    "newVal": "Запишете какво все още не сте простили.",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Bulgarian",
+    "key": "path_love_rel_d9_title",
+    "oldVal": "Точният момент",
+    "newVal": "Старо или ново",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Bulgarian",
+    "key": "path_love_rel_d9_intent",
+    "oldVal": "Изберете време, в което и двамата сте спокойни и без разсейвания.",
+    "newVal": "Преценете дали става дума за сега, или за нещо по-старо.",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Bulgarian",
+    "key": "path_love_rel_d10_title",
+    "oldVal": "Изслушайте без спор",
+    "newVal": "Сметката",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Bulgarian",
+    "key": "path_love_rel_d10_intent",
+    "oldVal": "Слушайте партньора си 10 минути, без да го прекъсвате или да се защитавате.",
+    "newVal": "Избройте нещата, за които водите негласна сметка.",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Bulgarian",
+    "key": "path_love_rel_d11_title",
+    "oldVal": "Какво ви трябва",
+    "newVal": "Зачеркнете едно",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Bulgarian",
+    "key": "path_love_rel_d11_intent",
+    "oldVal": "Изразете желанието си през 'за мен е важно', а не през упрек.",
+    "newVal": "Премахнете едно нещо от списъка с упреци.",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Bulgarian",
+    "key": "path_love_rel_d12_title",
+    "oldVal": "Общата основа",
+    "newVal": "Предположението",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Bulgarian",
+    "key": "path_love_rel_d12_intent",
+    "oldVal": "За какво сте съгласни и двамата, дори ако спорите за детайлите?",
+    "newVal": "Посочете нещо, което предполагате за тях, но никога не сте проверявали.",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Bulgarian",
+    "key": "path_love_rel_d13_title",
+    "oldVal": "Малък жест",
+    "newVal": "Попитайте",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Bulgarian",
+    "key": "path_love_rel_d13_intent",
+    "oldVal": "Направете нещо мило за партньора си, без да очаквате нищо в замяна.",
+    "newVal": "Задайте им въпроса, вместо да предполагате.",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Bulgarian",
+    "key": "path_love_rel_d14_intent",
+    "oldVal": "Промени ли се атмосферата между вас?",
+    "newVal": "Какво ви отговориха?",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Bulgarian",
+    "key": "path_love_rel_d15_title",
+    "oldVal": "Време само за двама",
+    "newVal": "Кажете истината",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Bulgarian",
+    "key": "path_love_rel_d15_intent",
+    "oldVal": "Планирайте един час тази седмица само за вас двамата без телефони.",
+    "newVal": "Кажете им едно нещо от седмица 1.",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Bulgarian",
+    "key": "path_love_rel_d16_title",
+    "oldVal": "Без стари сметки",
+    "newVal": "Сменете хода",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Bulgarian",
+    "key": "path_love_rel_d16_intent",
+    "oldVal": "Прекарайте този час, без да споменавате минали проблеми и обиди.",
+    "newVal": "Следващия път, когато спорът започне, направете обратното на обичайното.",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Bulgarian",
+    "key": "path_love_rel_d17_title",
+    "oldVal": "Попитайте партньора",
+    "newVal": "Попитайте от какво имат нужда",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Bulgarian",
+    "key": "path_love_rel_d17_intent",
+    "oldVal": "Попитайте: 'От какво имаш най-голяма нужда от мен тази седмица?'",
+    "newVal": "Попитайте от какво имат нужда и просто изслушайте.",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Bulgarian",
+    "key": "path_love_rel_d18_title",
+    "oldVal": "Чуйте отговора",
+    "newVal": "Направете крачка",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Bulgarian",
+    "key": "path_love_rel_d18_intent",
+    "oldVal": "Направете това, за което партньорът ви помоли, ако е по силите ви.",
+    "newVal": "Направете това, за което са ви молили повече от веднъж.",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Bulgarian",
+    "key": "path_love_rel_d19_title",
+    "oldVal": "Границата",
+    "newVal": "Време",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Bulgarian",
+    "key": "path_love_rel_d19_intent",
+    "oldVal": "Определете граница около връзката ви, която и двамата искате да пазите.",
+    "newVal": "Отделете един час с тях в календара си тази седмица.",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Bulgarian",
+    "key": "path_love_rel_d20_title",
+    "oldVal": "Споразумението",
+    "newVal": "На глас",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Bulgarian",
+    "key": "path_love_rel_d20_intent",
+    "oldVal": "Преразгледайте едно остаряло битово или емоционално правило между вас.",
+    "newVal": "Кажете им едно конкретно нещо, което забелязахте и оценихте.",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Bulgarian",
+    "key": "path_love_rel_d21_intent",
+    "oldVal": "Кое действие създаде най-силно усещане за близост?",
+    "newVal": "Какво се промени?",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Bulgarian",
+    "key": "path_love_rel_d22_title",
+    "oldVal": "Какво помогна",
+    "newVal": "Какво проработи",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Bulgarian",
+    "key": "path_love_rel_d22_intent",
+    "oldVal": "Кой момент през седмицата ви накара да се усмихнете заедно?",
+    "newVal": "Коя ваша постъпка даде най-добър резултат?",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Bulgarian",
+    "key": "path_love_rel_d23_title",
+    "oldVal": "Вашият ритуал",
+    "newVal": "Ритуалът",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Bulgarian",
+    "key": "path_love_rel_d23_intent",
+    "oldVal": "Създайте малък общ ритуал, който да практикувате редовно.",
+    "newVal": "Изберете едно нещо, което ще продължите да правите всяка седмица.",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Bulgarian",
+    "key": "path_love_rel_d24_title",
+    "oldVal": "План при напрежение",
+    "newVal": "Сигналът",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Bulgarian",
+    "key": "path_love_rel_d24_intent",
+    "oldVal": "Уговорете се какво правите, когато познатият спор започне отново.",
+    "newVal": "Разберете се как ще сигнализирате, когато омагьосаният кръг започне.",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Bulgarian",
+    "key": "path_love_rel_d25_title",
+    "oldVal": "Следващите 30 дни",
+    "newVal": "Сдобряването",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Bulgarian",
+    "key": "path_love_rel_d25_intent",
+    "oldVal": "Едно водещо намерение за задълбочаване на връзката през идния месец.",
+    "newVal": "Решете как се връщате един към друг след скарване.",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Bulgarian",
+    "key": "path_love_rel_d26_title",
+    "oldVal": "Изкажете благодарност",
+    "newVal": "Вашата граница",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Bulgarian",
+    "key": "path_love_rel_d26_intent",
+    "oldVal": "Кажете на глас на партньора си нещата, които записахте в ден 5.",
+    "newVal": "Посочете какво няма да приемете в дългосрочен план.",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Bulgarian",
+    "key": "path_love_rel_d27_title",
+    "oldVal": "Проверка на климата",
+    "newVal": "Честна проверка",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Bulgarian",
+    "key": "path_love_rel_d27_intent",
+    "oldVal": "Оценете атмосферата във връзката си по скала от 1 до 5.",
+    "newVal": "Подобряват ли се нещата, или просто се справяте с тях?",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Bulgarian",
+    "key": "path_love_rel_d28_title",
+    "oldVal": "Прочетете отново ден 3",
+    "newVal": "Следващите 30 дни",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Bulgarian",
+    "key": "path_love_rel_d28_intent",
+    "oldVal": "Остана ли нещо важно от неизказаните теми?",
+    "newVal": "Едно нещо, което да продължите да градите.",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Bulgarian",
+    "key": "path_love_rel_d29_intent",
+    "oldVal": "Сравнете първото си изречение с това как се чувствате днес.",
+    "newVal": "Промени ли се дистанцията?",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Bulgarian",
+    "key": "path_love_rel_d30_intent",
+    "oldVal": "Запишете обща надежда или обещание за бъдещето на връзката.",
+    "newVal": "Запишете как искате да изглежда това след една година.",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Bulgarian",
+    "key": "path_growth_d1_title",
+    "oldVal": "Началната точка",
+    "newVal": "Изречението",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Bulgarian",
+    "key": "path_growth_d1_intent",
+    "oldVal": "Опишете човека, който сте днес, в три честни изречения.",
+    "newVal": "Запишете какво искате да бъде различно след 30 дни.",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Bulgarian",
+    "key": "path_growth_d2_title",
+    "oldVal": "Старият навик",
+    "newVal": "Вашият ден",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Bulgarian",
+    "key": "path_growth_d2_intent",
+    "oldVal": "Посочете една реакция или навик, който отдавна сте надраснали.",
+    "newVal": "Проследете къде реално отиват часовете ви.",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Bulgarian",
+    "key": "path_growth_d3_title",
+    "oldVal": "Какво ви спира",
+    "newVal": "Притеглянето",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Bulgarian",
+    "key": "path_growth_d3_intent",
+    "oldVal": "Запишете съмнението, което вашият вътрешен критик повтаря най-често.",
+    "newVal": "Към какво посягате, когато избягвате нещо?",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Bulgarian",
+    "key": "path_growth_d4_title",
+    "oldVal": "Вашата сила",
+    "newVal": "Гласът",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Bulgarian",
+    "key": "path_growth_d4_intent",
+    "oldVal": "В какво сте истински добри, дори да сте свикнали да го омаловажавате?",
+    "newVal": "Запишете какво си казвате, когато се провалите.",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Bulgarian",
+    "key": "path_growth_d5_title",
+    "oldVal": "Къде се криете",
+    "newVal": "Доказателствата",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Bulgarian",
+    "key": "path_growth_d5_intent",
+    "oldVal": "В коя сфера на живота умишлено стоите в сянка?",
+    "newVal": "Три пъти, в които направихте нещо трудно.",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Bulgarian",
+    "key": "path_growth_d6_title",
+    "oldVal": "Чуждите очаквания",
+    "newVal": "Неизказаното желание",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Bulgarian",
+    "key": "path_growth_d6_intent",
+    "oldVal": "Посочете нещо, което правите само за да угодите на другите.",
+    "newVal": "Какво искате, но не изричате на глас?",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Bulgarian",
+    "key": "path_growth_d7_intent",
+    "oldVal": "Кое от записаното тази седмица прозвуча най-вярно за вас?",
+    "newVal": "Какъв модел се прояви?",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Bulgarian",
+    "key": "path_growth_d8_title",
+    "oldVal": "Откажете се от ролята",
+    "newVal": "Етикетът",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Bulgarian",
+    "key": "path_growth_d8_intent",
+    "oldVal": "Спрете да правите едно нещо, продиктувано само от желание за одобрение.",
+    "newVal": "Запишете етикета, който сами сте си поставили.",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Bulgarian",
+    "key": "path_growth_d9_title",
+    "oldVal": "Честен отговор",
+    "newVal": "Откъде дойде",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Bulgarian",
+    "key": "path_growth_d9_intent",
+    "oldVal": "Кажете 'не' на нещо, за което преди бихте се съгласили от любезност.",
+    "newVal": "Кой го каза пръв?",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Bulgarian",
+    "key": "path_growth_d10_title",
+    "oldVal": "Вътрешният диалог",
+    "newVal": "Проверете го",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Bulgarian",
+    "key": "path_growth_d10_intent",
+    "oldVal": "Запишете какво си казвате при грешка и го заменете с подкрепа.",
+    "newVal": "Едно доказателство срещу този етикет.",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Bulgarian",
+    "key": "path_growth_d11_title",
+    "oldVal": "Зона на растеж",
+    "newVal": "Сравнението",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Bulgarian",
+    "key": "path_growth_d11_intent",
+    "oldVal": "В коя област се чувствате начинаещи, но силно искате да се развиете?",
+    "newVal": "С кого се сравнявате и защо точно с него?",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Bulgarian",
+    "key": "path_growth_d12_title",
+    "oldVal": "Едно смело действие",
+    "newVal": "Спрете едно",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Bulgarian",
+    "key": "path_growth_d12_intent",
+    "oldVal": "Направете нещо, което леко ви притеснява, но разширява зоната ви на комфорт.",
+    "newVal": "Посочете едно нещо, което ще спрете да правите тази седмица.",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Bulgarian",
+    "key": "path_growth_d13_title",
+    "oldVal": "Дневник на успехите",
+    "newVal": "Простете си едно",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Bulgarian",
+    "key": "path_growth_d13_intent",
+    "oldVal": "Запишете три неща, с които се справихте отлично напоследък.",
+    "newVal": "Запишете едно нещо, за което ще спрете да се упреквате.",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Bulgarian",
+    "key": "path_growth_d14_intent",
+    "oldVal": "Какво усещане се появи, когато спряхте да угаждате на всички?",
+    "newVal": "Какво утихна?",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Bulgarian",
+    "key": "path_growth_d15_title",
+    "oldVal": "Време за вас",
+    "newVal": "Най-малката версия",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Bulgarian",
+    "key": "path_growth_d15_intent",
+    "oldVal": "Отделете 30 минути само за занимание, което ви вдъхновява отвътре.",
+    "newVal": "Сведете целта от ден 1 до нещо, което можете да направите днес.",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Bulgarian",
+    "key": "path_growth_d16_title",
+    "oldVal": "Чист фокус",
+    "newVal": "Направете го",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Bulgarian",
+    "key": "path_growth_d16_intent",
+    "oldVal": "Прекарайте този ден, без да се сравнявате с никого в социалните мрежи.",
+    "newVal": "Днес, в пиковия ви час.",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Bulgarian",
+    "key": "path_growth_d17_title",
+    "oldVal": "Вдъхновяващ пример",
+    "newVal": "Отново",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Bulgarian",
+    "key": "path_growth_d17_intent",
+    "oldVal": "Помислете за човек, чийто път ви вдъхновява, и назовете ключовото му качество.",
+    "newVal": "Направете го отново.",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Bulgarian",
+    "key": "path_growth_d18_title",
+    "oldVal": "Проява на смелост",
+    "newVal": "Кажете на някого",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Bulgarian",
+    "key": "path_growth_d18_intent",
+    "oldVal": "Изразете истинското си мнение в ситуация, в която преди бихте замълчали.",
+    "newVal": "Изречете целта на глас пред един човек.",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Bulgarian",
+    "key": "path_growth_d19_title",
+    "oldVal": "Простете си",
+    "newVal": "Трудното",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Bulgarian",
+    "key": "path_growth_d19_intent",
+    "oldVal": "Освободете се от една минала грешка. Тогава сте постъпили според силите си.",
+    "newVal": "Направете това, което отлагате от седмици.",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Bulgarian",
+    "key": "path_growth_d20_title",
+    "oldVal": "Вашите ценности",
+    "newVal": "Осъзната почивка",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Bulgarian",
+    "key": "path_growth_d20_intent",
+    "oldVal": "Запишете три водещи ценности, които направляват житейските ви избори.",
+    "newVal": "Отделете един час без продуктивност, без вина.",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Bulgarian",
+    "key": "path_growth_d21_intent",
+    "oldVal": "Кои нови реакции започнаха да стават по-естествени за вас?",
+    "newVal": "В колко дни се появихте за себе си?",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Bulgarian",
+    "key": "path_growth_d22_title",
+    "oldVal": "Вашата опора",
+    "newVal": "Какво проработи",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Bulgarian",
+    "key": "path_growth_d22_intent",
+    "oldVal": "Коя вътрешна опора ви помогна най-много през тези три седмици?",
+    "newVal": "Кой ден беше най-лесен? Защо?",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Bulgarian",
+    "key": "path_growth_d23_title",
+    "oldVal": "Сутрешно намерение",
+    "newVal": "Котвата",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Bulgarian",
+    "key": "path_growth_d23_intent",
+    "oldVal": "Започвайте сутринта с въпроса: 'Какво днес ще ме зареди със сила и радост?'",
+    "newVal": "Свържете навика с нещо, което вече правите ежедневно.",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Bulgarian",
+    "key": "path_growth_d24_title",
+    "oldVal": "Вашата среда",
+    "newVal": "План при пропуск",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Bulgarian",
+    "key": "path_growth_d24_intent",
+    "oldVal": "Запишете кои хора подкрепят растежа ви и кои ви дърпат назад.",
+    "newVal": "Решете какво ще направите в деня след пропуск.",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Bulgarian",
+    "key": "path_growth_d25_title",
+    "oldVal": "Следващите 30 дни",
+    "newVal": "Вашите хора",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Bulgarian",
+    "key": "path_growth_d25_intent",
+    "oldVal": "Формулирайте главната посока на личното си развитие за идния месец.",
+    "newVal": "Кой прави това по-лесно?",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Bulgarian",
+    "key": "path_growth_d26_title",
+    "oldVal": "Инвестиция в себе си",
+    "newVal": "Следващото ниво",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Bulgarian",
+    "key": "path_growth_d26_intent",
+    "oldVal": "Решете какъв ресурс (време, енергия, средства) ще вложите в себе си.",
+    "newVal": "Коя е малко по-трудната версия на това?",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Bulgarian",
+    "key": "path_growth_d27_title",
+    "oldVal": "Отпразнувайте пътя",
+    "newVal": "Доказателството",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Bulgarian",
+    "key": "path_growth_d27_intent",
+    "oldVal": "Направете си малък празник или подарък в чест на извървяното.",
+    "newVal": "Запишете какво реално направихте за 30 дни.",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Bulgarian",
+    "key": "path_growth_d28_title",
+    "oldVal": "Прочетете отново ден 3",
+    "newVal": "Новият етикет",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Bulgarian",
+    "key": "path_growth_d28_intent",
+    "oldVal": "Как се промени гласът на вътрешния критик за това време?",
+    "newVal": "Пренапишете изречението си от ден 8.",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Bulgarian",
+    "key": "path_growth_d29_intent",
+    "oldVal": "Сравнете първите си три изречения с това как се усещате днес.",
+    "newVal": "Колко близо сте?",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Bulgarian",
+    "key": "path_growth_d30_intent",
+    "oldVal": "Напишете писмо на признание и благодарност към себе си.",
+    "newVal": "Опишете следващите 30 дни в едно изречение.",
+    "reason": "Faithful translation matching EN skeleton"
+  },
+  {
+    "lang": "Bulgarian",
+    "key": "path_wellness_d1_title",
+    "oldVal": "Тялото днес",
+    "newVal": "Източването",
+    "reason": "Faithful translation matching EN skeleton (no food/diet)"
+  },
+  {
+    "lang": "Bulgarian",
+    "key": "path_wellness_d1_intent",
+    "oldVal": "Опишете физическото и емоционалното си състояние в момента.",
+    "newVal": "Посочете какво ви отнема най-много сили в момента.",
+    "reason": "Faithful translation matching EN skeleton (no food/diet)"
+  },
+  {
+    "lang": "Bulgarian",
+    "key": "path_wellness_d2_title",
+    "oldVal": "Графика на енергията",
+    "newVal": "Карта на енергията",
+    "reason": "Faithful translation matching EN skeleton (no food/diet)"
+  },
+  {
+    "lang": "Bulgarian",
+    "key": "path_wellness_d2_intent",
+    "oldVal": "Отбележете часовете, когато сте най-жизнени, и тези с най-голям спад.",
+    "newVal": "Отбележете енергията си по скала от 1 до 5 в три момента днес.",
+    "reason": "Faithful translation matching EN skeleton (no food/diet)"
+  },
+  {
+    "lang": "Bulgarian",
+    "key": "path_wellness_d3_title",
+    "oldVal": "Какво взема сили",
+    "newVal": "Истината за съня",
+    "reason": "Faithful translation matching EN skeleton (no food/diet)"
+  },
+  {
+    "lang": "Bulgarian",
+    "key": "path_wellness_d3_intent",
+    "oldVal": "Посочете навика, който най-силно изтощава тялото ви.",
+    "newVal": "Запишете кога реално си лягате и кога искате.",
+    "reason": "Faithful translation matching EN skeleton (no food/diet)"
+  },
+  {
+    "lang": "Bulgarian",
+    "key": "path_wellness_d4_title",
+    "oldVal": "Какво възстановява",
+    "newVal": "Товарът",
+    "reason": "Faithful translation matching EN skeleton (no food/diet)"
+  },
+  {
+    "lang": "Bulgarian",
+    "key": "path_wellness_d4_intent",
+    "oldVal": "Запишете заниманието, което винаги ви кара да се чувствате отпочинали.",
+    "newVal": "Избройте всичко, което носите в момента, на работа и у дома.",
+    "reason": "Faithful translation matching EN skeleton (no food/diet)"
+  },
+  {
+    "lang": "Bulgarian",
+    "key": "path_wellness_d5_title",
+    "oldVal": "Сънят",
+    "newVal": "Презареждането",
+    "reason": "Faithful translation matching EN skeleton (no food/diet)"
+  },
+  {
+    "lang": "Bulgarian",
+    "key": "path_wellness_d5_intent",
+    "oldVal": "Колко часа спахте средно тази седмица и как се събуждате сутрин?",
+    "newVal": "Какво наистина ви възстановява, а не какво смятате, че би трябвало.",
+    "reason": "Faithful translation matching EN skeleton (no food/diet)"
+  },
+  {
+    "lang": "Bulgarian",
+    "key": "path_wellness_d6_title",
+    "oldVal": "Сигналът за претоварване",
+    "newVal": "Вашият сигнал",
+    "reason": "Faithful translation matching EN skeleton (no food/diet)"
+  },
+  {
+    "lang": "Bulgarian",
+    "key": "path_wellness_d6_intent",
+    "oldVal": "По какъв първи телесен признак разбирате, че трябва да спрете?",
+    "newVal": "Как тялото ви казва, че сте прекрачили границата?",
+    "reason": "Faithful translation matching EN skeleton (no food/diet)"
+  },
+  {
+    "lang": "Bulgarian",
+    "key": "path_wellness_d7_intent",
+    "oldVal": "Кое от тези наблюдения беше най-яркият сигнал за вас?",
+    "newVal": "Какъв модел се очерта в картата на енергията ви?",
+    "reason": "Faithful translation matching EN skeleton (no food/diet)"
+  },
+  {
+    "lang": "Bulgarian",
+    "key": "path_wellness_d8_title",
+    "oldVal": "Грижа за тялото",
+    "newVal": "Задължението",
+    "reason": "Faithful translation matching EN skeleton (no food/diet)"
+  },
+  {
+    "lang": "Bulgarian",
+    "key": "path_wellness_d8_intent",
+    "oldVal": "Добавете един прост физически ритуал за благополучието си днес.",
+    "newVal": "Посочете едно нещо, което правите само защото смятате, че трябва.",
+    "reason": "Faithful translation matching EN skeleton (no food/diet)"
+  },
+  {
+    "lang": "Bulgarian",
+    "key": "path_wellness_d9_title",
+    "oldVal": "Пауза за дишане",
+    "newVal": "Откажете се",
+    "reason": "Faithful translation matching EN skeleton (no food/diet)"
+  },
+  {
+    "lang": "Bulgarian",
+    "key": "path_wellness_d9_intent",
+    "oldVal": "Направете три бавни дълбоки вдишвания в момент на работно напрежение.",
+    "newVal": "Решете как ще спрете да го правите за един месец.",
+    "reason": "Faithful translation matching EN skeleton (no food/diet)"
+  },
+  {
+    "lang": "Bulgarian",
+    "key": "path_wellness_d10_title",
+    "oldVal": "Граница с екрана",
+    "newVal": "Винаги на линия",
+    "reason": "Faithful translation matching EN skeleton (no food/diet)"
+  },
+  {
+    "lang": "Bulgarian",
+    "key": "path_wellness_d10_intent",
+    "oldVal": "Оставете телефона си един час преди сън тази вечер.",
+    "newVal": "Къде никога не изключвате?",
+    "reason": "Faithful translation matching EN skeleton (no food/diet)"
+  },
+  {
+    "lang": "Bulgarian",
+    "key": "path_wellness_d11_title",
+    "oldVal": "Храна за енергия",
+    "newVal": "Една граница",
+    "reason": "Faithful translation matching EN skeleton (no food/diet)"
+  },
+  {
+    "lang": "Bulgarian",
+    "key": "path_wellness_d11_intent",
+    "oldVal": "Обърнете внимание коя храна ви носи лекота и коя ви натежава.",
+    "newVal": "Изберете един час или едно място, което остава недосегаемо.",
+    "reason": "Faithful translation matching EN skeleton (no food/diet)"
+  },
+  {
+    "lang": "Bulgarian",
+    "key": "path_wellness_d12_title",
+    "oldVal": "Вината за почивката",
+    "newVal": "Вината",
+    "reason": "Faithful translation matching EN skeleton (no food/diet)"
+  },
+  {
+    "lang": "Bulgarian",
+    "key": "path_wellness_d12_intent",
+    "oldVal": "Запишете защо се чувствате виновни, когато почивате, и пуснете това чувство.",
+    "newVal": "Запишете от какво изпитвате вина, когато си почивате.",
+    "reason": "Faithful translation matching EN skeleton (no food/diet)"
+  },
+  {
+    "lang": "Bulgarian",
+    "key": "path_wellness_d13_title",
+    "oldVal": "Едно полезно 'не'",
+    "newVal": "Кажете не веднъж",
+    "reason": "Faithful translation matching EN skeleton (no food/diet)"
+  },
+  {
+    "lang": "Bulgarian",
+    "key": "path_wellness_d13_intent",
+    "oldVal": "Откажете се от една второстепенна задача в полза на съня или почивката.",
+    "newVal": "Откажете едно нещо тази седмица.",
+    "reason": "Faithful translation matching EN skeleton (no food/diet)"
+  },
+  {
+    "lang": "Bulgarian",
+    "key": "path_wellness_d14_intent",
+    "oldVal": "Колко енергия си върнахте благодарение на това решение?",
+    "newVal": "Какво си върнахте?",
+    "reason": "Faithful translation matching EN skeleton (no food/diet)"
+  },
+  {
+    "lang": "Bulgarian",
+    "key": "path_wellness_d16_title",
+    "oldVal": "Движение за радост",
+    "newVal": "Движение",
+    "reason": "Faithful translation matching EN skeleton (no food/diet)"
+  },
+  {
+    "lang": "Bulgarian",
+    "key": "path_wellness_d16_intent",
+    "oldVal": "Направете каквото и да е приятно движение днес: разходка, разтягане, танц.",
+    "newVal": "Направете едно движение с тялото си днес, колкото и малко да е.",
+    "reason": "Faithful translation matching EN skeleton (no food/diet)"
+  },
+  {
+    "lang": "Bulgarian",
+    "key": "path_wellness_d20_title",
+    "oldVal": "Пълна тишина",
+    "newVal": "Не правете нищо",
+    "reason": "Faithful translation matching EN skeleton (no food/diet)"
+  },
+  {
+    "lang": "Bulgarian",
+    "key": "path_wellness_d20_intent",
+    "oldVal": "Прекарайте 20 минути в пълна тишина без музика, подкасти или разговори.",
+    "newVal": "Отделете двадесет минути без никакви външни стимули.",
+    "reason": "Faithful translation matching EN skeleton (no food/diet)"
+  },
+  {
+    "lang": "Bulgarian",
+    "key": "path_wellness_d21_intent",
+    "oldVal": "Коя промяна донесе най-много спокойствие и жизненост на тялото ви?",
+    "newVal": "Кое от тях промени начина, по който се чувствахте?",
+    "reason": "Faithful translation matching EN skeleton (no food/diet)"
+  },
+  {
+    "lang": "Bulgarian",
+    "key": "path_wellness_d22_title",
+    "oldVal": "Какво се утвърди",
+    "newVal": "Какво проработи",
+    "reason": "Faithful translation matching EN skeleton (no food/diet)"
+  },
+  {
+    "lang": "Bulgarian",
+    "key": "path_wellness_d22_intent",
+    "oldVal": "Кой здравословен навик ви се удава най-леко?",
+    "newVal": "Коя практика беше най-лесна за поддържане?",
+    "reason": "Faithful translation matching EN skeleton (no food/diet)"
+  },
+  {
+    "lang": "Bulgarian",
+    "key": "path_wellness_d25_title",
+    "oldVal": "Седмичен въпрос",
+    "newVal": "Седмично сверяване",
+    "reason": "Faithful translation matching EN skeleton (no food/diet)"
+  },
+  {
+    "lang": "Bulgarian",
+    "key": "path_wellness_d25_intent",
+    "oldVal": "Изберете ден и час, в който да питате тялото си: 'От какво имаш нужда?'",
+    "newVal": "Изберете времето, в което да се вслушвате в себе си.",
+    "reason": "Faithful translation matching EN skeleton (no food/diet)"
+  },
+  {
+    "lang": "Bulgarian",
+    "key": "path_wellness_d27_title",
+    "oldVal": "Поискайте помощ",
+    "newVal": "Поискайте го",
+    "reason": "Faithful translation matching EN skeleton (no food/diet)"
+  },
+  {
+    "lang": "Bulgarian",
+    "key": "path_wellness_d27_intent",
+    "oldVal": "Кажете на близките си от каква подкрепа имате нужда, за да сте здрави.",
+    "newVal": "Кажете на един човек от какво имате нужда от него.",
+    "reason": "Faithful translation matching EN skeleton (no food/diet)"
+  },
+  {
+    "lang": "Bulgarian",
+    "key": "path_wellness_d28_intent",
+    "oldVal": "Едно важно правило за благополучие, което твърдо ще спазвате.",
+    "newVal": "Едно нещо, което ще защитавате.",
+    "reason": "Faithful translation matching EN skeleton (no food/diet)"
+  },
+  {
+    "lang": "Bulgarian",
+    "key": "path_wellness_d30_intent",
+    "oldVal": "Запишете какво означава истинско здраве и благополучие лично за вас.",
+    "newVal": "Запишете как изглежда благополучието за вас.",
+    "reason": "Faithful translation matching EN skeleton (no food/diet)"
+  },
+  {
+    "lang": "German",
+    "key": "path_career_d30_intent",
+    "oldVal": "Schreibe den Ratschlag auf, den du deinem Ich von Tag 1 geben würdest.",
+    "newVal": "Schreibe den Satz auf, den du dir an Tag 1 sagen würdest.",
+    "reason": "Changed \"Ratschlag\" (advice) to \"Satz\" (sentence)"
+  },
+  {
+    "lang": "German",
+    "key": "path_growth_d28_title",
+    "oldVal": "Das neue Selbstbild",
+    "newVal": "Das neue Etikett",
+    "reason": "Changed from \"Das neue Selbstbild\""
+  },
+  {
+    "lang": "German",
+    "key": "path_growth_d28_intent",
+    "oldVal": "Formuliere deinen Satz von Tag 8 neu, voller Selbstvertrauen und Stärke.",
+    "newVal": "Schreibe deinen Satz von Tag 8 neu.",
+    "reason": "Removed added fluff: \"voller Selbstvertrauen und Stärke\""
+  },
+  {
+    "lang": "German",
+    "key": "path_growth_d30_intent",
+    "oldVal": "Fasse deine nächsten 30 Tage in einem einzigen kraftvollen Satz zusammen.",
+    "newVal": "Schreibe die nächsten 30 Tage in einem Satz auf.",
+    "reason": "Removed added fluff: \"kraftvollen\""
+  },
+  {
+    "lang": "German",
+    "key": "path_wellness_d17_intent",
+    "oldVal": "Verbringe heute bewusst etwas Zeit an der frischen Luft und im Tageslicht.",
+    "newVal": "Verbringe heute Zeit im Freien.",
+    "reason": "Removed fluff: \"an der frischen Luft und im Tageslicht\""
+  },
+  {
+    "lang": "German",
+    "key": "path_wellness_d18_intent",
+    "oldVal": "Nimm dir vor dem Einschlafen Zeit für etwas Entspannendes ohne jeden Bildschirm.",
+    "newVal": "Tu vor dem Schlafen eine Sache ohne Bildschirm.",
+    "reason": "Removed fluff: \"etwas Entspannendes\""
+  },
+  {
+    "lang": "German",
+    "key": "path_wellness_d20_title",
+    "oldVal": "Reine Stille",
+    "newVal": "Tu nichts",
+    "reason": "Changed from \"Reine Stille\""
+  },
+  {
+    "lang": "German",
+    "key": "path_wellness_d20_intent",
+    "oldVal": "Gönne dir 20 Minuten ohne jede Ablenkung, Medien oder Reize.",
+    "newVal": "Nimm dir zwanzig Minuten ganz ohne jeden Input.",
+    "reason": "Faithful translation: \"Take twenty minutes with no input at all\""
+  },
+  {
+    "lang": "German",
+    "key": "path_wellness_d21_intent",
+    "oldVal": "Welche Maßnahme hat dein Wohlbefinden am stärksten spürbar verbessert?",
+    "newVal": "Welche davon hat verändert, wie du dich fühlst?",
+    "reason": "Faithful translation: \"Which one changed how you felt?\""
+  },
+  {
+    "lang": "German",
+    "key": "path_wellness_d22_intent",
+    "oldVal": "Welche gesunde Gewohnheit ließ sich am einfachsten durchhalten?",
+    "newVal": "Welche Übung fiel dir am leichtesten beizubehalten?",
+    "reason": "Faithful translation: \"Which practice was easiest to keep?\""
+  },
+  {
+    "lang": "German",
+    "key": "path_wellness_d27_title",
+    "oldVal": "Bedarf äußern",
+    "newVal": "Bitte darum",
+    "reason": "Faithful title"
+  },
+  {
+    "lang": "German",
+    "key": "path_wellness_d27_intent",
+    "oldVal": "Sage einer nahestehenden Person, welche Unterstützung du brauchst, um gesund zu bleiben.",
+    "newVal": "Sag einer Person, was du von ihr brauchst.",
+    "reason": "Removed added fluff: \"um gesund zu bleiben\""
+  },
+  {
+    "lang": "German",
+    "key": "path_wellness_d28_intent",
+    "oldVal": "Eine wichtige Wohlfühl-Routine, die du felsenfest verteidigen wirst.",
+    "newVal": "Eine Sache, die du schützen wirst.",
+    "reason": "Removed added fluff: \"Eine wichtige Wohlfühl-Routine, die du felsenfest verteidigen wirst\""
+  },
+  {
+    "lang": "German",
+    "key": "path_wellness_d30_intent",
+    "oldVal": "Schreibe auf, was ganzheitliches Wohlbefinden für dich persönlich bedeutet.",
+    "newVal": "Schreibe auf, wie Wohlbefinden für dich aussieht.",
+    "reason": "Faithful translation: \"Write what well looks like for you\""
+  },
+  {
+    "lang": "Spanish",
+    "key": "path_career_d14_intent",
+    "oldVal": "¿Qué peso ya no estás cargando?",
+    "newVal": "¿Qué carga ya no estás llevando?",
+    "reason": "BANNED TERM REMOVAL: Replaced \"peso\" (weight)"
+  },
+  {
+    "lang": "Spanish",
+    "key": "path_career_d24_intent",
+    "oldVal": "Escribe un objetivo para el próximo mes.",
+    "newVal": "Escribe el único objetivo para el próximo mes.",
+    "reason": "Faithful translation: \"Write the one goal for next month\""
+  },
+  {
+    "lang": "Spanish",
+    "key": "path_growth_d28_intent",
+    "oldVal": "Reescribe tu frase del Día 8 desde tu verdadera fortaleza.",
+    "newVal": "Reescribe tu frase del Día 8.",
+    "reason": "Removed added fluff: \"desde tu verdadera fortaleza\""
+  },
+  {
+    "lang": "Spanish",
+    "key": "path_growth_d30_intent",
+    "oldVal": "Escribe tus próximos 30 días resumidos en una sola frase.",
+    "newVal": "Escribe los próximos 30 días en una sola frase.",
+    "reason": "Faithful translation"
+  },
+  {
+    "lang": "Spanish",
+    "key": "path_wellness_d5_intent",
+    "oldVal": "¿Qué actividad te restaura de verdad, no lo que crees que debería hacerlo?",
+    "newVal": "Lo que te restaura de verdad, no lo que crees que debería.",
+    "reason": "Direct prompt without conversational interrogative"
+  },
+  {
+    "lang": "Spanish",
+    "key": "path_wellness_d20_title",
+    "oldVal": "Pausa en blanco",
+    "newVal": "No hagas nada",
+    "reason": "Changed from \"Pausa en blanco\""
+  },
+  {
+    "lang": "Spanish",
+    "key": "path_wellness_d20_intent",
+    "oldVal": "Pasa veinte minutos en silencio absoluto, sin estímulos ni información.",
+    "newVal": "Tómate veinte minutos sin ningún tipo de estímulo.",
+    "reason": "Faithful translation: \"Take twenty minutes with no input at all\""
+  },
+  {
+    "lang": "Spanish",
+    "key": "path_wellness_d21_intent",
+    "oldVal": "¿Cuál de estas acciones transformó más cómo te sentías?",
+    "newVal": "¿Cuál cambió cómo te sentías?",
+    "reason": "Faithful translation"
+  },
+  {
+    "lang": "Spanish",
+    "key": "path_wellness_d22_intent",
+    "oldVal": "¿Qué hábito de bienestar te resultó más fácil mantener?",
+    "newVal": "¿Qué práctica fue más fácil de mantener?",
+    "reason": "Faithful translation"
+  },
+  {
+    "lang": "Spanish",
+    "key": "path_wellness_d27_title",
+    "oldVal": "Pide lo que requieres",
+    "newVal": "Pídelo",
+    "reason": "Faithful title"
+  },
+  {
+    "lang": "Spanish",
+    "key": "path_wellness_d27_intent",
+    "oldVal": "Dile a una persona qué necesitas de ella para resguardar tu bienestar.",
+    "newVal": "Dile a una persona qué necesitas de ella.",
+    "reason": "Removed added fluff: \"para resguardar tu bienestar\""
+  },
+  {
+    "lang": "Spanish",
+    "key": "path_wellness_d28_intent",
+    "oldVal": "Una práctica esencial que vas a proteger firmemente.",
+    "newVal": "Una cosa que vas a proteger.",
+    "reason": "Removed added fluff: \"Una práctica esencial que vas a proteger firmemente\""
+  },
+  {
+    "lang": "Spanish",
+    "key": "path_wellness_d30_intent",
+    "oldVal": "Escribe qué significa para ti vivir en verdadero equilibrio y bienestar.",
+    "newVal": "Escribe qué significa estar bien para ti.",
+    "reason": "Faithful translation: \"Write what well looks like for you\""
+  },
+  {
+    "lang": "Portuguese",
+    "key": "path_career_d14_intent",
+    "oldVal": "O que você não está mais carregando nas costas?",
+    "newVal": "O que você não está mais carregando?",
+    "reason": "Removed added \"nas costas\""
+  },
+  {
+    "lang": "Portuguese",
+    "key": "path_love_single_d8_title",
+    "oldVal": "O que ainda pesa",
+    "newVal": "O que ainda carrega",
+    "reason": "Replaced \"pesa\""
+  },
+  {
+    "lang": "Portuguese",
+    "key": "path_love_single_d8_intent",
+    "oldVal": "Escreva o que você ainda não conseguiu desapegar do seu último relacionamento.",
+    "newVal": "Escreva o que você ainda não deixou para trás da última relação.",
+    "reason": "Faithful translation"
+  },
+  {
+    "lang": "Portuguese",
+    "key": "path_growth_d28_intent",
+    "oldVal": "Reescreva a sua frase do Dia 8 a partir da sua força e verdade.",
+    "newVal": "Reescreva a sua frase do Dia 8.",
+    "reason": "Removed added fluff: \"a partir da sua força e verdade\""
+  },
+  {
+    "lang": "Portuguese",
+    "key": "path_growth_d30_intent",
+    "oldVal": "Escreva seus próximos 30 dias em uma única frase inspiradora.",
+    "newVal": "Escreva os próximos 30 dias em uma única frase.",
+    "reason": "Removed added fluff: \"inspiradora\""
+  },
+  {
+    "lang": "Portuguese",
+    "key": "path_wellness_d20_title",
+    "oldVal": "Pausa total",
+    "newVal": "Não faça nada",
+    "reason": "Changed from \"Pausa total\""
+  },
+  {
+    "lang": "Portuguese",
+    "key": "path_wellness_d20_intent",
+    "oldVal": "Tire vinte minutos sem nenhum estímulo externo, tela ou informação.",
+    "newVal": "Tire vinte minutos sem nenhum estímulo.",
+    "reason": "Faithful translation"
+  },
+  {
+    "lang": "Portuguese",
+    "key": "path_wellness_d21_intent",
+    "oldVal": "Qual atitude mais transformou a maneira como você se sente?",
+    "newVal": "Qual delas mudou a forma como você se sentiu?",
+    "reason": "Faithful translation"
+  },
+  {
+    "lang": "Portuguese",
+    "key": "path_wellness_d22_intent",
+    "oldVal": "Qual hábito saudável foi o mais natural de sustentar?",
+    "newVal": "Qual prática foi a mais fácil de manter?",
+    "reason": "Faithful translation"
+  },
+  {
+    "lang": "Portuguese",
+    "key": "path_wellness_d27_intent",
+    "oldVal": "Diga a uma pessoa de que tipo de apoio você precisa dela.",
+    "newVal": "Diga a uma pessoa do que você precisa dela.",
+    "reason": "Faithful translation"
+  },
+  {
+    "lang": "Portuguese",
+    "key": "path_wellness_d28_intent",
+    "oldVal": "Uma prática de bem-estar inegociável que você vai blindar.",
+    "newVal": "Uma coisa que você vai proteger.",
+    "reason": "Removed added fluff: \"Uma prática de bem-estar inegociável que você vai blindar\""
+  },
+  {
+    "lang": "Portuguese",
+    "key": "path_wellness_d30_intent",
+    "oldVal": "Escreva o que significa de verdade viver com saúde e vitalidade para você.",
+    "newVal": "Escreva o que significa estar bem para você.",
+    "reason": "Faithful translation"
+  },
+  {
+    "lang": "French",
+    "key": "path_career_d30_intent",
+    "oldVal": "Écrivez le conseil que vous donneriez à la personne que vous étiez au Jour 1.",
+    "newVal": "Écrivez la phrase que vous vous diriez au Jour 1.",
+    "reason": "Changed \"conseil\" to \"phrase\""
+  },
+  {
+    "lang": "French",
+    "key": "path_love_single_d8_title",
+    "oldVal": "Ce qui pèse encore",
+    "newVal": "Ce que vous portez encore",
+    "reason": "Replaced \"pèse\""
+  },
+  {
+    "lang": "French",
+    "key": "path_love_single_d8_intent",
+    "oldVal": "Écrivez ce que vous n'avez pas encore lâché de votre histoire passée.",
+    "newVal": "Écrivez ce que vous n'avez pas encore déposé de votre histoire passée.",
+    "reason": "Faithful translation"
+  },
+  {
+    "lang": "French",
+    "key": "path_growth_d28_title",
+    "oldVal": "La nouvelle affirmation",
+    "newVal": "La nouvelle étiquette",
+    "reason": "Faithful title"
+  },
+  {
+    "lang": "French",
+    "key": "path_growth_d28_intent",
+    "oldVal": "Réécrivez votre phrase du Jour 8 avec fierté et vérité.",
+    "newVal": "Réécrivez votre phrase du Jour 8.",
+    "reason": "Removed added fluff: \"avec fierté et vérité\""
+  },
+  {
+    "lang": "French",
+    "key": "path_growth_d30_intent",
+    "oldVal": "Résumez vos 30 prochains jours en une seule phrase forte.",
+    "newVal": "Écrivez vos 30 prochains jours en une seule phrase.",
+    "reason": "Removed added fluff: \"forte\""
+  },
+  {
+    "lang": "French",
+    "key": "path_wellness_d20_title",
+    "oldVal": "Silence complet",
+    "newVal": "Ne faites rien",
+    "reason": "Changed from \"Silence complet\""
+  },
+  {
+    "lang": "French",
+    "key": "path_wellness_d20_intent",
+    "oldVal": "Accordez-vous 20 minutes sans aucun apport d'information ni sollicitation.",
+    "newVal": "Prenez vingt minutes sans aucune sollicitation extérieure.",
+    "reason": "Faithful translation"
+  },
+  {
+    "lang": "French",
+    "key": "path_wellness_d21_intent",
+    "oldVal": "Quelle pratique a eu le plus d'effet bénéfique sur votre état général ?",
+    "newVal": "Laquelle a changé ce que vous ressentiez ?",
+    "reason": "Faithful translation"
+  },
+  {
+    "lang": "French",
+    "key": "path_wellness_d22_intent",
+    "oldVal": "Quelle habitude de vitalité a été la plus fluide à maintenir ?",
+    "newVal": "Quelle pratique a été la plus facile à maintenir ?",
+    "reason": "Faithful translation"
+  },
+  {
+    "lang": "French",
+    "key": "path_wellness_d27_intent",
+    "oldVal": "Dites à une personne proche de quel soutien vous avez besoin pour préserver votre énergie.",
+    "newVal": "Dites à une personne ce dont vous avez besoin de sa part.",
+    "reason": "Removed added fluff: \"pour préserver votre énergie\""
+  },
+  {
+    "lang": "French",
+    "key": "path_wellness_d28_intent",
+    "oldVal": "Un rituel de bien-être essentiel que vous protégerez sans faillir.",
+    "newVal": "Une chose à protéger.",
+    "reason": "Removed added fluff: \"Un rituel de bien-être essentiel que vous protégerez sans faillir\""
+  },
+  {
+    "lang": "French",
+    "key": "path_wellness_d30_intent",
+    "oldVal": "Écrivez ce que signifie véritablement pour vous le fait de vous sentir bien.",
+    "newVal": "Écrivez ce que « se sentir bien » signifie pour vous.",
+    "reason": "Faithful translation"
+  },
+  {
+    "lang": "Hebrew",
+    "key": "path_career_d14_intent",
+    "oldVal": "מה אתה כבר לא נושא על גבך?",
+    "newVal": "מה אתה כבר לא נושא?",
+    "reason": "Removed \"על גבך\""
+  },
+  {
+    "lang": "Hebrew",
+    "key": "path_career_d14_intent_masc",
+    "oldVal": "מה אתה כבר לא נושא על גבך?",
+    "newVal": "מה אתה כבר לא נושא?",
+    "reason": "Removed \"על גבך\""
+  },
+  {
+    "lang": "Hebrew",
+    "key": "path_career_d14_intent_fem",
+    "oldVal": "מה את כבר לא נושא על גבך?",
+    "newVal": "מה את כבר לא נושאת?",
+    "reason": "Fixed feminine form נושאת and removed \"על גבך\""
+  },
+  {
+    "lang": "Hebrew",
+    "key": "path_career_d14_intent_neutral",
+    "oldVal": "איזה משקל כבר לא סוחבים על הגב?",
+    "newVal": "איזה עומס כבר לא סוחבים?",
+    "reason": "BANNED TERM REMOVAL: Replaced \"משקל\" (weight)"
+  },
+  {
+    "lang": "Hebrew",
+    "key": "path_growth_d28_intent",
+    "oldVal": "נסח מחדש את משפט התווית שלך מיום 8.",
+    "newVal": "כתוב מחדש את המשפט שלך מיום 8.",
+    "reason": "Faithful translation"
+  },
+  {
+    "lang": "Hebrew",
+    "key": "path_wellness_d20_intent",
+    "oldVal": "קח 20 דקות של שקט מוחלט ללא שום גירוי או מידע.",
+    "newVal": "קח עשרים דקות ללא שום קלט.",
+    "reason": "Faithful translation"
+  },
+  {
+    "lang": "Hebrew",
+    "key": "path_wellness_d20_intent_masc",
+    "oldVal": "קח 20 דקות של שקט מוחלט ללא שום גירוי או מידע.",
+    "newVal": "קח עשרים דקות ללא שום קלט.",
+    "reason": "Faithful translation"
+  },
+  {
+    "lang": "Hebrew",
+    "key": "path_wellness_d20_intent_fem",
+    "oldVal": "קחי 20 דקות של שקט מוחלט ללא שום גירוי או מידע.",
+    "newVal": "קחי עשרים דקות ללא שום קלט.",
+    "reason": "Faithful translation"
+  },
+  {
+    "lang": "Hebrew",
+    "key": "path_wellness_d20_intent_neutral",
+    "oldVal": "לקחת 20 דקות של שקט מוחלט ללא שום גירוי או מידע.",
+    "newVal": "לקחת עשרים דקות ללא שום קלט.",
+    "reason": "Faithful translation"
+  },
+  {
+    "lang": "Hebrew",
+    "key": "path_wellness_d21_intent",
+    "oldVal": "איזה שינוי שיפר ביותר את הרגשתך?",
+    "newVal": "איזה מהם שינה את איך שהרגשת?",
+    "reason": "Faithful translation"
+  },
+  {
+    "lang": "Hebrew",
+    "key": "path_wellness_d22_intent",
+    "oldVal": "איזה הרגל בריא היה הכי קל לשמור עליו?",
+    "newVal": "על איזה תרגול היה הכי קל לשמור?",
+    "reason": "Faithful translation"
+  },
+  {
+    "lang": "Hebrew",
+    "key": "path_wellness_d27_intent",
+    "oldVal": "ספר לאדם אחד למה אתה זקוק ממנו כדי לשמור על עצמך.",
+    "newVal": "ספר לאדם אחד למה אתה זקוק ממנו.",
+    "reason": "Removed \"כדי לשמור על עצמך\""
+  },
+  {
+    "lang": "Hebrew",
+    "key": "path_wellness_d27_intent_masc",
+    "oldVal": "ספר לאדם אחד למה אתה זקוק ממנו כדי לשמור על עצמך.",
+    "newVal": "ספר לאדם אחד למה אתה זקוק ממנו.",
+    "reason": "Faithful translation"
+  },
+  {
+    "lang": "Hebrew",
+    "key": "path_wellness_d27_intent_fem",
+    "oldVal": "ספרי לאדם אחד למה את זקוק ממנו כדי לשמור על עצמך.",
+    "newVal": "ספרי לאדם אחד למה את זקוקה ממנו.",
+    "reason": "Faithful translation"
+  },
+  {
+    "lang": "Hebrew",
+    "key": "path_wellness_d27_intent_neutral",
+    "oldVal": "לספר למישהו קרוב לאיזה סוג של תמיכה זקוקים ממנו.",
+    "newVal": "לומר לאדם אחד למה זקוקים ממנו.",
+    "reason": "Faithful translation"
+  },
+  {
+    "lang": "Hebrew",
+    "key": "path_wellness_d28_intent",
+    "oldVal": "דבר אחד שאתה מתחייב להגן עליו.",
+    "newVal": "דבר אחד לשמור עליו.",
+    "reason": "Faithful translation"
+  },
+  {
+    "lang": "Hebrew",
+    "key": "path_wellness_d30_intent",
+    "oldVal": "כתוב מה המשמעות האמיתית של 'להרגיש טוב' עבורך.",
+    "newVal": "כתוב איך נראה 'להרגיש טוב' עבורך.",
+    "reason": "Faithful translation"
+  },
+  {
+    "lang": "Hebrew",
+    "key": "path_wellness_d30_intent_masc",
+    "oldVal": "כתוב מה המשמעות האמיתית של 'להרגיש טוב' עבורך.",
+    "newVal": "כתוב איך נראה 'להרגיש טוב' עבורך.",
+    "reason": "Faithful translation"
+  },
+  {
+    "lang": "Hebrew",
+    "key": "path_wellness_d30_intent_fem",
+    "oldVal": "כתבי מה המשמעות האמיתית של 'להרגיש טוב' עבורך.",
+    "newVal": "כתבי איך נראה 'להרגיש טוב' עבורך.",
+    "reason": "Faithful translation"
+  },
+  {
+    "lang": "Hebrew",
+    "key": "path_wellness_d30_intent_neutral",
+    "oldVal": "לכתוב מה המשמעות האמיתית של 'להרגיש טוב' עבורך.",
+    "newVal": "לכתוב איך נראה 'להרגיש טוב'.",
+    "reason": "Faithful translation"
+  },
+  {
+    "lang": "Arabic",
+    "key": "path_career_d30_intent",
+    "oldVal": "اكتب النصيحة التي كنت لتقدمها لنفسك في اليوم الأول.",
+    "newVal": "اكتب الجملة التي كنت ستقولها لنفسك في اليوم الأول.",
+    "reason": "Changed advice to sentence"
+  },
+  {
+    "lang": "Arabic",
+    "key": "path_career_d30_intent_masc",
+    "oldVal": "اكتب النصيحة التي كنت لتقدمها لنفسك في اليوم الأول.",
+    "newVal": "اكتب الجملة التي كنت ستقولها لنفسك في اليوم الأول.",
+    "reason": "Faithful translation"
+  },
+  {
+    "lang": "Arabic",
+    "key": "path_career_d30_intent_fem",
+    "oldVal": "اكتبي النصيحة التي كنتِ لتقدمها لنفسك في اليوم الأول.",
+    "newVal": "اكتبي الجملة التي كنتِ ستقولينها لنفسكِ في اليوم الأول.",
+    "reason": "Faithful translation"
+  },
+  {
+    "lang": "Arabic",
+    "key": "path_career_d30_intent_neutral",
+    "oldVal": "كتابة النصيحة التي كنت لتقدمها لنفسك في اليوم الأول.",
+    "newVal": "كتابة الجملة التي كنت لتقولها لنفسك في اليوم الأول.",
+    "reason": "Faithful translation"
+  },
+  {
+    "lang": "Arabic",
+    "key": "path_growth_d28_intent",
+    "oldVal": "أعد صياغة وصف اليوم 8 بما يعبر عن قوتك.",
+    "newVal": "أعد كتابة جملتك من اليوم 8.",
+    "reason": "Removed added fluff: \"بما يعبر عن قوتك\""
+  },
+  {
+    "lang": "Arabic",
+    "key": "path_growth_d28_intent_masc",
+    "oldVal": "أعد صياغة وصف اليوم 8 بما يعبر عن قوتك.",
+    "newVal": "أعد كتابة جملتك من اليوم 8.",
+    "reason": "Faithful translation"
+  },
+  {
+    "lang": "Arabic",
+    "key": "path_growth_d28_intent_fem",
+    "oldVal": "أعيدي صياغة وصف اليوم 8 بما يعبر عن قوتك.",
+    "newVal": "أعيدي كتابة جملتكِ من اليوم 8.",
+    "reason": "Faithful translation"
+  },
+  {
+    "lang": "Arabic",
+    "key": "path_growth_d28_intent_neutral",
+    "oldVal": "إعادة صياغة وصف اليوم 8 بما يعبر عن قوتك.",
+    "newVal": "إعادة كتابة جملة اليوم 8.",
+    "reason": "Faithful translation"
+  },
+  {
+    "lang": "Arabic",
+    "key": "path_growth_d30_intent",
+    "oldVal": "اكتب مسارك للـ 30 يوماً القادمة في جملة واحدة.",
+    "newVal": "اكتب الـ 30 يوماً القادمة في جملة واحدة.",
+    "reason": "Faithful translation"
+  },
+  {
+    "lang": "Arabic",
+    "key": "path_growth_d30_intent_masc",
+    "oldVal": "اكتب مسارك للـ 30 يوماً القادمة في جملة واحدة.",
+    "newVal": "اكتب الـ 30 يوماً القادمة في جملة واحدة.",
+    "reason": "Faithful translation"
+  },
+  {
+    "lang": "Arabic",
+    "key": "path_growth_d30_intent_fem",
+    "oldVal": "اكتبي مسارك للـ 30 يوماً القادمة في جملة واحدة.",
+    "newVal": "اكتبي الـ 30 يوماً القادمة في جملة واحدة.",
+    "reason": "Faithful translation"
+  },
+  {
+    "lang": "Arabic",
+    "key": "path_growth_d30_intent_neutral",
+    "oldVal": "كتابة مسارك للـ 30 يوماً القادمة في جملة واحدة.",
+    "newVal": "كتابة الـ 30 يوماً القادمة في جملة واحدة.",
+    "reason": "Faithful translation"
+  },
+  {
+    "lang": "Arabic",
+    "key": "path_wellness_d20_title",
+    "oldVal": "سكون تام",
+    "newVal": "لا تفعل شيئاً",
+    "reason": "Changed from \"سكون تام\""
+  },
+  {
+    "lang": "Arabic",
+    "key": "path_wellness_d20_intent",
+    "oldVal": "خذ 20 دقيقة كاملة دون أي مدخلات أو شاشات أو أصوات.",
+    "newVal": "خذ عشرين دقيقة دون أي مدخلات على الإطلاق.",
+    "reason": "Faithful translation"
+  },
+  {
+    "lang": "Arabic",
+    "key": "path_wellness_d20_intent_masc",
+    "oldVal": "خذ 20 دقيقة كاملة دون أي مدخلات أو شاشات أو أصوات.",
+    "newVal": "خذ عشرين دقيقة دون أي مدخلات على الإطلاق.",
+    "reason": "Faithful translation"
+  },
+  {
+    "lang": "Arabic",
+    "key": "path_wellness_d20_intent_fem",
+    "oldVal": "خذي 20 دقيقة كاملة دون أي مدخلات أو شاشات أو أصوات.",
+    "newVal": "خذي عشرين دقيقة دون أي مدخلات على الإطلاق.",
+    "reason": "Faithful translation"
+  },
+  {
+    "lang": "Arabic",
+    "key": "path_wellness_d20_intent_neutral",
+    "oldVal": "أخذ 20 دقيقة كاملة دون أي مدخلات أو شاشات أو أصوات.",
+    "newVal": "قضاء عشرين دقيقة دون أي مدخلات على الإطلاق.",
+    "reason": "Faithful translation"
+  },
+  {
+    "lang": "Arabic",
+    "key": "path_wellness_d21_intent",
+    "oldVal": "أي خطوة أحدثت الفارق الأكبر في ما تشعر به؟",
+    "newVal": "أي منها غيّر ما تشعر به؟",
+    "reason": "Faithful translation"
+  },
+  {
+    "lang": "Arabic",
+    "key": "path_wellness_d21_intent_masc",
+    "oldVal": "أي خطوة أحدثت الفارق الأكبر في ما تشعر به؟",
+    "newVal": "أي منها غيّر ما تشعر به؟",
+    "reason": "Faithful translation"
+  },
+  {
+    "lang": "Arabic",
+    "key": "path_wellness_d21_intent_fem",
+    "oldVal": "أي خطوة أحدثت الفارق الأكبر في ما تشعرين به؟",
+    "newVal": "أي منها غيّر ما تشعرين به؟",
+    "reason": "Faithful translation"
+  },
+  {
+    "lang": "Arabic",
+    "key": "path_wellness_d21_intent_neutral",
+    "oldVal": "أي خطوة أحدثت الفارق الأكبر في ما تشعر به؟",
+    "newVal": "أي منها غيّر ما يشعر به المرء؟",
+    "reason": "Faithful translation"
+  },
+  {
+    "lang": "Arabic",
+    "key": "path_wellness_d22_intent",
+    "oldVal": "أي عادة صحية كانت الأسهل في الاستمرار عليها؟",
+    "newVal": "أي ممارسة كانت الأسهل في الحفاظ عليها؟",
+    "reason": "Faithful translation"
+  },
+  {
+    "lang": "Arabic",
+    "key": "path_wellness_d27_title",
+    "oldVal": "اطلب ما يلزمك",
+    "newVal": "اطلب ذلك",
+    "reason": "Faithful title"
+  },
+  {
+    "lang": "Arabic",
+    "key": "path_wellness_d27_intent",
+    "oldVal": "أخبر شخصاً واحداً بما تحتاجه منه لتتمكن من الحفاظ على طاقتك.",
+    "newVal": "أخبر شخصاً واحداً بما تحتاجه منه.",
+    "reason": "Removed added fluff: \"لتتمكن من الحفاظ على طاقتك\""
+  },
+  {
+    "lang": "Arabic",
+    "key": "path_wellness_d27_intent_masc",
+    "oldVal": "أخبر شخصاً واحداً بما تحتاجه منه لتتمكن من الحفاظ على طاقتك.",
+    "newVal": "أخبر شخصاً واحداً بما تحتاجه منه.",
+    "reason": "Faithful translation"
+  },
+  {
+    "lang": "Arabic",
+    "key": "path_wellness_d27_intent_fem",
+    "oldVal": "أخبري شخصاً واحداً بما تحتاجه منه لتتمكن من الحفاظ على طاقتكِ.",
+    "newVal": "أخبري شخصاً واحداً بما تحتاجينه منه.",
+    "reason": "Faithful translation"
+  },
+  {
+    "lang": "Arabic",
+    "key": "path_wellness_d27_intent_neutral",
+    "oldVal": "إخبار شخصاً واحداً بما تحتاجه منه لتتمكن من الحفاظ على الطاقة.",
+    "newVal": "إخبار شخص واحد بما يحتاجه المرء منه.",
+    "reason": "Faithful translation"
+  },
+  {
+    "lang": "Arabic",
+    "key": "path_wellness_d28_intent",
+    "oldVal": "أمر أساسي واحد تلتزم بحمايته والاستمرار فيه.",
+    "newVal": "أمر واحد لحمايته.",
+    "reason": "Removed added fluff"
+  },
+  {
+    "lang": "Arabic",
+    "key": "path_wellness_d30_intent",
+    "oldVal": "اكتب ماذا تعني 'العافية والصحة الحقيقية' بالنسبة لك.",
+    "newVal": "اكتب كيف تبدو 'العافية' بالنسبة لك.",
+    "reason": "Faithful translation"
+  },
+  {
+    "lang": "Arabic",
+    "key": "path_wellness_d30_intent_masc",
+    "oldVal": "اكتب ماذا تعني 'العافية والصحة الحقيقية' بالنسبة لك.",
+    "newVal": "اكتب كيف تبدو 'العافية' بالنسبة لك.",
+    "reason": "Faithful translation"
+  },
+  {
+    "lang": "Arabic",
+    "key": "path_wellness_d30_intent_fem",
+    "oldVal": "اكتبي ماذا تعني 'العافية والصحة الحقيقية' بالنسبة لكِ.",
+    "newVal": "اكتبي كيف تبدو 'العافية' بالنسبة لكِ.",
+    "reason": "Faithful translation"
+  },
+  {
+    "lang": "Arabic",
+    "key": "path_wellness_d30_intent_neutral",
+    "oldVal": "كتابة ماذا تعني 'العافية والصحة الحقيقية' بالنسبة لك.",
+    "newVal": "كتابة كيف تبدو 'العافية' بالنسبة للمرء.",
+    "reason": "Faithful translation"
+  }
+]

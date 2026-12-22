@@ -12,9 +12,11 @@ import { useVault } from '../../context/VaultContext';
 import { useUser } from '../../context/UserContext';
 import { useSettings } from '../../context/SettingsContext';
 import { AIService } from '../../services/ai';
-import { ArrowLeft, Share2 } from 'lucide-react-native';
+import { ArrowLeft, Share2, CheckCircle2, Star, Zap, AlertTriangle } from 'lucide-react-native';
 import type { ConnectionCompatibility, RelationshipType } from '../../types/vault';
-import { Ionicons } from '@expo/vector-icons';
+import { NumerologyEngine } from '../../utils/numerology';
+import { ScoreExplanationModal } from '../../components/shared/ScoreExplanationModal';
+import { cleanDashes } from '../../utils/cleanDashes';
 
 const RELATIONSHIP_TYPE_KEYS: Record<RelationshipType, string> = {
     Romantic: 'relationshipRomantic',
@@ -25,7 +27,13 @@ const RELATIONSHIP_TYPE_KEYS: Record<RelationshipType, string> = {
 
 type Props = NativeStackScreenProps<RootStackParamList, 'ConnectionReading'>;
 
-function parseConnectionReading(raw: string): ConnectionCompatibility | null {
+function parseConnectionReading(
+    raw: string,
+    connectionName: string,
+    connectionBirthdate: string,
+    userLifePath: number,
+    storedScore?: number
+): ConnectionCompatibility | null {
     try {
         let text = raw.trim();
         const jsonMatch = text.match(/```(?:json)?\s*([\s\S]*?)```/);
@@ -33,15 +41,19 @@ function parseConnectionReading(raw: string): ConnectionCompatibility | null {
         const parsed = JSON.parse(text) as unknown;
         if (!parsed || typeof parsed !== 'object') return null;
         const o = parsed as Record<string, unknown>;
-        const score = typeof o.score === 'number' ? Math.min(100, Math.max(1, o.score)) : 50;
-        const title = typeof o.title === 'string' ? o.title : '';
+        const score = typeof storedScore === 'number' && storedScore >= 1 && storedScore <= 100
+            ? storedScore
+            : typeof o.score === 'number' && o.score >= 1 && o.score <= 100
+            ? Math.round(o.score)
+            : NumerologyEngine.calculateLegacySynergy(userLifePath, connectionName, connectionBirthdate);
+        const title = typeof o.title === 'string' ? cleanDashes(o.title.trim()) : '';
         const strengths = Array.isArray(o.strengths)
-            ? o.strengths.filter((s): s is string => typeof s === 'string')
+            ? o.strengths.filter((s): s is string => typeof s === 'string').map((s) => cleanDashes(s.trim()))
             : [];
         const challenges = Array.isArray(o.challenges)
-            ? o.challenges.filter((c): c is string => typeof c === 'string')
+            ? o.challenges.filter((c): c is string => typeof c === 'string').map((c) => cleanDashes(c.trim()))
             : [];
-        const summary = typeof o.summary === 'string' ? o.summary : '';
+        const summary = typeof o.summary === 'string' ? cleanDashes(o.summary.trim()) : '';
         return { score, title, strengths, challenges, summary };
     } catch {
         return null;
@@ -51,22 +63,38 @@ function parseConnectionReading(raw: string): ConnectionCompatibility | null {
 function scoreColor(score: number): string {
     if (score >= 75) return '#4caf50'; // success green
     if (score >= 50) return Colors.primary; // gold
-    return '#e0a030'; // amber for lower
+    return '#fb923c'; // warm coral for lower / growth
 }
 
 export const ConnectionReadingScreen: React.FC<Props> = ({ route, navigation }) => {
     const connectionId = route.params?.connectionId ?? '';
     const { t, language } = useSettings();
     const { getConnectionById, updateConnection } = useVault();
-    const { userProfile, numerologyResults } = useUser();
+    const { userProfile } = useUser();
 
     const connection = getConnectionById(connectionId);
     const [rawReading, setRawReading] = useState<string | null>(connection?.cachedReading ?? null);
     const [loading, setLoading] = useState(!connection?.cachedReading);
     const [error, setError] = useState<string | null>(null);
+    const [showScoreModal, setShowScoreModal] = useState(false);
 
-    const parsed = useMemo(() => (rawReading ? parseConnectionReading(rawReading) : null), [rawReading]);
-    const isLegacyFormat = rawReading != null && parsed == null;
+    const userLifePath = userProfile?.birthdate
+        ? NumerologyEngine.calculateLifePath(userProfile.birthdate)
+        : 0;
+
+    const parsed = useMemo(() => (rawReading && connection ? parseConnectionReading(rawReading, connection.name, connection.birthdate, userLifePath, connection.score) : null), [rawReading, connection, userLifePath]);
+
+    const synergyBreakdown = useMemo(() => {
+        if (!connection) return null;
+        const score = connection.score ?? parsed?.score;
+        return NumerologyEngine.getSynergyBreakdown(
+            userLifePath,
+            connection.name,
+            connection.birthdate,
+            t,
+            score
+        );
+    }, [userLifePath, connection, parsed?.score, t]);
 
     const handleBackPress = () => {
         if (navigation.canGoBack()) {
@@ -99,14 +127,13 @@ export const ConnectionReadingScreen: React.FC<Props> = ({ route, navigation }) 
                 lines.push('');
             }
             if (parsed.summary) lines.push(parsed.summary);
-        } else if (rawReading) {
-            lines.push(rawReading);
+        } else {
+            return;
         }
         lines.push('', '— Echoes: Numerology Map');
         RNShare.share({ message: lines.join('\n'), title: t('connectionReadingTitle') });
     };
 
-    const userLifePath = numerologyResults?.lifePath ?? 0;
     const lang = language ?? userProfile?.language ?? 'English';
 
     useEffect(() => {
@@ -123,16 +150,46 @@ export const ConnectionReadingScreen: React.FC<Props> = ({ route, navigation }) 
 
         (async () => {
             try {
-                const result = await AIService.getConnectionCompatibility(
+                const targetScore = connection.score ?? NumerologyEngine.calculateLegacySynergy(userLifePath, connection.name, connection.birthdate);
+                const fetchCompatibility = () => AIService.getConnectionCompatibility(
                     userLifePath,
                     connection.birthdate,
                     connection.relationshipType,
                     lang,
-                    userProfile?.identity ? { identity: userProfile.identity } : undefined
+                    {
+                        identity: userProfile?.identity,
+                        score: targetScore,
+                        connectionName: connection.name,
+                    }
                 );
+
+                let result = '';
+                let parsedResult: ConnectionCompatibility | null = null;
+
+                try {
+                    result = await fetchCompatibility();
+                    parsedResult = parseConnectionReading(result, connection.name, connection.birthdate, userLifePath, targetScore);
+                } catch (firstErr) {
+                    console.warn('[ConnectionReading] First attempt failed, retrying once...', firstErr);
+                }
+
+                if (!parsedResult) {
+                    try {
+                        result = await fetchCompatibility();
+                        parsedResult = parseConnectionReading(result, connection.name, connection.birthdate, userLifePath, targetScore);
+                    } catch (retryErr) {
+                        console.warn('[ConnectionReading] Retry attempt failed:', retryErr);
+                    }
+                }
+
                 if (!cancelled) {
-                    setRawReading(result);
-                    await updateConnection(connectionId, { cachedReading: result });
+                    if (parsedResult) {
+                        setRawReading(result);
+                        await updateConnection(connectionId, { cachedReading: result, score: targetScore });
+                    } else {
+                        // Guard: if JSON parsing fails, never render raw text. Show honest fallback message.
+                        setError(t('somethingWentWrong'));
+                    }
                 }
             } catch (e) {
                 if (!cancelled) {
@@ -173,7 +230,7 @@ export const ConnectionReadingScreen: React.FC<Props> = ({ route, navigation }) 
                                 {connection.name} · {t(RELATIONSHIP_TYPE_KEYS[connection.relationshipType] ?? 'relationshipFriend')}
                             </MysticalText>
                         </View>
-                        {!loading && (parsed || isLegacyFormat) && (
+                        {!loading && parsed && (
                             <TouchableOpacity style={styles.shareBtn} onPress={handleShare}>
                                 <Share2 color={Colors.primary} size={22} />
                                 <MysticalText variant="caption" style={styles.shareBtnLabel}>{t('share')}</MysticalText>
@@ -197,26 +254,35 @@ export const ConnectionReadingScreen: React.FC<Props> = ({ route, navigation }) 
 
                     {!loading && !error && parsed && (
                         <>
-                            <View style={styles.scoreSection}>
+                            <TouchableOpacity
+                                style={styles.scoreSection}
+                                activeOpacity={0.8}
+                                onPress={() => setShowScoreModal(true)}
+                            >
                                 <View style={[styles.scoreRing, { borderColor: scoreColor(parsed.score) }]}>
-                                    <MysticalText variant="h1" style={[styles.scoreNumber, { color: scoreColor(parsed.score) }]} allowFontScaling={false} includeFontPadding={false}>
+                                    <MysticalText variant="h1" style={[styles.scoreNumber, { color: scoreColor(parsed.score) }]} allowFontScaling={false}>
                                         {parsed.score}
                                     </MysticalText>
                                 </View>
-                                <MysticalText variant="body" style={styles.scoreLabel}>{t('compatibilityScore')}</MysticalText>
+                                <View style={styles.scoreLabelRow}>
+                                    <MysticalText variant="body" style={styles.scoreLabel}>{t('compatibilityScore')}</MysticalText>
+                                    <View style={styles.tapHintBadge}>
+                                        <MysticalText style={styles.tapHintText}>{t('scoreExplainTapHint') || 'ⓘ How it works'}</MysticalText>
+                                    </View>
+                                </View>
                                 <MysticalText variant="h2" style={styles.dashboardTitle}>{parsed.title}</MysticalText>
-                            </View>
+                            </TouchableOpacity>
 
                             {parsed.strengths.length > 0 && (
                                 <View style={styles.section}>
                                     <View style={styles.sectionHeader}>
-                                        <Ionicons name="checkmark-circle" size={22} color="#4caf50" />
+                                        <CheckCircle2 size={22} color="#4caf50" />
                                         <MysticalText variant="subtitle" style={styles.sectionTitle}>{t('strengthsLabel')}</MysticalText>
                                     </View>
                                     <GlassCard style={styles.listCard}>
                                         {parsed.strengths.map((item, i) => (
                                             <View key={i} style={styles.listItem}>
-                                                <Ionicons name="star" size={18} color={Colors.primary} style={styles.listIcon} />
+                                                <Star size={18} color={Colors.primary} style={styles.listIcon} />
                                                 <MysticalText variant="body" style={styles.listItemText}>{item}</MysticalText>
                                             </View>
                                         ))}
@@ -227,13 +293,13 @@ export const ConnectionReadingScreen: React.FC<Props> = ({ route, navigation }) 
                             {parsed.challenges.length > 0 && (
                                 <View style={styles.section}>
                                     <View style={styles.sectionHeader}>
-                                        <Ionicons name="flash" size={22} color="#e0a030" />
+                                        <Zap size={22} color="#e0a030" />
                                         <MysticalText variant="subtitle" style={styles.sectionTitle}>{t('challengesLabel')}</MysticalText>
                                     </View>
                                     <GlassCard style={styles.listCard}>
                                         {parsed.challenges.map((item, i) => (
                                             <View key={i} style={styles.listItem}>
-                                                <Ionicons name="warning" size={18} color="#e0a030" style={styles.listIcon} />
+                                                <AlertTriangle size={18} color="#e0a030" style={styles.listIcon} />
                                                 <MysticalText variant="body" style={styles.listItemText}>{item}</MysticalText>
                                             </View>
                                         ))}
@@ -252,13 +318,11 @@ export const ConnectionReadingScreen: React.FC<Props> = ({ route, navigation }) 
                         </>
                     )}
 
-                    {!loading && !error && isLegacyFormat && (
+                    {!loading && !error && !parsed && (
                         <GlassCard style={styles.card}>
-                            {rawReading!.split('\n\n').map((paragraph, i) => (
-                                <MysticalText key={i} variant="body" style={styles.paragraph}>
-                                    {paragraph.trim()}
-                                </MysticalText>
-                            ))}
+                            <MysticalText variant="body" style={styles.paragraph}>
+                                {t('somethingWentWrong')}
+                            </MysticalText>
                         </GlassCard>
                     )}
                 </ScrollView>
@@ -271,6 +335,36 @@ export const ConnectionReadingScreen: React.FC<Props> = ({ route, navigation }) 
                 >
                     <ArrowLeft color="#fff" size={28} />
                 </Pressable>
+
+                {synergyBreakdown && (
+                    <ScoreExplanationModal
+                        visible={showScoreModal}
+                        onClose={() => setShowScoreModal(false)}
+                        title={t('scoreExplainTitleCompatibility') || 'Compatibility Calculation'}
+                        score={synergyBreakdown.score}
+                        tierLabel={synergyBreakdown.tierLabel}
+                        formula={`LP ${synergyBreakdown.userLifePath} 🤝 LP ${synergyBreakdown.connLifePath}`}
+                        items={[
+                            {
+                                label: t('scoreExplainBaseResonance') || 'Base Life Path Affinity',
+                                value: `${synergyBreakdown.baseScore}%`,
+                                note: `LP ${synergyBreakdown.userLifePath} + LP ${synergyBreakdown.connLifePath}`,
+                            },
+                            {
+                                label: t('scoreExplainDestiny') || 'Destiny Resonance',
+                                value: `${synergyBreakdown.destinyModifier >= 0 ? '+' : ''}${synergyBreakdown.destinyModifier}%`,
+                                note: `${connection.name} (${t('scoreExplainDestiny')} ${synergyBreakdown.connDestiny})`,
+                                positive: synergyBreakdown.destinyModifier > 0 ? true : synergyBreakdown.destinyModifier < 0 ? false : null,
+                            },
+                            {
+                                label: t('scoreExplainFineTune') || 'Harmonic Nuance',
+                                value: `${synergyBreakdown.fineTune >= 0 ? '+' : ''}${synergyBreakdown.fineTune}%`,
+                                positive: synergyBreakdown.fineTune > 0 ? true : synergyBreakdown.fineTune < 0 ? false : null,
+                            },
+                        ]}
+                        explanation={synergyBreakdown.explanation}
+                    />
+                )}
             </SafeAreaView>
         </GradientBackground>
     );
@@ -339,11 +433,30 @@ const styles = StyleSheet.create({
         lineHeight: 52,
         paddingTop: 2,
     },
+    scoreLabelRow: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: 8,
+        marginBottom: 8,
+    },
     scoreLabel: {
         opacity: 0.7,
-        marginBottom: 8,
         textTransform: 'uppercase',
         letterSpacing: 1,
+    },
+    tapHintBadge: {
+        paddingHorizontal: 8,
+        paddingVertical: 2,
+        borderRadius: 10,
+        backgroundColor: 'rgba(212, 175, 55, 0.15)',
+        borderWidth: 1,
+        borderColor: 'rgba(212, 175, 55, 0.3)',
+    },
+    tapHintText: {
+        fontSize: 10,
+        fontWeight: '700',
+        color: Colors.primary,
+        letterSpacing: 0.3,
     },
     dashboardTitle: {
         textAlign: 'center',

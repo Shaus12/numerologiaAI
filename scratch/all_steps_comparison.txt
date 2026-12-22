@@ -1,0 +1,1670 @@
+
+======================================================
+BRANCH: wellness
+======================================================
+
+--- Day 1 ---
+EN: [The drain] Name what takes the most out of you right now.
+  Spanish   : [El mayor drenaje] Nombra qué es lo que más energía te quita en este momento.
+  Portuguese: [O maior dreno] Diga o que mais suga as suas energias no momento presente.
+  French    : [La fuite d'énergie] Nommez ce qui puise le plus dans vos réserves actuellement.
+  German    : [Der größte Krafträuber] Benenne, was dir im Moment am meisten Energie raubt.
+  Russian   : [Тело сегодня] Опишите свое физическое и эмоциональное состояние прямо сейчас.
+  Arabic    : [المستنزف الأكبر] سمِّ الشيء الذي يسحب أكبر قدر من طاقتك الآن.
+  Hebrew    : [הניקוז] ציין מה גוזל ממך הכי הרבה כוחות כרגע.
+  Bulgarian : [Тялото днес] Опишете физическото и емоционалното си състояние в момента.
+
+--- Day 2 ---
+EN: [Energy map] Note your energy on a scale of 1 to 5 at three points today.
+  Spanish   : [Mapa de energía] Anota tu nivel de energía (1 a 5) en tres momentos distintos de hoy.
+  Portuguese: [Mapa da energia] Anote seu nível de energia (1 a 5) em três momentos distintos de hoje.
+  French    : [Courbe d'énergie] Notez votre niveau d'énergie (1 à 5) à trois moments de votre journée.
+  German    : [Deine Energiekurve] Notiere dein Energielevel (1 bis 5) an drei verschiedenen Momenten des Tages.
+  Russian   : [График энергии] Отметьте часы дня, когда вы чувствуете прилив сил и когда происходит спад.
+  Arabic    : [مخطط طاقتك] سجل مستوى طاقتك (من 1 إلى 5) في ثلاث فترات مختلفة اليوم.
+  Hebrew    : [מפת אנרגיה] רשום את רמת האנרגיה שלך (1 עד 5) בשלוש נקודות שונות היום.
+  Bulgarian : [Графика на енергията] Отбележете часовете, когато сте най-жизнени, и тези с най-голям спад.
+
+--- Day 3 ---
+EN: [Sleep truth] Write when you actually go to bed, and when you want to.
+  Spanish   : [Verdad sobre el sueño] Escribe a qué hora te vas realmente a la cama y a qué hora desearías hacerlo.
+  Portuguese: [A verdade do sono] Escreva a hora em que você realmente vai dormir e a que gostaria de ir.
+  French    : [Vérité sur le sommeil] Écrivez l'heure à laquelle vous vous couchez réellement, et celle que vous souhaiteriez.
+  German    : [Die Schlafwahrheit] Schreibe auf, wann du wirklich ins Bett gehst und wann du es eigentlich möchtest.
+  Russian   : [Что забирает силы] Назовите привычку, которая сильнее всего подтачивает ваше самочувствие.
+  Arabic    : [حقيقة النوم] اكتب الوقت الفعلي الذي تنام فيه، والوقت الذي تطمح إليه.
+  Hebrew    : [אמת השינה] כתוב מתי אתה באמת הולך לישון, ומתי היית רוצה.
+  Bulgarian : [Какво взема сили] Посочете навика, който най-силно изтощава тялото ви.
+
+--- Day 4 ---
+EN: [The stack] List everything you're carrying right now, work and home.
+  Spanish   : [La carga total] Haz una lista de todo lo que llevas en mente ahora, del trabajo y del hogar.
+  Portuguese: [A sobrecarga] Liste tudo o que você está carregando na cabeça agora, do trabalho e da casa.
+  French    : [La charge mentale] Listez tout ce qui encombre vos pensées, entre travail et vie personnelle.
+  German    : [Die mentale Last] Liste alles auf, was du gedanklich gerade mit dir herumträgst.
+  Russian   : [Что восстанавливает] Запишите то, после чего вы гарантированно чувствуете себя отдохнувшим.
+  Arabic    : [الحِمل الكلي] سجل كل ما تحمله في ذهنك حالياً، في العمل والبيت.
+  Hebrew    : [העומס] פרט את כל מה שאתה סוחב עליך כרגע, בעבודה ובבית.
+  Bulgarian : [Какво възстановява] Запишете заниманието, което винаги ви кара да се чувствате отпочинали.
+
+--- Day 5 ---
+EN: [The recharge] What actually restores you, not what you think should.
+  Spanish   : [La recarga real] ¿Qué actividad te restaura de verdad, no lo que crees que debería hacerlo?
+  Portuguese: [A recarga real] O que realmente restaura você, não o que você acha que deveria restaurar.
+  French    : [La vraie ressource] Ce qui vous régénère vraiment, pas ce que vous croyez devoir faire.
+  German    : [Echte Erholung] Was bringt dir wirklich deine Kräfte zurück, nicht das, was du denkst, das es sollte.
+  Russian   : [Сон] Сколько часов вы спали на этой неделе в среднем и как чувствуете себя по утрам?
+  Arabic    : [الشحن الحقيقي] ما النشاط الذي يعيد إليك حيويتك فعلاً، لا ما تعتقد أنه يجب أن يعيدها.
+  Hebrew    : [ההטענה האמיתית] מה באמת ממלא אותך מחדש, לא מה שנדמה לך שצריך.
+  Bulgarian : [Сънят] Колко часа спахте средно тази седмица и как се събуждате сутрин?
+
+--- Day 6 ---
+EN: [Your signal] How does your body tell you you've pushed too far?
+  Spanish   : [La señal de tu cuerpo] ¿Cómo te avisa tu cuerpo cuando has cruzado el límite del esfuerzo?
+  Portuguese: [O sinal do corpo] Como seu corpo avisa quando você passou do limite?
+  French    : [Le signal corporel] Comment votre corps vous alerte-t-il quand vous tirez trop sur la corde ?
+  German    : [Das Körpersignal] Woran signalisiert dir dein Körper, dass du den Bogen überspannt hast?
+  Russian   : [Сигнал перегрузки] По какому первому симптому тело дает вам знать, что пора остановиться?
+  Arabic    : [إشارة الجسد] كيف يخبرك جسدك بأنك بالغت في الضغط على نفسك؟
+  Hebrew    : [האיתות של הגוף] איך הגוף שלך מודיע לך שלחצת רחוק מדי?
+  Bulgarian : [Сигналът за претоварване] По какъв първи телесен признак разбирате, че трябва да спрете?
+
+--- Day 7 ---
+EN: [Week review] What pattern showed up in your energy map?
+  Spanish   : [Revisión semanal] ¿Qué tendencia se hizo evidente en tu mapa de energía?
+  Portuguese: [Revisão da semana] Que padrão ficou claro no seu mapa de energia?
+  French    : [Bilan de la semaine] Quelle tendance se dégage de votre courbe d'énergie ?
+  German    : [Wochenrückblick] Welche Tendenz offenbart deine Energiekurve?
+  Russian   : [Итоги недели] Что из этих наблюдений стало для вас самым явным звоночком?
+  Arabic    : [مراجعة الأسبوع] ما النمط الذي كشفه مخطط طاقتك اليومي؟
+  Hebrew    : [סקירת שבוע] איזה דפוס עלה במפת האנרגיה שלך?
+  Bulgarian : [Седмичен обзор] Кое от тези наблюдения беше най-яркият сигнал за вас?
+
+--- Day 8 ---
+EN: [The obligation] Name one thing you do because you think you should.
+  Spanish   : [La obligación vacía] Nombra algo que haces únicamente porque sientes que 'deberías'.
+  Portuguese: [A obrigação vazia] Diga uma coisa que você faz apenas porque acha que 'deve' fazer.
+  French    : [L'obligation illusoire] Nommez une tâche que vous accomplissez seulement parce que vous pensez 'devoir' la faire.
+  German    : [Die Scheinpflicht] Benenne eine Verpflichtung, die du nur tust, weil du glaubst, du 'müsstest'.
+  Russian   : [Один шаг к воде и телу] Добавьте один простой физический ритуал заботы о теле сегодня.
+  Arabic    : [الالتزام الشكلي] سمِّ التزاماً واحداً تقوم به فقط لأنك تظن أنك 'مضطر' له.
+  Hebrew    : [המחויבות] ציין דבר אחד שאתה עושה רק כי אתה חושב שאתה 'חייב'.
+  Bulgarian : [Грижа за тялото] Добавете един прост физически ритуал за благополучието си днес.
+
+--- Day 9 ---
+EN: [Drop it] Decide how you stop doing it for a month.
+  Spanish   : [Ponlo en pausa] Decide de qué manera dejarás de hacerlo durante un mes.
+  Portuguese: [Abandone por um mês] Decida como você vai parar de fazê-la durante um mês.
+  French    : [Suspendez-la] Décidez de la manière dont vous allez cesser de la faire pendant un mois.
+  German    : [Einen Monat pausieren] Entscheide, wie du für einen Monat aufhörst, das zu tun.
+  Russian   : [Пауза для дыхания] Сделайте три глубоких цикла дыхания в момент рабочего напряжения.
+  Arabic    : [أسقطه مؤقتاً] قرر كيف ستتوقف عنه لمدة شهر كامل.
+  Hebrew    : [לוותר עליו] החלט כיצד אתה מפסיק לעשות אותו למשך חודש.
+  Bulgarian : [Пауза за дишане] Направете три бавни дълбоки вдишвания в момент на работно напрежение.
+
+--- Day 10 ---
+EN: [Always on] Where are you never off?
+  Spanish   : [Siempre en alerta] ¿En qué área sientes que nunca logras desconectarte?
+  Portuguese: [Sempre ligado] Onde você sente que nunca consegue se desconectar?
+  French    : [Toujours branché(e)] Dans quel domaine n'arrivez-vous jamais à déconnecter ?
+  German    : [Immer auf Empfang] In welchem Lebensbereich schaffst du es nie abzuschalten?
+  Russian   : [Граница экрана] Отложите телефон за час до сна сегодня вечером.
+  Arabic    : [الاتصال الدائم] أين تشعر أنك لا تنفصل عن العمل أو الضغوط أبداً؟
+  Hebrew    : [תמיד זמין] איפה אתה אף פעם לא מתנתק?
+  Bulgarian : [Граница с екрана] Оставете телефона си един час преди сън тази вечер.
+
+--- Day 11 ---
+EN: [One boundary] Pick one hour or one place that stays off-limits.
+  Spanish   : [Un límite claro] Elige una hora o un lugar que se mantenga libre de exigencias.
+  Portuguese: [Um limite claro] Escolha uma hora ou um espaço que ficará totalmente livre de cobranças.
+  French    : [Une frontière nette] Choisissez une heure ou un lieu totalement préservé de toute sollicitation.
+  German    : [Eine klare Grenze] Wähle eine Stunde oder einen Raum, der frei von jeder Anforderung bleibt.
+  Russian   : [Питание для жизни] Обратите внимание на то, какая еда дает вам легкость, а какая тяжесть.
+  Arabic    : [حد قاطع] اختر ساعة واحدة أو مكاناً واحداً يكون بمنأى تام عن المقاطعات.
+  Hebrew    : [גבול אחד] בחר שעה אחת או מקום אחד שנשארים מחוץ לתחום.
+  Bulgarian : [Храна за енергия] Обърнете внимание коя храна ви носи лекота и коя ви натежава.
+
+--- Day 12 ---
+EN: [The guilt] Write what you feel guilty resting from.
+  Spanish   : [La culpa] Escribe de qué sientes culpa cuando decides parar a descansar.
+  Portuguese: [A culpa] Escreva de que você sente culpa quando para para descansar.
+  French    : [La culpabilité] Écrivez ce qui suscite de la culpabilité quand vous vous reposez.
+  German    : [Das Schuldgefühl] Schreibe auf, wofür du dich schuldig fühlst, wenn du dich ausruhst.
+  Russian   : [Чувство вины за отдых] Запишите, за что вы чувствуете вину, когда просто отдыхаете, и отпустите это.
+  Arabic    : [الذنب غير المبرر] اكتب ما تشعر بالذنب عند التوقف وأخذ قسط من الراحة منه.
+  Hebrew    : [האשמה] כתוב ממה אתה מרגיש אשם כשאתה נח ממנו.
+  Bulgarian : [Вината за почивката] Запишете защо се чувствате виновни, когато почивате, и пуснете това чувство.
+
+--- Day 13 ---
+EN: [Say no once] Decline one thing this week.
+  Spanish   : [Di 'no' una vez] Rechaza un compromiso que no sea prioritario esta semana.
+  Portuguese: [Diga 'não' uma vez] Recuse um compromisso não prioritário nesta semana.
+  French    : [Dites 'non' une fois] Refusez une demande non essentielle cette semaine.
+  German    : [Einmal Nein sagen] Lehne diese Woche eine Bitte oder Aufgabe ab, die keine Priorität hat.
+  Russian   : [Один отказ] Откажитесь от одного второстепенного дела на этой неделе ради сна или отдыха.
+  Arabic    : [قل 'لا' مرة واحدة] اعتذر عن أمر واحد غير ضروري هذا الأسبوع.
+  Hebrew    : [לומר 'לא' פעם אחת] סרב לבקשה אחת השבוע.
+  Bulgarian : [Едно полезно 'не'] Откажете се от една второстепенна задача в полза на съня или почивката.
+
+--- Day 14 ---
+EN: [Week review] What did you get back?
+  Spanish   : [Revisión semanal] ¿Qué energía recuperaste gracias a esa decisión?
+  Portuguese: [Revisão da semana] O que você recuperou de energia com essa escolha?
+  French    : [Bilan de la semaine] Qu'avez-vous regagné en vitalité grâce à ce choix ?
+  German    : [Wochenrückblick] Was hast du an Energie durch dieses Nein zurückgewonnen?
+  Russian   : [Итоги недели] Сколько сил вернулось к вам благодаря этому отказу?
+  Arabic    : [مراجعة الأسبوع] ما الذي استعدته من طاقتك بعد هذه الخطوة؟
+  Hebrew    : [סקירת שבוע] מה הרווחת בחזרה בזכות זה?
+  Bulgarian : [Седмичен обзор] Колко енергия си върнахте благодарение на това решение?
+
+--- Day 15 ---
+EN: [Protect the peak] Put your hardest task in your highest-energy hour.
+  Spanish   : [Protege el pico] Programa tu tarea más exigente en tu hora de mayor claridad mental.
+  Portuguese: [Proteja o pico] Coloque a sua tarefa mais exigente no seu melhor horário de energia.
+  French    : [Sanctuarisez le pic] Placez votre tâche la plus exigeante pendant votre heure de vitalité maximale.
+  German    : [Schütze die Spitzenzeit] Lege deine anspruchsvollste Aufgabe in deine beste Energiephase.
+  Russian   : [Защитите пик энергии] Поставьте самую важную задачу на время вашего естественного прилива сил.
+  Arabic    : [احمِ أوقات الذروة] ضع أصعب مهامك في الوقت الذي تكون فيه طاقتك في أعلى مستوياتها.
+  Hebrew    : [להגן על השיא] מקם את המשימה הקשה ביותר בשעה שבה האנרגיה שלך בשיאה.
+  Bulgarian : [Защитете пика си] Свършете най-важната задача по време на естествения ви енергиен връх.
+
+--- Day 16 ---
+EN: [Move] Do one thing that moves your body today, however small.
+  Spanish   : [Muévete] Haz una actividad física hoy que mueva tu cuerpo, por pequeña que sea.
+  Portuguese: [Movimente-se] Faça algo que coloque seu corpo em movimento hoje, por menor que seja.
+  French    : [Mouvement] Faites un geste aujourd'hui qui met votre corps en mouvement, même minime.
+  German    : [Bewege dich] Tu heute etwas, das deinen Körper in Schwung bringt, und sei es noch so klein.
+  Russian   : [Движение в радость] Сделайте сегодня любое приятное движение: прогулка, растяжка или танец.
+  Arabic    : [حرّك جسدك] افعل شيئاً واحداً يحرك جسدك اليوم، مهما كان بسيطاً.
+  Hebrew    : [תנועה] עשה דבר אחד שמניע את הגוף שלך היום, קטן ככל שיהיה.
+  Bulgarian : [Движение за радост] Направете каквото и да е приятно движение днес: разходка, разтягане, танц.
+
+--- Day 17 ---
+EN: [Outside] Spend time outdoors today.
+  Spanish   : [Al aire libre] Pasa un momento al aire libre en contacto con la luz natural hoy.
+  Portuguese: [Ar livre] Passe algum tempo ao ar livre e sob a luz natural hoje.
+  French    : [Prendre l'air] Passez un moment en extérieur à la lumière naturelle aujourd'hui.
+  German    : [Hinaus ins Freie] Verbringe heute bewusst etwas Zeit an der frischen Luft und im Tageslicht.
+  Russian   : [На свежий воздух] Проведите хотя бы 20 минут при дневном свете на улице.
+  Arabic    : [في الهواء الطلق] اقضِ بعض الوقت خارج المنزل في الهواء الطلق اليوم.
+  Hebrew    : [בחוץ] בלה זמן באוויר הפתוח היום.
+  Bulgarian : [На чист въздух] Прекарайте поне 20 минути на естествена дневна светлина на открито.
+
+--- Day 18 ---
+EN: [Wind down] Do one thing before bed that isn't a screen.
+  Spanish   : [Desconexión nocturna] Haz una actividad antes de dormir que no involucre pantallas.
+  Portuguese: [Desaceleração noturna] Faça uma atividade relaxante antes de dormir longe de qualquer tela.
+  French    : [Sas du soir] Faites une activité relaxante avant de dormir sans aucun écran.
+  German    : [Abendruhe] Nimm dir vor dem Einschlafen Zeit für etwas Entspannendes ohne jeden Bildschirm.
+  Russian   : [Вечернее замедление] Посвятите вечер спокойному занятию без экранов и новостей.
+  Arabic    : [التهدئة قبل النوم] افعل أمراً مهدئاً قبل النوم لا يتضمن أي شاشة إلكترونية.
+  Hebrew    : [להירגע לפני שינה] עשה דבר אחד לפני השינה שאינו כרוך במסך.
+  Bulgarian : [Вечерно успокояване] Прекарайте вечерта с тихо занимание без екрани и новини.
+
+--- Day 19 ---
+EN: [Hand it over] Give one task to someone else.
+  Spanish   : [Delega una tarea] Pídele a otra persona que se encargue de una de tus tareas.
+  Portuguese: [Delegue] Passe uma tarefa para outra pessoa realizar por você.
+  French    : [Déléguez] Confiez une corvée ou tâche à quelqu'un d'autre.
+  German    : [Gib etwas ab] Delegiere eine Aufgabe oder Besorgung an eine andere Person.
+  Russian   : [Делегируйте] Попросите другого человека взять на себя одну вашу бытовую заботу.
+  Arabic    : [فوّض المهمة] سلّم مهمة واحدة لشخص آخر يقوم بها عنك.
+  Hebrew    : [להעביר הלאה] האצל משימה אחת למישהו אחר.
+  Bulgarian : [Делегирайте грижа] Помолете друг човек да поеме една ваша битова отговорност.
+
+--- Day 20 ---
+EN: [Do nothing] Take twenty minutes with no input at all.
+  Spanish   : [Pausa en blanco] Pasa veinte minutos en silencio absoluto, sin estímulos ni información.
+  Portuguese: [Pausa total] Tire vinte minutos sem nenhum estímulo externo, tela ou informação.
+  French    : [Silence complet] Accordez-vous 20 minutes sans aucun apport d'information ni sollicitation.
+  German    : [Reine Stille] Gönne dir 20 Minuten ohne jede Ablenkung, Medien oder Reize.
+  Russian   : [Тишина] Проведите 20 минут в полной тишине без музыки, подкастов и разговоров.
+  Arabic    : [سكون تام] خذ 20 دقيقة كاملة دون أي مدخلات أو شاشات أو أصوات.
+  Hebrew    : [לא לעשות כלום] קח 20 דקות של שקט מוחלט ללא שום גירוי או מידע.
+  Bulgarian : [Пълна тишина] Прекарайте 20 минути в пълна тишина без музика, подкасти или разговори.
+
+--- Day 21 ---
+EN: [Week review] Which one changed how you felt?
+  Spanish   : [Revisión semanal] ¿Cuál de estas acciones transformó más cómo te sentías?
+  Portuguese: [Revisão da semana] Qual atitude mais transformou a maneira como você se sente?
+  French    : [Bilan de la semaine] Quelle pratique a eu le plus d'effet bénéfique sur votre état général ?
+  German    : [Wochenrückblick] Welche Maßnahme hat dein Wohlbefinden am stärksten spürbar verbessert?
+  Russian   : [Итоги недели] Какое изменение подарило телу больше всего спокойствия и тонуса?
+  Arabic    : [مراجعة الأسبوع] أي خطوة أحدثت الفارق الأكبر في ما تشعر به؟
+  Hebrew    : [סקירת שבוע] איזה שינוי שיפר ביותר את הרגשתך?
+  Bulgarian : [Седмичен обзор] Коя промяна донесе най-много спокойствие и жизненост на тялото ви?
+
+--- Day 22 ---
+EN: [What worked] Which practice was easiest to keep?
+  Spanish   : [Lo que funcionó] ¿Qué hábito de bienestar te resultó más fácil mantener?
+  Portuguese: [O que funcionou] Qual hábito saudável foi o mais natural de sustentar?
+  French    : [Ce qui a fonctionné] Quelle habitude de vitalité a été la plus fluide à maintenir ?
+  German    : [Was gewirkt hat] Welche gesunde Gewohnheit ließ sich am einfachsten durchhalten?
+  Russian   : [Что прижилось] Какая полезная привычка дается вам легче всего?
+  Arabic    : [ما الذي نجح] أي عادة صحية كانت الأسهل في الاستمرار عليها؟
+  Hebrew    : [מה עבד] איזה הרגל בריא היה הכי קל לשמור עליו?
+  Bulgarian : [Какво се утвърди] Кой здравословен навик ви се удава най-леко?
+
+--- Day 23 ---
+EN: [The anchor] Attach it to an existing part of your day.
+  Spanish   : [El ancla diaria] Vincúlalo a una parte fija de tu rutina cotidiana.
+  Portuguese: [A âncora diária] Conecte esse hábito a uma parte fixa da sua rotina.
+  French    : [L'ancrage au quotidien] Liez-la à un moment stable de votre routine quotidienne.
+  German    : [Die Alltagsverankerung] Verbinde sie fest mit einem bestehenden Ablauf deines Tages.
+  Russian   : [Привязка к рутине] Привяжите эту привычку к уже существующему действию в вашем дне.
+  Arabic    : [المرساة اليومية] اربطها بجزء ثابت ومستقر من روتينك اليومي.
+  Hebrew    : [העוגן] הצמד אותו לחלק קיים ושגרתי בסדר היום שלך.
+  Bulgarian : [Вграждане в деня] Свържете този навик с друго съществуващо действие от ежедневието ви.
+
+--- Day 24 ---
+EN: [The warning system] Decide what you do when your Day 6 signal shows up.
+  Spanish   : [El protocolo de alerta] Decide qué harás en cuanto aparezca la señal de cansancio del Día 6.
+  Portuguese: [O alerta preventivo] Decida o que fará no instante em que o sinal de cansaço do Dia 6 aparecer.
+  French    : [Système d'alarme] Décidez de votre réaction dès que le signal d'épuisement du Jour 6 se manifeste.
+  German    : [Das Alarmsystem] Lege fest, was du tust, sobald das Überlastungssignal von Tag 6 auftaucht.
+  Russian   : [Сигнал тревоги] Запишите конкретный шаг, который вы сделаете, как только заметите сигнал из дня 6.
+  Arabic    : [نظام الإنذار] قرر كيف ستتصرف فور ظهور إشارة الإرهاق من اليوم 6.
+  Hebrew    : [מערכת ההתרעה] החלט מה תעשה ברגע שהאיתות של יום 6 מופיע.
+  Bulgarian : [План при тревога] Запишете какво правите веднага щом усетите сигнала от ден 6.
+
+--- Day 25 ---
+EN: [The weekly reset] Pick the time you check in with yourself.
+  Spanish   : [El chequeo semanal] Elige un momento fijo a la semana para evaluar cómo te sientes contigo mismo.
+  Portuguese: [O alinhamento semanal] Defina um dia e hora fixos na semana para checar como você está consigo mesmo.
+  French    : [Le point hebdomadaire] Choisissez un moment dans la semaine pour faire un bilan avec vous-même.
+  German    : [Der Wochen-Check-in] Wähle einen festen Zeitpunkt pro Woche, um ehrlich in dich hineinzuhören.
+  Russian   : [Еженедельный чек-ин] Выберите день и время, когда вы будете спрашивать себя: 'Как мое тело?'
+  Arabic    : [المراجعة الأسبوعية] اختر موعداً ثابتاً كل أسبوع لتتفقد فيه حالتك النفسية والجسدية.
+  Hebrew    : [האיפוס השבועי] בחר שעה קבועה בשבוע שבה תבדוק מה שלומך עם עצמך.
+  Bulgarian : [Седмичен въпрос] Изберете ден и час, в който да питате тялото си: 'От какво имаш нужда?'
+
+--- Day 26 ---
+EN: [Your limit] Name what you won't push past again.
+  Spanish   : [Tu límite absoluto] Nombra la línea que no volverás a traspasar en detrimento de tu salud.
+  Portuguese: [Seu limite sagrado] Diga o limite que você não vai mais ultrapassar em prejuízo da sua saúde.
+  French    : [Votre ligne rouge] Nommez le seuil que vous refusez de dépasser à nouveau pour votre santé.
+  German    : [Deine rote Linie] Benenne die Grenze, die du deiner Gesundheit zuliebe nie wieder überschreitest.
+  Russian   : [Ваша красная линия] Назовите предел усталости, за который вы больше не позволите себе заходить.
+  Arabic    : [الخط الأحمر] سمِّ الحد الذي لن تتجاوزه مرة أخرى على حساب صحتك.
+  Hebrew    : [הגבול שלך] ציין קו אדום שלעולם לא תחצה שוב מול עייפות.
+  Bulgarian : [Вашата червена линия] Посочете границата на умора, която повече няма да прекрачвате.
+
+--- Day 27 ---
+EN: [Ask for it] Tell one person what you need from them.
+  Spanish   : [Pide lo que requieres] Dile a una persona qué necesitas de ella para resguardar tu bienestar.
+  Portuguese: [Comunique sua necessidade] Diga a uma pessoa de que tipo de apoio você precisa dela.
+  French    : [Exprimez votre besoin] Dites à une personne proche de quel soutien vous avez besoin pour préserver votre énergie.
+  German    : [Bedarf äußern] Sage einer nahestehenden Person, welche Unterstützung du brauchst, um gesund zu bleiben.
+  Russian   : [Попросите о поддержке] Скажите близким, в чем вам нужна помощь для сохранения здоровья.
+  Arabic    : [اطلب ما يلزمك] أخبر شخصاً واحداً بما تحتاجه منه لتتمكن من الحفاظ على طاقتك.
+  Hebrew    : [לבקש את זה] ספר לאדם אחד למה אתה זקוק ממנו כדי לשמור על עצמך.
+  Bulgarian : [Поискайте помощ] Кажете на близките си от каква подкрепа имате нужда, за да сте здрави.
+
+--- Day 28 ---
+EN: [Next 30 days] One thing to protect.
+  Spanish   : [Próximos 30 días] Una práctica esencial que vas a proteger firmemente.
+  Portuguese: [Próximos 30 dias] Uma prática de bem-estar inegociável que você vai blindar.
+  French    : [Les 30 prochains jours] Un rituel de bien-être essentiel que vous protégerez sans faillir.
+  German    : [Die nächsten 30 Tage] Eine wichtige Wohlfühl-Routine, die du felsenfest verteidigen wirst.
+  Russian   : [Следующие 30 дней] Одно главное правило благополучия, которое вы будете твердо защищать.
+  Arabic    : [الـ 30 يوماً القادمة] أمر أساسي واحد تلتزم بحمايته والاستمرار فيه.
+  Hebrew    : [30 הימים הבאים] דבר אחד שאתה מתחייב להגן עליו.
+  Bulgarian : [Следващите 30 дни] Едно важно правило за благополучие, което твърдо ще спазвате.
+
+--- Day 29 ---
+EN: [Reread Day 2] Compare your energy map then and now.
+  Spanish   : [Relee el Día 2] Compara tu mapa de energía de entonces con cómo te percibes hoy.
+  Portuguese: [Releia o Dia 2] Compare seu mapa de energia daquele dia com a sua disposição atual.
+  French    : [Relisez le Jour 2] Comparez votre courbe d'énergie d'alors avec votre ressenti présent.
+  German    : [Lies Tag 2 erneut] Vergleiche deine Energiekurve von damals mit deiner heutigen Vitalität.
+  Russian   : [Перечитайте день 2] Сравните график энергии в начале пути с вашим состоянием сегодня.
+  Arabic    : [أعد قراءة اليوم 2] قارن بين مخطط طاقتك حينها وبين ما تشعر به الآن.
+  Hebrew    : [לקרוא מחדש את יום 2] השווה את מפת האנרגיה שלך אז לעומת עכשיו.
+  Bulgarian : [Прочетете отново ден 2] Сравнете графиката на енергията от началото с тонуса си днес.
+
+--- Day 30 ---
+EN: [Close the cycle] Write what "well" looks like for you.
+  Spanish   : [Cierra el ciclo] Escribe qué significa para ti vivir en verdadero equilibrio y bienestar.
+  Portuguese: [Feche o ciclo] Escreva o que significa de verdade viver com saúde e vitalidade para você.
+  French    : [Bouclez le cycle] Écrivez ce que signifie véritablement pour vous le fait de vous sentir bien.
+  German    : [Schließe den Kreis] Schreibe auf, was ganzheitliches Wohlbefinden für dich persönlich bedeutet.
+  Russian   : [Завершите круг] Запишите, что означает истинное благополучие и здоровье лично для вас.
+  Arabic    : [أغلِق الدائرة] اكتب ماذا تعني 'العافية والصحة الحقيقية' بالنسبة لك.
+  Hebrew    : [סגירת מעגל] כתוב מה המשמעות האמיתית של 'להרגיש טוב' עבורך.
+  Bulgarian : [Затворете кръга] Запишете какво означава истинско здраве и благополучие лично за вас.
+
+======================================================
+BRANCH: growth
+======================================================
+
+--- Day 1 ---
+EN: [The sentence] Write what you want to be different in 30 days.
+  Spanish   : [La frase] Escribe qué quieres que sea diferente en tu vida dentro de 30 días.
+  Portuguese: [A frase guia] Escreva o que você deseja ver diferente na sua vida em 30 dias.
+  French    : [La phrase directrice] Écrivez ce que vous voulez voir changer dans votre vie d'ici 30 jours.
+  German    : [Der Leitsatz] Schreibe auf, was in 30 Tagen in deinem Leben anders sein soll.
+  Russian   : [Точка отсчета] Опишите человека, которым вы являетесь сегодня, в трех честных предложениях.
+  Arabic    : [الجملة المفتاحية] اكتب ما تريد أن يكون مختلفاً في حياتك بعد 30 يوماً.
+  Hebrew    : [המשפט] כתוב מה אתה רוצה שיהיה שונה בעוד 30 יום.
+  Bulgarian : [Началната точка] Опишете човека, който сте днес, в три честни изречения.
+
+--- Day 2 ---
+EN: [Your day] Map where your hours actually go.
+  Spanish   : [Tu jornada] Mapea adónde se van realmente tus horas en un día típico.
+  Portuguese: [Seu dia a dia] Mapeie para onde vão de fato as suas horas diárias.
+  French    : [Votre quotidien] Cartographiez où passent réellement vos heures chaque jour.
+  German    : [Dein Tagesablauf] Halte fest, wohin deine Stunden an einem normalen Tag wirklich fließen.
+  Russian   : [Старая привычка] Назовите одну реакцию или привычку, которую вы давно переросли.
+  Arabic    : [خريطة يومك] حدد أين تذهب ساعات يومك الفعلية.
+  Hebrew    : [היום שלך] מפה לאן באמת הולכות השעות שלך.
+  Bulgarian : [Старият навик] Посочете една реакция или навик, който отдавна сте надраснали.
+
+--- Day 3 ---
+EN: [The pull] What do you reach for when you're avoiding something?
+  Spanish   : [La evasión] ¿Hacia qué recurres cuando estás postergando algo importante?
+  Portuguese: [A distração] Para o que você foge quando está evitando fazer algo importante?
+  French    : [L'échappatoire] Vers quoi fuyez-vous lorsque vous évitez d'accomplir une tâche difficile ?
+  German    : [Die Ablenkung] Wozu greifst du, wenn du einer wichtigen Aufgabe ausweichst?
+  Russian   : [Что вас сдерживает] Запишите сомнение, которое чаще всего шепчет ваш внутренний критик.
+  Arabic    : [عامل الجذب] إلى ماذا تتجه حينما تتهرب من القيام بعمل ما؟
+  Hebrew    : [המשיכה] למה אתה נמשך כשאתה נמנע מלעשות משהו?
+  Bulgarian : [Какво ви спира] Запишете съмнението, което вашият вътрешен критик повтаря най-често.
+
+--- Day 4 ---
+EN: [The voice] Write what you say to yourself when you fail.
+  Spanish   : [La voz interna] Escribe qué te dices a ti mismo cuando cometes un error.
+  Portuguese: [A voz crítica] Escreva o que você costuma dizer a si mesmo quando falha.
+  French    : [La voix intérieure] Écrivez ce que vous vous dites quand vous commettez une erreur.
+  German    : [Die innere Stimme] Schreibe auf, was du dir selbst sagst, wenn dir ein Fehler unterläuft.
+  Russian   : [Ваша суперсила] В чем вы по-настоящему сильны, даже если привыкли обесценивать это?
+  Arabic    : [الصوت الداخلي] اكتب ما تقوله لنفسك عندما تخفق.
+  Hebrew    : [הקול] כתוב מה אתה אומר לעצמך כשאתה נכשל.
+  Bulgarian : [Вашата сила] В какво сте истински добри, дори да сте свикнали да го омаловажавате?
+
+--- Day 5 ---
+EN: [Your evidence] Three times you did something hard.
+  Spanish   : [Tus evidencias] Nombra tres ocasiones en las que lograste algo difícil.
+  Portuguese: [Suas provas] Cite três momentos marcantes em que você superou algo muito difícil.
+  French    : [Vos victoires] Citez trois moments où vous avez réussi quelque chose d'ardument complexe.
+  German    : [Deine Beweise] Nenne drei Situationen, in denen du etwas wirklich Schweres gemeistert hast.
+  Russian   : [Где вы прячетесь] В какой сфере жизни вы намеренно остаетесь незаметным?
+  Arabic    : [أدلتك الواقعية] اذكر ثلاث مرات قمت فيها بإنجاز شيء صعب.
+  Hebrew    : [ההוכחות שלך] ציין שלוש פעמים שעשית משהו שהיה קשה עבורך.
+  Bulgarian : [Къде се криете] В коя сфера на живота умишлено стоите в сянка?
+
+--- Day 6 ---
+EN: [The unspoken want] What do you want that you don't say out loud?
+  Spanish   : [El deseo no dicho] ¿Qué deseas en el fondo que nunca te atreves a decir en voz alta?
+  Portuguese: [O desejo oculto] O que você deseja no fundo, mas tem receio de expressar em voz alta?
+  French    : [Le désir secret] Que voulez-vous au fond sans jamais oser le formuler à haute voix ?
+  German    : [Der unausgesprochene Wunsch] Was wünschst du dir tief im Inneren, ohne es laut auszusprechen?
+  Russian   : [Чужие ожидания] Назовите то, что вы делаете только для того, чтобы соответствовать ожиданиям других.
+  Arabic    : [الرغبة غير المعلنة] ما الشيء الذي تريده وتتردد في البوح به بصوت عالٍ؟
+  Hebrew    : [הרצון שלא נאמר] מה אתה רוצה שאינך מעז לומר בקול?
+  Bulgarian : [Чуждите очаквания] Посочете нещо, което правите само за да угодите на другите.
+
+--- Day 7 ---
+EN: [Week review] What pattern showed up?
+  Spanish   : [Revisión semanal] ¿Qué patrón recurrente apareció en tus respuestas?
+  Portuguese: [Revisão da semana] Qual padrão evidente apareceu em suas respostas?
+  French    : [Bilan de la semaine] Quel schéma s'est manifesté avec évidence dans vos réponses ?
+  German    : [Wochenrückblick] Welches wiederkehrende Verhaltensmuster hat sich gezeigt?
+  Russian   : [Итоги недели] Что из записанного на этой неделе прозвучало для вас наиболее правдиво?
+  Arabic    : [مراجعة الأسبوع] ما النمط الذي ظهر بوضوح في إجاباتك؟
+  Hebrew    : [סקירת שבוע] איזה דפוס חזר על עצמו?
+  Bulgarian : [Седмичен обзор] Кое от записаното тази седмица прозвуча най-вярно за вас?
+
+--- Day 8 ---
+EN: [The label] Write the label you've given yourself.
+  Spanish   : [La etiqueta] Escribe la etiqueta autolimitante que te has colgado.
+  Portuguese: [O rótulo] Escreva o rótulo limitante que você colocou em si mesmo.
+  French    : [L'étiquette] Écrivez l'étiquette limitante que vous vous êtes collée.
+  German    : [Das Etikett] Schreibe das einschränkende Etikett auf, das du dir selbst angeheftet hast.
+  Russian   : [Отпустите роль] Откажитесь от одного действия, продиктованного лишь желанием угодить окружающим.
+  Arabic    : [الوصف المقيد] اكتب اللقب أو الوصف الذي ألصقته بنفسك في السابق.
+  Hebrew    : [התווית] כתוב את התווית שהדבקת על עצמך.
+  Bulgarian : [Откажете се от ролята] Спрете да правите едно нещо, продиктувано само от желание за одобрение.
+
+--- Day 9 ---
+EN: [Where it came from] Who said it first?
+  Spanish   : [El origen] ¿Quién fue la primera persona que te dijo eso?
+  Portuguese: [A origem] Quem foi a primeira pessoa que disse isso a você?
+  French    : [L'origine] Qui a été le premier à prononcer cette parole sur vous ?
+  German    : [Der Ursprung] Wer war der erste Mensch, der das zu dir gesagt hat?
+  Russian   : [Честный ответ] Скажите 'нет' тому, на что раньше соглашались из вежливости.
+  Arabic    : [مصدر الفكرة] من أول من قال لك هذا الوصف؟
+  Hebrew    : [מאיפה זה הגיע] מי אמר את זה עליך לראשונה?
+  Bulgarian : [Честен отговор] Кажете 'не' на нещо, за което преди бихте се съгласили от любезност.
+
+--- Day 10 ---
+EN: [Test it] One piece of evidence against it.
+  Spanish   : [Ponla a prueba] Escribe una prueba contundente en contra de esa etiqueta.
+  Portuguese: [Coloque à prova] Aponte uma prova real que desminta esse rótulo.
+  French    : [L'épreuve des faits] Notez une preuve irréfutable qui contredit cette étiquette.
+  German    : [Gegenbeweis] Notiere einen klaren Gegenbeweis gegen dieses Etikett.
+  Russian   : [Внутренний диалог] Запишите то, что вы говорите себе при ошибке, и замените это на слова поддержки.
+  Arabic    : [اختبر الفكرة] اكتب دليلاً واحداً يناقض هذا الاعتقاد.
+  Hebrew    : [לבחון את זה] הוכחה אחת שסותרת את התווית הזו.
+  Bulgarian : [Вътрешният диалог] Запишете какво си казвате при грешка и го заменете с подкрепа.
+
+--- Day 11 ---
+EN: [The comparison] Who are you measuring against, and why them?
+  Spanish   : [La comparación] ¿Con quién te comparas constantemente y por qué con esa persona?
+  Portuguese: [A comparação] Com quem você costuma se comparar, e por que logo com essa pessoa?
+  French    : [La comparaison] À qui vous comparez-vous, et pourquoi précisément cette personne ?
+  German    : [Der Vergleich] Mit wem vergleichst du dich ständig, und warum ausgerechnet mit dieser Person?
+  Russian   : [Зона роста] В чем вы чувствуете себя новичком, но очень хотите научиться?
+  Arabic    : [المقارنة] بمن تقارن نفسك، ولماذا اخترت هذا الشخص بالتحديد؟
+  Hebrew    : [ההשוואה] מול מי אתה משווה את עצמך, ולמה דווקא מולם?
+  Bulgarian : [Зона на растеж] В коя област се чувствате начинаещи, но силно искате да се развиете?
+
+--- Day 12 ---
+EN: [Stop one] Name one thing you'll stop doing this week.
+  Spanish   : [Detén un hábito] Nombra algo que dejarás de hacer deliberadamente esta semana.
+  Portuguese: [Cesse um comportamento] Nomeie um hábito que você vai parar conscientemente de fazer nesta semana.
+  French    : [Cessez une habitude] Nommez un comportement que vous décidez d'arrêter dès cette semaine.
+  German    : [Stoppe eine Gewohnheit] Benenne ein Verhalten, das du ab dieser Woche bewusst unterlässt.
+  Russian   : [Один смелый поступок] Сделайте то, что вызывает легкое волнение, но расширяет ваши границы.
+  Arabic    : [أوقف عادة] سمِّ عادة واحدة ستتوقف عن ممارستها هذا الأسبوع.
+  Hebrew    : [לעצור אחד] ציין דבר אחד שתפסיק לעשות השבוע.
+  Bulgarian : [Едно смело действие] Направете нещо, което леко ви притеснява, но разширява зоната ви на комфорт.
+
+--- Day 13 ---
+EN: [Forgive one] Write one thing you'll stop holding against yourself.
+  Spanish   : [Perdónate una falta] Escribe una cosa por la que dejarás de juzgarte a ti mismo.
+  Portuguese: [Perdoe-se] Escreva algo pelo qual você vai parar de se culpar.
+  French    : [Pardonnez-vous] Écrivez une chose pour laquelle vous cessez de vous en vouloir.
+  German    : [Verzeihe dir] Schreibe eine Sache auf, für die du aufhörst, dir Vorwürfe zu machen.
+  Russian   : [Дневник побед] Запишите три вещи, с которыми вы отлично справились за последнее время.
+  Arabic    : [سامح نفسك] اكتب أمراً واحداً ستتوقف عن لوم نفسك عليه.
+  Hebrew    : [לסלוח על אחד] כתוב דבר אחד שתפסיק לכעוס על עצמך בגללו.
+  Bulgarian : [Дневник на успехите] Запишете три неща, с които се справихте отлично напоследък.
+
+--- Day 14 ---
+EN: [Week review] What's quieter?
+  Spanish   : [Revisión semanal] ¿Qué ruido mental se ha vuelto más silencioso?
+  Portuguese: [Revisão da semana] O que ficou mais silencioso em sua mente?
+  French    : [Bilan de la semaine] Quel bruit intérieur est devenu plus silencieux ?
+  German    : [Wochenrückblick] Was ist in deinen Gedanken spürbar ruhiger geworden?
+  Russian   : [Итоги недели] Какое чувство появилось, когда вы перестали угождать всем вокруг?
+  Arabic    : [مراجعة الأسبوع] ما الضجيج الداخلي الذي أصبح أكثر هدوءاً؟
+  Hebrew    : [סקירת שבוע] מה נהיה שקט יותר בתוכך?
+  Bulgarian : [Седмичен обзор] Какво усещане се появи, когато спряхте да угаждате на всички?
+
+--- Day 15 ---
+EN: [The smallest version] Shrink your Day 1 goal to something you can do today.
+  Spanish   : [La versión mínima] Reduce tu meta del Día 1 a una acción realizable hoy mismo.
+  Portuguese: [A menor versão] Reduza sua meta do Dia 1 para uma ação simples que possa ser feita hoje.
+  French    : [La plus simple version] Réduisez l'objectif du Jour 1 à une action réalisable dès aujourd'hui.
+  German    : [Die Minimalversion] Reduziere dein Ziel von Tag 1 auf eine winzige Tat, die du heute tun kannst.
+  Russian   : [Время на себя] Выделите 30 минут исключительно на то, что зажигает вас изнутри.
+  Arabic    : [أبسط نسخة] قلّص هدف اليوم 1 إلى عمل يمكنك تنفيذه اليوم.
+  Hebrew    : [הגרסה הקטנה ביותר] כווץ את מטרת יום 1 למשהו שתוכל לעשות כבר היום.
+  Bulgarian : [Време за вас] Отделете 30 минути само за занимание, което ви вдъхновява отвътре.
+
+--- Day 16 ---
+EN: [Do it] Today, in your peak hour.
+  Spanish   : [Hazlo] Ejecútala hoy, en tu momento de máxima energía.
+  Portuguese: [Execute] Faça isso hoje, no seu momento de maior disposição.
+  French    : [Faites-le] Passez à l'acte aujourd'hui, au cours de votre meilleure heure d'énergie.
+  German    : [Setze es um] Tu es heute, in deiner Stunde mit der besten Energie.
+  Russian   : [Чистый фокус] Проведите этот день, не сравнивая себя ни с кем в социальных сетях.
+  Arabic    : [نفّذ اليوم] قم به اليوم خلال أفضل ساعات طاقتك.
+  Hebrew    : [בצע את זה] היום, בשעת השיא של האנרגיה שלך.
+  Bulgarian : [Чист фокус] Прекарайте този ден, без да се сравнявате с никого в социалните мрежи.
+
+--- Day 17 ---
+EN: [Again] Do it again.
+  Spanish   : [Otra vez] Vuelve a realizarla hoy.
+  Portuguese: [Repita] Faça isso novamente hoje.
+  French    : [Répétez] Faites-le à nouveau aujourd'hui.
+  German    : [Wiederhole es] Mach denselben Schritt heute noch einmal.
+  Russian   : [Вдохновляющий пример] Вспомните человека, чей путь вас вдохновляет, и определите его ключевое качество.
+  Arabic    : [كرر الفعل] أعد تنفيذ الخطوة ذاتها اليوم.
+  Hebrew    : [שוב] עשה זאת שוב היום.
+  Bulgarian : [Вдъхновяващ пример] Помислете за човек, чийто път ви вдъхновява, и назовете ключовото му качество.
+
+--- Day 18 ---
+EN: [Tell someone] Say the goal out loud to one person.
+  Spanish   : [Cuéntaselo a alguien] Comparte tu meta en voz alta con una persona de confianza.
+  Portuguese: [Compartilhe] Fale da sua meta em voz alta para uma pessoa de confiança.
+  French    : [Partagez l'élan] Formulez votre engagement auprès d'une personne de confiance.
+  German    : [Mache es verbindlich] Sprich dein Ziel laut vor einer Person deines Vertrauens aus.
+  Russian   : [Практика смелости] Выскажите свое настоящее мнение в ситуации, где раньше промолчали бы.
+  Arabic    : [أعلنه للعلن] قل هذا الهدف بصوت مسموع لشخص واحد تثق به.
+  Hebrew    : [לספר למישהו] אמור את המטרה בקול רם לאדם אחד.
+  Bulgarian : [Проява на смелост] Изразете истинското си мнение в ситуация, в която преди бихте замълчали.
+
+--- Day 19 ---
+EN: [The hard one] Do the thing you've been putting off for weeks.
+  Spanish   : [La tarea difícil] Haz esa tarea importante que llevas semanas aplazando.
+  Portuguese: [O desafio adiado] Realize a tarefa importante que você vem adiando há semanas.
+  French    : [La tâche repoussée] Faites la chose importante que vous repoussez depuis des semaines.
+  German    : [Die aufgeschobene Aufgabe] Erledige die wichtige Sache, die du seit Wochen vor dir herschiebst.
+  Russian   : [Простите себя] Отпустите одну прошлую ошибку, признав, что тогда вы поступили исходя из сил, которые были.
+  Arabic    : [المهمة المؤجلة] أنجز الأمر الصعب الذي كنت تؤجله لأسابيع.
+  Hebrew    : [הדבר הקשה] עשה את הדבר שדחית כבר שבועות.
+  Bulgarian : [Простете си] Освободете се от една минала грешка. Тогава сте постъпили според силите си.
+
+--- Day 20 ---
+EN: [Rest on purpose] Take an hour that isn't productive, without guilt.
+  Spanish   : [Descanso intencional] Tómate una hora sin buscar ser productivo y sin sentir culpa.
+  Portuguese: [Descanso deliberado] Tire uma hora sem foco em produtividade, sem nenhuma culpa.
+  French    : [Le repos sans culpabilité] Prenez une heure sans chercher à être productif/ve, l'esprit en paix.
+  German    : [Gezielte Erholung] Nimm dir eine Stunde ohne jeden Leistungsdruck und ohne jedes schlechte Gewissen.
+  Russian   : [Ваши ценности] Запишите три главные ценности, определяющие ваши жизненные решения.
+  Arabic    : [راحة مقصودة] خذ ساعة واحدة دون السعي لأي إنتاجية، ودون أدنى شعور بالذنب.
+  Hebrew    : [מנוחה מכוונת] קח שעה שלמה שאינה מוקדשת לפרודוקטיביות, ללא רגשות אשם.
+  Bulgarian : [Вашите ценности] Запишете три водещи ценности, които направляват житейските ви избори.
+
+--- Day 21 ---
+EN: [Week review] How many days did you show up?
+  Spanish   : [Revisión semanal] ¿Cuántos días estuviste verdaderamente presente para ti?
+  Portuguese: [Revisão da semana] Em quantos dias você realmente compareceu para si mesmo?
+  French    : [Bilan de la semaine] Combien de jours avez-vous été au rendez-vous avec vous-même ?
+  German    : [Wochenrückblick] An wie vielen Tagen bist du wirklich für dich selbst da gewesen?
+  Russian   : [Итоги недели] Что стало казаться более легким и естественным?
+  Arabic    : [مراجعة الأسبوع] كم يوماً كنت حاضراً وملتزماً مع نفسك؟
+  Hebrew    : [סקירת שבוע] כמה ימים באמת הופעת עבור עצמך?
+  Bulgarian : [Седмичен обзор] Кои нови реакции започнаха да стават по-естествени за вас?
+
+--- Day 22 ---
+EN: [What worked] Which day was easiest? Why?
+  Spanish   : [Lo que funcionó] ¿Qué día resultó el más sencillo y por qué?
+  Portuguese: [O que funcionou] Qual dia foi o mais tranquilo e por quê?
+  French    : [Ce qui a fonctionné] Quel jour s'est avéré le plus facile et pour quelle raison ?
+  German    : [Was gewirkt hat] Welcher Tag fiel dir am leichtesten und warum?
+  Russian   : [Точка опоры] Какая внутренняя опора помогла вам больше всего за эти три недели?
+  Arabic    : [ما الذي نجح] أي يوم كان الأسهل في المتابعة؟ ولماذا؟
+  Hebrew    : [מה עבד] איזה יום היה הכי קל? ולמה?
+  Bulgarian : [Вашата опора] Коя вътрешна опора ви помогна най-много през тези три седмици?
+
+--- Day 23 ---
+EN: [The anchor] Attach the habit to something you already do daily.
+  Spanish   : [El ancla] Asocia este hábito a una actividad que ya haces todos los días.
+  Portuguese: [A âncora] Vincule o novo hábito a algo que você já faz rotineiramente todo dia.
+  French    : [L'ancrage] Rattachez cette habitude à un geste que vous faites déjà automatiquement chaque jour.
+  German    : [Der Anker] Verknüpfe die neue Gewohnheit mit einem festen Ritual deines Alltags.
+  Russian   : [Утреннее намерение] Начинайте утро с одного вопроса: 'Что сегодня сделает меня сильнее и радостнее?'
+  Arabic    : [المرساة] اربط هذه العادة الجديدة بفعل تقوم به تلقائياً كل يوم.
+  Hebrew    : [העוגן] חבר את ההרגל החדש לפעולה יומיומית שאתה כבר עושה ממילא.
+  Bulgarian : [Сутрешно намерение] Започвайте сутринта с въпроса: 'Какво днес ще ме зареди със сила и радост?'
+
+--- Day 24 ---
+EN: [The miss plan] Decide what you do the day after you skip.
+  Spanish   : [Plan ante tropiezos] Decide con anticipación qué harás al día siguiente si fallas una vez.
+  Portuguese: [Plano de retomada] Defina antecipadamente o que fará no dia seguinte se acabar pulando um dia.
+  French    : [Le plan de rebond] Décidez de ce que vous ferez le lendemain si vous sautez une journée.
+  German    : [Der Neustart-Plan] Lege fest, was du am Tag danach tust, falls du einmal einen Tag auslässt.
+  Russian   : [Окружение] Запишите, кто в вашем окружении питает ваш рост, а кто тянет назад.
+  Arabic    : [خطة الاستدراك] قرر ما ستفعله في اليوم التالي إذا فوّت يوماً.
+  Hebrew    : [תוכנית הפספוס] החלט מה תעשה ביום שאחרי שפספסת.
+  Bulgarian : [Вашата среда] Запишете кои хора подкрепят растежа ви и кои ви дърпат назад.
+
+--- Day 25 ---
+EN: [Your people] Who makes this easier?
+  Spanish   : [Tu entorno] ¿Quiénes en tu vida hacen que este camino sea más fácil?
+  Portuguese: [Suas pessoas] Quem ao seu redor torna esse caminho mais fácil e leve?
+  French    : [Votre entourage] Qui autour de vous rend cette trajectoire plus fluide ?
+  German    : [Deine Unterstützer] Wer in deinem Umfeld macht diesen Weg leichter für dich?
+  Russian   : [Следующие 30 дней] Сформулируйте главное направление своего развития на месяц вперед.
+  Arabic    : [شركاء الرحلة] من الأشخاص الذين يجعلون التزامك أيسر؟
+  Hebrew    : [האנשים שלך] מי בסביבה שלך הופך את התהליך לקל יותר?
+  Bulgarian : [Следващите 30 дни] Формулирайте главната посока на личното си развитие за идния месец.
+
+--- Day 26 ---
+EN: [The next level] What's the version of this that's slightly harder?
+  Spanish   : [El siguiente nivel] ¿Cuál sería una versión ligeramente más desafiante de esta práctica?
+  Portuguese: [O próximo nível] Qual é a versão ligeiramente mais desafiadora dessa prática?
+  French    : [Le cran supérieur] Quelle est la version légèrement plus ambitieuse de cette pratique ?
+  German    : [Die nächste Stufe] Wie sieht die etwas anspruchsvollere Variante deiner Übung aus?
+  Russian   : [Инвестиция в себя] Решите, какой ресурс (время, средства, внимание) вы вложите в свой рост.
+  Arabic    : [المستوى التالي] ما النسخة الأصعب قليلاً مما اعتدت عليه الآن؟
+  Hebrew    : [הרמה הבאה] מהי הגרסה המאתגרת מעט יותר של מה שתרגלת?
+  Bulgarian : [Инвестиция в себе си] Решете какъв ресурс (време, енергия, средства) ще вложите в себе си.
+
+--- Day 27 ---
+EN: [The proof] Write what you've actually done in 30 days.
+  Spanish   : [La evidencia] Escribe lo que has logrado hacer en estos 30 días.
+  Portuguese: [A prova concreta] Escreva tudo o que você realmente realizou nestes 30 dias.
+  French    : [La preuve par les actes] Écrivez ce que vous avez concrètement accompli en 30 jours.
+  German    : [Der handfeste Beweis] Schreibe auf, was du in diesen 30 Tagen tatsächlich vollbracht hast.
+  Russian   : [Празднование пути] Сделайте себе подарок или устройте праздник в честь своего пути.
+  Arabic    : [الإثبات العملي] اكتب ما حققته وأنجزته بالفعل خلال 30 يوماً.
+  Hebrew    : [ההוכחה] כתוב מה באמת הצלחת לעשות ב-30 הימים האלה.
+  Bulgarian : [Отпразнувайте пътя] Направете си малък празник или подарък в чест на извървяното.
+
+--- Day 28 ---
+EN: [The new label] Rewrite your Day 8 sentence.
+  Spanish   : [La nueva etiqueta] Reescribe tu frase del Día 8 desde tu verdadera fortaleza.
+  Portuguese: [O novo rótulo] Reescreva a sua frase do Dia 8 a partir da sua força e verdade.
+  French    : [La nouvelle affirmation] Réécrivez votre phrase du Jour 8 avec fierté et vérité.
+  German    : [Das neue Selbstbild] Formuliere deinen Satz von Tag 8 neu, voller Selbstvertrauen und Stärke.
+  Russian   : [Перечитайте день 3] Как изменился голос внутреннего критика за это время?
+  Arabic    : [الوصف الجديد] أعد صياغة وصف اليوم 8 بما يعبر عن قوتك.
+  Hebrew    : [התווית החדשה] נסח מחדש את משפט התווית שלך מיום 8.
+  Bulgarian : [Прочетете отново ден 3] Как се промени гласът на вътрешния критик за това време?
+
+--- Day 29 ---
+EN: [Reread Day 1] How close are you?
+  Spanish   : [Relee el Día 1] ¿Qué tan cerca estás de lo que planteaste al inicio?
+  Portuguese: [Releia o Dia 1] O quanto você avançou em direção ao que escreveu no início?
+  French    : [Relisez le Jour 1] À quel point êtes-vous proche de ce que vous aviez formulé ?
+  German    : [Lies Tag 1 erneut] Wie nah bist du deinem ursprünglichen Wunschziel gekommen?
+  Russian   : [Перечитайте день 1] Сравните свои первые три предложения с вашим сегодняшним состоянием.
+  Arabic    : [أعد قراءة اليوم 1] ما مدى اقترابك من رؤيتك الأولى؟
+  Hebrew    : [לקרוא מחדש את יום 1] כמה קרוב אתה מרגיש למטרה שהגדרת אז?
+  Bulgarian : [Прочетете отново ден 1] Сравнете първите си три изречения с това как се усещате днес.
+
+--- Day 30 ---
+EN: [Close the cycle] Write the next 30 days in one sentence.
+  Spanish   : [Cierra el ciclo] Escribe tus próximos 30 días resumidos en una sola frase.
+  Portuguese: [Feche o ciclo] Escreva seus próximos 30 dias em uma única frase inspiradora.
+  French    : [Bouclez le cycle] Résumez vos 30 prochains jours en une seule phrase forte.
+  German    : [Schließe den Kreis] Fasse deine nächsten 30 Tage in einem einzigen kraftvollen Satz zusammen.
+  Russian   : [Завершите круг] Напишите письмо признания и благодарности самому себе.
+  Arabic    : [أغلِق الدائرة] اكتب مسارك للـ 30 يوماً القادمة في جملة واحدة.
+  Hebrew    : [סגירת מעגל] כתוב את 30 הימים הבאים במשפט אחד.
+  Bulgarian : [Затворете кръга] Напишете писмо на признание и благодарност към себе си.
+
+======================================================
+BRANCH: career
+======================================================
+
+--- Day 1 ---
+EN: [Name it] Write one sentence describing what you actually want to change about your work.
+  Spanish   : [Nómbralo] Escribe una frase describiendo lo que realmente quieres cambiar de tu trabajo.
+  Portuguese: [Nomeie] Escreva uma frase descrevendo o que você realmente quer mudar no seu trabalho.
+  French    : [Nommez-le] Écrivez une phrase décrivant ce que vous voulez vraiment changer dans votre travail.
+  German    : [Benenne es] Schreibe einen Satz, der beschreibt, was du an deiner Arbeit wirklich ändern möchtest.
+  Russian   : [Назовите это] Напишите одно предложение, описывающее, что вы действительно хотите изменить в своей работе.
+  Arabic    : [سمِّها بوضوح] اكتب جملة واحدة تصف ما تريد فعلاً تغييره في عملك.
+  Hebrew    : [להגדיר את זה] כתוב משפט אחד שמתאר מה אתה באמת רוצה לשנות בעבודה שלך.
+  Bulgarian : [Назовете го] Напишете едно изречение, описващо какво наистина искате да промените в работата си.
+
+--- Day 2 ---
+EN: [Where it goes] List where your working hours actually went last week.
+  Spanish   : [Adónde se va el tiempo] Registra adónde se fueron realmente tus horas de trabajo la semana pasada.
+  Portuguese: [Para onde vai o tempo] Liste para onde suas horas de trabalho realmente foram na semana passada.
+  French    : [Où passe le temps] Notez où sont réellement passées vos heures de travail la semaine dernière.
+  German    : [Wohin die Zeit fließt] Notiere, wohin deine Arbeitsstunden letzte Woche tatsächlich gegangen sind.
+  Russian   : [Куда уходит время] Запишите, на что на самом деле ушли ваши рабочие часы на прошлой неделе.
+  Arabic    : [أين يذهب الوقت] سجل أين ذهبت ساعات عملك الفعلية في الأسبوع الماضي.
+  Hebrew    : [לאן הזמן הולך] פרט לאן באמת הלכו שעות העבודה שלך בשבוע שעבר.
+  Bulgarian : [Къде отива времето] Запишете къде всъщност отидоха работните ви часове през последната седмица.
+
+--- Day 3 ---
+EN: [The drain list] Name three things at work that empty you.
+  Spanish   : [Lista de drenaje] Nombra tres cosas del trabajo que te vacían de energía.
+  Portuguese: [Lista de drenagem] Cite três coisas no trabalho que esgotam a sua energia.
+  French    : [Ce qui vous vide] Nommez trois choses au travail qui drainent votre énergie.
+  German    : [Die Energieräuber] Nenne drei Dinge bei der Arbeit, die dich Kraft kosten.
+  Russian   : [Что вас истощает] Назовите три вещи на работе, которые забирают вашу энергию.
+  Arabic    : [قائمة الاستنزاف] حدد ثلاثة أشياء في العمل تستنزف طاقتك.
+  Hebrew    : [רשימת הניקוז] ציין שלושה דברים בעבודה שמרוקנים אותך מאנרגיה.
+  Bulgarian : [Какво ви изтощава] Посочете три неща на работа, които източват енергията ви.
+
+--- Day 4 ---
+EN: [The charge list] Name three things that give you energy.
+  Spanish   : [Lista de recarga] Nombra tres cosas que te devuelven la energía.
+  Portuguese: [Lista de recarga] Cite três coisas que lhe trazem energia de volta.
+  French    : [Ce qui vous nourrit] Nommez trois choses qui vous rechargent en énergie.
+  German    : [Die Kraftquellen] Nenne drei Dinge, die dir Energie und Motivation schenken.
+  Russian   : [Что вас наполняет] Назовите три вещи, которые дают вам силы и мотивацию.
+  Arabic    : [قائمة الشحن] حدد ثلاثة أشياء تمنحك الحيوية والنشاط.
+  Hebrew    : [רשימת ההטענה] ציין שלושה דברים שמעניקים לך כוח ואנרגיה.
+  Bulgarian : [Какво ви зарежда] Посочете три неща, които ви дават сила и мотивация.
+
+--- Day 5 ---
+EN: [The number] Write what you earn now, and the number that would change how you feel.
+  Spanish   : [El número] Escribe lo que ganas hoy y el número que cambiaría cómo te sientes.
+  Portuguese: [O número] Escreva quanto você ganha hoje e o valor que mudaria como você se sente.
+  French    : [Le chiffre] Notez ce que vous gagnez aujourd'hui et le chiffre qui changerait ce que vous ressentez.
+  German    : [Die Zahl] Schreibe auf, was du jetzt verdienst und welche Summe dein Lebensgefühl verändern würde.
+  Russian   : [Число] Запишите, сколько вы зарабатываете сейчас, и сумму, которая изменила бы ваше самоощущение.
+  Arabic    : [الرقم الحقيقي] اكتب ما تكسبه الآن، والرقم الذي سيغير ما تشعر به.
+  Hebrew    : [המספר] כתוב כמה אתה מרוויח עכשיו, ומהו המספר שהיה משנה את הרגשתך.
+  Bulgarian : [Числото] Запишете колко печелите в момента и сумата, която би променила начина, по който се чувствате.
+
+--- Day 6 ---
+EN: [Who decides] Name who actually controls the thing you want to change.
+  Spanish   : [Quién decide] Nombra quién controla realmente lo que quieres cambiar.
+  Portuguese: [Quem decide] Diga quem realmente tem o controle sobre o que você deseja mudar.
+  French    : [Qui décide] Nommez qui a réellement le contrôle sur la situation que vous voulez changer.
+  German    : [Wer entscheidet] Benenne, wer tatsächlich die Kontrolle über das hat, was du ändern willst.
+  Russian   : [Кто решает] Назовите того, кто на самом деле контролирует то, что вы хотите изменить.
+  Arabic    : [من يقرر] حدد من يتحكم فعلياً في الأمر الذي تريد تغييره.
+  Hebrew    : [מי מחליט] ציין מי באמת שולט בדבר שאתה רוצה לשנות.
+  Bulgarian : [Кой решава] Посочете кой реално има контрол върху това, което искате да промените.
+
+--- Day 7 ---
+EN: [Week review] Read your six answers. Which one surprised you?
+  Spanish   : [Revisión semanal] Lee tus seis respuestas. ¿Cuál te sorprendió más?
+  Portuguese: [Revisão da semana] Leia suas seis respostas. Qual delas mais surpreendeu você?
+  French    : [Bilan de la semaine] Relisez vos six réponses. Laquelle vous surprend le plus ?
+  German    : [Wochenrückblick] Lies deine sechs Antworten. Welche davon überrascht dich am meisten?
+  Russian   : [Итоги недели] Перечитайте свои шесть ответов. Какой из них удивляет вас больше всего?
+  Arabic    : [مراجعة الأسبوع] اقرأ إجاباتك الست. أي منها فاجأك أكثر؟
+  Hebrew    : [סקירת שבוע] קרא את שש התשובות שלך. איזו מהן הפתיעה אותך?
+  Bulgarian : [Седмичен обзор] Прочетете отново шестте си отговора. Кой от тях ви изненадва най-много?
+
+--- Day 8 ---
+EN: [The story] Write the reason you give people for why you haven't moved.
+  Spanish   : [La narrativa] Escribe la razón que le das a otros para explicar por qué no te has movido.
+  Portuguese: [A narrativa] Escreva a razão que você dá aos outros para justificar por que ainda não mudou.
+  French    : [L'histoire racontée] Écrivez la raison que vous donnez aux autres pour expliquer votre inaction.
+  German    : [Die Ausrede] Schreibe den Grund auf, den du anderen nennst, warum du bisher nichts verändert hast.
+  Russian   : [Привычное объяснение] Напишите причину, которую вы называете другим, почему вы до сих пор ничего не изменили.
+  Arabic    : [القصة] اكتب السبب الذي تقوله للناس لتبرير عدم تحركك حتى الآن.
+  Hebrew    : [הסיפור] כתוב את הסיבה שאתה נותן לאחרים מדוע עוד לא פעלת.
+  Bulgarian : [Оправданието] Запишете причината, която изтъквате пред другите за това, че все още не действате.
+
+--- Day 9 ---
+EN: [Test it] Write one piece of evidence that the reason isn't fully true.
+  Spanish   : [Ponlo a prueba] Escribe una prueba de que esa razón no es completamente cierta.
+  Portuguese: [Coloque à prova] Escreva uma evidência de que essa justificativa não é totalmente verdadeira.
+  French    : [Testez-la] Écrivez un fait concret prouvant que cette raison n'est pas tout à fait vraie.
+  German    : [Prüfe es] Notiere einen konkreten Beweis dafür, dass dieser Grund nicht ganz der Wahrheit entspricht.
+  Russian   : [Проверьте это] Запишите конкретное доказательство того, что эта причина не совсем правдива.
+  Arabic    : [اختبر السبب] اكتب دليلاً واحداً يثبت أن هذا العذر ليس صحيحاً تماماً.
+  Hebrew    : [לבחון את זה] כתוב הוכחה אחת לכך שהסיבה הזו אינה נכונה במלואה.
+  Bulgarian : [Проверете го] Запишете конкретно доказателство, че тази причина не е напълно вярна.
+
+--- Day 10 ---
+EN: [Permission] Name who you're waiting for permission from.
+  Spanish   : [Permiso] Nombra de quién estás esperando permiso para actuar.
+  Portuguese: [Permissão] Diga de quem você está esperando permissão para agir.
+  French    : [L'autorisation] Nommez la personne dont vous attendez l'autorisation pour avancer.
+  German    : [Die Erlaubnis] Benenne, auf wessen Erlaubnis du insgeheim wartest.
+  Russian   : [Разрешение] Назовите человека, чьего разрешения вы подсознательно ждете.
+  Arabic    : [الإذن] حدد ممن تنتظر الإذن للبدء في التغيير.
+  Hebrew    : [אישור] ציין ממי אתה מחכה לאישור כדי להתקדם.
+  Bulgarian : [Разрешението] Посочете човека, чието позволение подсъзнателно чакате.
+
+--- Day 11 ---
+EN: [Sunk cost] Write what you'd be "wasting" if you changed, and what it's actually worth today.
+  Spanish   : [Costo hundido] Escribe qué estarías 'desperdiciando' si cambias y cuánto vale realmente hoy.
+  Portuguese: [Custo irrecuperável] Escreva o que você acha que estaria 'desperdiçando' se mudasse, e quanto isso realmente vale hoje.
+  French    : [Le coût irrécupérable] Écrivez ce que vous craignez de 'gâcher' en changeant, et sa valeur réelle aujourd'hui.
+  German    : [Versunkene Kosten] Schreibe auf, was du zu 'verschwenden' fürchtest, und was es heute wirklich wert ist.
+  Russian   : [Невозвратные затраты] Запишите, что вы боитесь 'потерять', и сколько это на самом деле стоит сегодня.
+  Arabic    : [التكلفة الغارقة] اكتب ما تخشى 'تضييعه' إذا تغيرت، وما قيمته الحقيقية اليوم.
+  Hebrew    : [עלות שקועה] כתוב על מה אתה חושש 'לבזבז' אם תשתנה, ומה ערכו האמיתי כיום.
+  Bulgarian : [Невъзвръщаеми разходи] Запишете какво се страхувате, че ще 'загубите', и каква е истинската му стойност днес.
+
+--- Day 12 ---
+EN: [Worst case] Describe it in full. Then write what you'd do the day after.
+  Spanish   : [Peor escenario] Descríbelo por completo. Luego escribe qué harías al día siguiente.
+  Portuguese: [Pior cenário] Descreva-o por completo. Depois, escreva o que você faria no dia seguinte.
+  French    : [Le pire scénario] Décrivez-le en détail. Puis écrivez ce que vous feriez le jour d'après.
+  German    : [Das Schlimmste] Beschreibe das Worst-Case-Szenario ausführlich. Notiere dann, was du am Tag danach tun würdest.
+  Russian   : [Худший сценарий] Опишите его в деталях. Затем напишите, что вы будете делать на следующий день после него.
+  Arabic    : [السيناريو الأسوأ] صفه بالتفصيل. ثم اكتب ما ستفعله في اليوم التالي مباشرة.
+  Hebrew    : [התרחיש הגרוע] תאר אותו במלואו. לאחר מכן כתוב מה תעשה ביום שאחרי.
+  Bulgarian : [Най-лошият сценарий] Опишете го в детайли. След това запишете какво бихте направили на следващия ден.
+
+--- Day 13 ---
+EN: [Drop one] Take one item off your drain list and decide how you stop doing it.
+  Spanish   : [Suelta una] Elige un punto de tu lista de drenaje y decide cómo dejarás de hacerlo.
+  Portuguese: [Elimine uma tarefa] Escolha um item da sua lista de drenagem e defina como você vai parar de fazê-lo.
+  French    : [Lâchez-en une] Prenez un élément de ce qui vous vide et décidez comment arrêter de le faire.
+  German    : [Lass eins los] Wähle einen Punkt von deinen Energieräubern und entscheide, wie du damit aufhörst.
+  Russian   : [Отпустите одно] Выберите один пункт из того, что вас истощает, и решите, как перестать это делать.
+  Arabic    : [تخلَّ عن واحدة] اختر أمراً واحداً من قائمة الاستنزاف وقرر كيف ستتوقف عن فعله.
+  Hebrew    : [להוריד אחד] בחר פריט אחד מרשימת הניקוז שלך והחלט כיצד אתה מפסיק לעשות אותו.
+  Bulgarian : [Освободете се от едно] Изберете едно нещо от списъка на изтощаващите фактори и решете как да го спрете.
+
+--- Day 14 ---
+EN: [Week review] What are you no longer carrying?
+  Spanish   : [Revisión semanal] ¿Qué peso ya no estás cargando?
+  Portuguese: [Revisão da semana] O que você não está mais carregando nas costas?
+  French    : [Bilan de la semaine] De quel fardeau vous êtes-vous délesté(e) ?
+  German    : [Wochenrückblick] Welche Last trägst du nicht mehr mit dir herum?
+  Russian   : [Итоги недели] От какого груза вы освободились за эту неделю?
+  Arabic    : [مراجعة الأسبوع] ما الثقل الذي لم تعد تحمله على كاهلك؟
+  Hebrew    : [סקירת שבוע] מה אתה כבר לא נושא על גבך?
+  Bulgarian : [Седмичен обзор] От какъв товар се освободихте през тази седмица?
+
+--- Day 15 ---
+EN: [The smallest move] Name the one action that would make this real, small enough to do this week.
+  Spanish   : [El movimiento más pequeño] Define la acción que haría esto real, lo bastante pequeña para hacerla esta semana.
+  Portuguese: [O menor movimento] Defina a ação que tornaria isso real, pequena o bastante para fazer nesta semana.
+  French    : [Le plus petit pas] Définissez une action concrète et assez modeste pour être accomplie cette semaine.
+  German    : [Der kleinste Schritt] Definiere eine konkrete Handlung, die klein genug ist, um sie diese Woche umzusetzen.
+  Russian   : [Самый маленький шаг] Определите одно конкретное действие, достаточно простое, чтобы сделать его на этой неделе.
+  Arabic    : [أصغر خطوة] حدد حركة واحدة تجعل هذا حقيقياً، وصغيرة بما يكفي لإنجازها هذا الأسبوع.
+  Hebrew    : [הצעד הקטן ביותר] ציין פעולה אחת שתהפוך את זה לממשי, קטנה מספיק לביצוע השבוע.
+  Bulgarian : [Най-малката стъпка] Определете едно конкретно действие, достатъчно просто за изпълнение през тази седмица.
+
+--- Day 16 ---
+EN: [Do it] Take that action today, in your peak hour.
+  Spanish   : [Hazlo] Realiza esa acción hoy, en tu hora pico de energía.
+  Portuguese: [Faça agora] Tome essa atitude hoje, no seu melhor horário de foco.
+  French    : [Passez à l'action] Accomplissez ce pas aujourd'hui, au moment de votre pic d'énergie.
+  German    : [Tu es jetzt] Setze diesen Schritt heute in deiner energievollsten Stunde um.
+  Russian   : [Сделайте это сейчас] Сделайте этот шаг сегодня, в час наивысшей энергии.
+  Arabic    : [افعلها] قم بتلك الخطوة اليوم في ساعة ذروة نشاطك.
+  Hebrew    : [בצע את זה] עשה את הפעולה הזו היום, בשעת השיא שלך.
+  Bulgarian : [Направете го сега] Изпълнете тази стъпка днес, в часа на най-високата ви енергия.
+
+--- Day 17 ---
+EN: [Say it out loud] Tell one person what you're working toward.
+  Spanish   : [Dilo en voz alta] Cuéntale a una persona aquello hacia lo que estás avanzando.
+  Portuguese: [Diga em voz alta] Conte para uma pessoa o objetivo pelo qual você está trabalhando.
+  French    : [Dites-le à voix haute] Partagez votre objectif avec une personne de confiance.
+  German    : [Sprich es aus] Erzähle einer Person, worauf du hinarbeitest.
+  Russian   : [Скажите вслух] Расскажите доверенному человеку, к чему вы стремитесь.
+  Arabic    : [قلها بصوت عالٍ] أخبر شخصاً واحداً بما تعمل لأجله.
+  Hebrew    : [לומר בקול] ספר לאדם אחד על מה שאתה עובד לקראתו.
+  Bulgarian : [Кажете го на глас] Споделете стремежа си с доверен човек.
+
+--- Day 18 ---
+EN: [Ask] Send one message to someone who's already done what you want to do.
+  Spanish   : [Pregunta] Envía un mensaje a alguien que ya haya hecho lo que tú quieres hacer.
+  Portuguese: [Peça orientação] Envie uma mensagem para alguém que já conquistou o que você quer fazer.
+  French    : [Posez la question] Envoyez un message à quelqu'un qui a déjà réussi ce que vous visez.
+  German    : [Frage nach Rat] Schreibe einer Person, die bereits erreicht hat, was du anstrebst.
+  Russian   : [Спросите совета] Напишите человеку, который уже достиг того, к чему вы стремитесь.
+  Arabic    : [اطلب التوجيه] أرسل رسالة واحدة لشخص سبق له تحقيق ما تسعى إليه.
+  Hebrew    : [לבקש] שלח הודעה אחת למישהו שכבר עשה את מה שאתה רוצה לעשות.
+  Bulgarian : [Потърсете съвет] Пишете на човек, който вече е постигнал това, към което се стремите.
+
+--- Day 19 ---
+EN: [Price it] Write what your work is worth, and where that number came from.
+  Spanish   : [Ponle precio] Escribe cuánto vale tu trabajo y de dónde salió esa cifra.
+  Portuguese: [Precifique seu valor] Escreva quanto seu trabalho vale e de onde veio esse número.
+  French    : [Estimez votre valeur] Écrivez ce que vaut votre travail et d'où provient ce montant.
+  German    : [Bestimme deinen Wert] Schreibe auf, was deine Arbeit wert ist und woher dieser Betrag stammt.
+  Russian   : [Оцените свою ценность] Запишите, сколько стоит ваша работа и откуда берется эта цифра.
+  Arabic    : [سعّر عملك] اكتب ما يستحقه عملك فعلاً، ومن أين جاء هذا الرقم.
+  Hebrew    : [לתמחר] כתוב כמה העבודה שלך שווה, ומאיפה המספר הזה הגיע.
+  Bulgarian : [Определете стойността си] Запишете колко струва вашият труд и откъде идва тази оценка.
+
+--- Day 20 ---
+EN: [Draft the ask] Write the exact sentence you'd use to ask for it.
+  Spanish   : [Redacta la petición] Escribe la frase exacta que usarías para pedirlo.
+  Portuguese: [Redija o pedido] Escreva a frase exata que você usaria para pedir o que deseja.
+  French    : [Rédigez la demande] Écrivez la phrase exacte que vous utiliserez pour formuler votre demande.
+  German    : [Formuliere die Bitte] Schreibe den genauen Satz auf, mit dem du deine Forderung stellen wirst.
+  Russian   : [Сформулируйте просьбу] Напишите точную фразу, с помощью которой вы озвучите свой запрос.
+  Arabic    : [صِغ الطلب] اكتب الجملة المحددة التي ستستخدمها لطلب ما تستحقه.
+  Hebrew    : [לנסח את הבקשה] כתוב את המשפט המדויק שבו תשתמש כדי לבקש זאת.
+  Bulgarian : [Формулирайте молбата] Запишете точния израз, с който ще заявите искането си.
+
+--- Day 21 ---
+EN: [Week review] What actually moved?
+  Spanish   : [Revisión semanal] ¿Qué fue lo que realmente avanzó?
+  Portuguese: [Revisão da semana] O que realmente saiu do lugar e avançou?
+  French    : [Bilan de la semaine] Qu'est-ce qui a véritablement bougé ?
+  German    : [Wochenrückblick] Was ist tatsächlich in Bewegung geraten?
+  Russian   : [Итоги недели] Что действительно сдвинулось с места?
+  Arabic    : [مراجعة الأسبوع] ما الذي تحرك فعلياً إلى الأمام؟
+  Hebrew    : [סקירת שבוע] מה באמת זז השבוע?
+  Bulgarian : [Седмичен обзор] Какво реално се раздвижи?
+
+--- Day 22 ---
+EN: [What worked] Which action created the most movement?
+  Spanish   : [Lo que funcionó] ¿Qué acción generó más impulso y movimiento?
+  Portuguese: [O que funcionou] Qual ação gerou maior movimento e progresso?
+  French    : [Ce qui a fonctionné] Quelle action a suscité le plus de dynamique positive ?
+  German    : [Was gewirkt hat] Welche Aktion hat den größten Fortschritt erzeugt?
+  Russian   : [Что сработало] Какое действие создало наибольший импульс к переменам?
+  Arabic    : [ما الذي نجح] أي إجراء خلق أكبر قدر من التقدم؟
+  Hebrew    : [מה עבד] איזו פעולה יצרה את התנועה המשמעותית ביותר?
+  Bulgarian : [Какво проработи] Кое действие създаде най-голям положителен напредък?
+
+--- Day 23 ---
+EN: [Build the slot] Pick the hour each week you'll keep for this.
+  Spanish   : [Crea el espacio] Elige la hora de cada semana que reservarás exclusivamente para esto.
+  Portuguese: [Crie o horário] Escolha a hora semanal que você vai reservar exclusivamente para isso.
+  French    : [Créez le créneau] Fixez une heure chaque semaine réservée exclusivement à cet objectif.
+  German    : [Schaffe den Raum] Wähle eine feste Stunde pro Woche, die du ausschließlich dafür freihältst.
+  Russian   : [Создайте пространство] Выделите один конкретный час в неделю исключительно для этого.
+  Arabic    : [خصّص الموعد] حدد الساعة الأسبوعية التي ستحافظ عليها لهذا الهدف.
+  Hebrew    : [לבנות את המשבצת] בחר את השעה בכל שבוע שתשמור במיוחד עבור זה.
+  Bulgarian : [Създайте пространство] Отделете един конкретен час всяка седмица единствено за тази цел.
+
+--- Day 24 ---
+EN: [Next 30 days] Write the one goal for next month.
+  Spanish   : [Próximos 30 días] Escribe un objetivo para el próximo mes.
+  Portuguese: [Próximos 30 dias] Escreva a sua principal meta para o mês seguinte.
+  French    : [Les 30 prochains jours] Écrivez un objectif clair pour le mois à venir.
+  German    : [Die nächsten 30 Tage] Formuliere ein klares Ziel für den kommenden Monat.
+  Russian   : [Следующие 30 дней] Сформулируйте одну четкую цель на предстоящий месяц.
+  Arabic    : [الـ 30 يوماً القادمة] اكتب هدفاً واحداً للشهر القادم.
+  Hebrew    : [30 הימים הבאים] כתוב מטרה אחת עבור החודש הבא.
+  Bulgarian : [Следващите 30 дни] Формулирайте една ясна цел за предстоящия месец.
+
+--- Day 25 ---
+EN: [Guard it] Name what will try to take that hour back.
+  Spanish   : [Protégelo] Nombra qué intentará quitarte esa hora reservada.
+  Portuguese: [Proteja seu tempo] Nomeie o que vai tentar roubar essa hora reservada de você.
+  French    : [Protégez-le] Identifiez ce qui essaiera d'empiéter sur cette heure précieuse.
+  German    : [Schütze deine Zeit] Benenne, was versuchen wird, dir diese Stunde wieder wegzunehmen.
+  Russian   : [Защитите свое время] Назовите то, что попытается отнять у вас этот час.
+  Arabic    : [احمِ وقتك] حدد ما سيحاول سرقة تلك الساعة منك مجدداً.
+  Hebrew    : [לשמור על זה] ציין מה ינסה לגזול ממך את השעה הזו בחזרה.
+  Bulgarian : [Защитете времето си] Посочете какво ще се опита да ви отнеме този запазен час.
+
+--- Day 26 ---
+EN: [Your people] List three people to keep close for this.
+  Spanish   : [Tu círculo] Nombra a tres personas que mantendrás cerca en este proceso.
+  Portuguese: [Sua rede de apoio] Liste três pessoas para manter por perto durante este processo.
+  French    : [Votre cercle] Citez trois personnes à garder proches de vous dans cette démarche.
+  German    : [Deine Wegbegleiter] Notiere drei Personen, die du in diesem Prozess eng an deiner Seite behältst.
+  Russian   : [Ваши союзники] Запишите трех человек, которых вы хотите держать рядом в этом процессе.
+  Arabic    : [دائرتك القريبة] سجل ثلاثة أشخاص لتبقيهم قريبين منك في هذا المسار.
+  Hebrew    : [האנשים שלך] רשום שלושה אנשים שכדאי לשמור קרוב לתהליך הזה.
+  Bulgarian : [Вашите съюзници] Запишете трима души, с които искате да се съветвате по пътя.
+
+--- Day 27 ---
+EN: [The signal] Decide how you'll know it's working.
+  Spanish   : [La señal] Decide cómo sabrás que esto está funcionando.
+  Portuguese: [O sinal] Defina como você saberá com certeza que seu plano está funcionando.
+  French    : [Le signal] Décidez comment vous saurez avec certitude que cela fonctionne.
+  German    : [Das Signal] Lege fest, woran du eindeutig erkennst, dass dein Plan aufgeht.
+  Russian   : [Сигнал успеха] Определите, по какому признаку вы поймете, что план работает.
+  Arabic    : [الإشارة] قرر كيف ستعرف أن خطتك تؤتي ثمارها.
+  Hebrew    : [הסימן] החלט כיצד תדע שזה עובד.
+  Bulgarian : [Знакът за успех] Определете по какво точно ще разберете, че планът ви работи.
+
+--- Day 28 ---
+EN: [Report back] Tell the person from Day 17 what changed.
+  Spanish   : [Informa los avances] Cuéntale a la persona del Día 17 qué ha cambiado.
+  Portuguese: [Preste contas] Conte para a pessoa do Dia 17 o que mudou desde então.
+  French    : [Faites le point] Racontez à la personne du Jour 17 les progrès accomplis.
+  German    : [Rückmeldung geben] Erzähle der Person von Tag 17, was sich seitdem verändert hat.
+  Russian   : [Обратная связь] Расскажите человеку из дня 17 о том, что изменилось с тех пор.
+  Arabic    : [شارك النتائج] أخبر الشخص الذي تحدثت إليه في اليوم 17 بما تغير.
+  Hebrew    : [לדווח חזרה] ספר לאדם מיום 17 מה השתנה מאז.
+  Bulgarian : [Обратна връзка] Разкажете на човека от ден 17 какво се промени оттогава.
+
+--- Day 29 ---
+EN: [Reread Day 1] Compare your answer then and now.
+  Spanish   : [Relee el Día 1] Compara tu respuesta de aquel día con la de hoy.
+  Portuguese: [Releia o Dia 1] Compare sua resposta daquele dia com a sua visão de hoje.
+  French    : [Relisez le Jour 1] Comparez votre réponse d'alors avec votre état d'esprit actuel.
+  German    : [Lies Tag 1 erneut] Vergleiche deine Antwort von damals mit deiner heutigen Haltung.
+  Russian   : [Перечитайте день 1] Сравните свой первый ответ с тем, как вы чувствуете себя сегодня.
+  Arabic    : [أعد قراءة اليوم 1] قارن بين إجابتك حينها وإجابتك الآن.
+  Hebrew    : [לקרוא מחדש את יום 1] השווה את התשובה שלך מאז לתשובה שלך עכשיו.
+  Bulgarian : [Прочетете отново ден 1] Сравнете първия си отговор с начина, по който гледате на нещата днес.
+
+--- Day 30 ---
+EN: [Close the cycle] Write the sentence you'd tell yourself on Day 1.
+  Spanish   : [Cierra el ciclo] Escribe la frase que te dirías a ti mismo en el Día 1.
+  Portuguese: [Feche o ciclo] Escreva a frase que você diria a si mesmo no primeiro dia.
+  French    : [Bouclez le cycle] Écrivez le conseil que vous donneriez à la personne que vous étiez au Jour 1.
+  German    : [Schließe den Kreis] Schreibe den Ratschlag auf, den du deinem Ich von Tag 1 geben würdest.
+  Russian   : [Завершите круг] Запишите совет, который вы бы дали себе в день 1.
+  Arabic    : [أغلِق الدائرة] اكتب النصيحة التي كنت لتقدمها لنفسك في اليوم الأول.
+  Hebrew    : [סגירת מעגל] כתוב את המשפט שהיית אומר לעצמך ביום 1.
+  Bulgarian : [Затворете кръга] Запишете съвета, който бихте дали на себе си от ден 1.
+
+======================================================
+BRANCH: love_single
+======================================================
+
+--- Day 1 ---
+EN: [The pattern] Name the type you keep choosing.
+  Spanish   : [El patrón] Nombra el tipo de persona que sigues eligiendo una y otra vez.
+  Portuguese: [O padrão] Diga o 'tipo' de pessoa que você continua escolhendo repetidamente.
+  French    : [Le schéma répétitif] Nommez le type de personne vers qui vous revenez sans cesse.
+  German    : [Das Muster] Benenne den 'Typ', den du dir immer wieder aussuchst.
+  Russian   : [Паттерн] Назовите 'тип' партнера, который вы постоянно выбираете.
+  Arabic    : [النمط المتكرر] سمِّ نوع الشريك الذي تستمر في اختياره مراراً.
+  Hebrew    : [הדפוס] ציין את ה'טיפוס' שאתה ממשיך לבחור שוב ושוב.
+  Bulgarian : [Моделът] Посочете 'типа' партньор, който избирате отново и отново.
+
+--- Day 2 ---
+EN: [Needs, not wants] Write five things you actually need from a partner.
+  Spanish   : [Necesidades, no deseos] Escribe cinco cosas que realmente necesitas en una pareja.
+  Portuguese: [Necessidades, não desejos] Escreva cinco coisas de que você realmente precisa em um parceiro.
+  French    : [Besoins essentiels] Écrivez cinq besoins non négociables que vous attendez d'un(e) partenaire.
+  German    : [Echte Bedürfnisse] Schreibe fünf Dinge auf, die du wirklich von einem Partner brauchst.
+  Russian   : [Истинные потребности] Напишите пять вещей, которые вам действительно нужны от партнера.
+  Arabic    : [احتياجات لا رغبات] اكتب خمسة أشياء تحتاجها فعلياً من الشريك.
+  Hebrew    : [צרכים, לא רצונות] כתוב חמישה דברים שאתה באמת חייב בפרטנר.
+  Bulgarian : [Истинските нужди] Запишете пет неща, от които наистина имате нужда от партньор.
+
+--- Day 3 ---
+EN: [The cost] What has the pattern cost you so far?
+  Spanish   : [El costo] ¿Qué te ha costado este patrón hasta ahora?
+  Portuguese: [O custo] O que esse padrão já custou a você até agora?
+  French    : [Le coût] Que vous a coûté ce schéma répétitif jusqu'à présent ?
+  German    : [Der Preis] Was hat dich dieses Beziehungsmuster bisher gekostet?
+  Russian   : [Цена выбора] Чего вам стоил этот привычный паттерн в отношениях?
+  Arabic    : [الثمن] ما الذي كلفك إياه هذا النمط حتى الآن؟
+  Hebrew    : [המחיר] מה הדפוס הזה עלה לך עד עכשיו?
+  Bulgarian : [Цената] Какво ви струваше този повтарящ се модел в отношенията досега?
+
+--- Day 4 ---
+EN: [Your availability] How many hours a week are you genuinely available for someone?
+  Spanish   : [Tu disponibilidad] ¿Cuántas horas a la semana estás genuinamente disponible para alguien?
+  Portuguese: [Sua disponibilidade] Quantas horas por semana você está genuinamente disponível para alguém?
+  French    : [Votre disponibilité] Combien d'heures par semaine êtes-vous réellement disponible pour quelqu'un ?
+  German    : [Deine Verfügbarkeit] Wie viele Stunden pro Woche bist du aufrichtig bereit, für jemanden da zu sein?
+  Russian   : [Ваша готовность] Сколько часов в неделю вы искренне готовы уделять другому человеку?
+  Arabic    : [مدى تفرغك] كم ساعة في الأسبوع أنت مستعد وجاهز فيها لشخص آخر؟
+  Hebrew    : [הזמינות שלך] כמה שעות בשבוע אתה באמת פנוי עבור מישהו?
+  Bulgarian : [Вашата готовност] Колко часа седмично сте искрено готови да посветите на друг човек?
+
+--- Day 5 ---
+EN: [The story] Write how you describe your love life to friends.
+  Spanish   : [La historia] Escribe cómo describes tu vida amorosa a tus amistades.
+  Portuguese: [A história contada] Escreva como você costuma descrever sua vida amorosa aos amigos.
+  French    : [L'histoire] Écrivez comment vous décrivez votre vie amoureuse à vos amis.
+  German    : [Die Erzählung] Schreibe auf, wie du dein Liebesleben deinen Freunden schilderst.
+  Russian   : [Ваша история] Запишите, как вы описываете свою личную жизнь друзьям.
+  Arabic    : [القصة] اكتب كيف تصف حياتك العاطفية لأصدقائك.
+  Hebrew    : [הסיפור] כתוב כיצד אתה מתאר את חיי האהבה שלך לחברים.
+  Bulgarian : [Вашият разказ] Запишете как описвате любовния си живот пред приятели.
+
+--- Day 6 ---
+EN: [What you bring] Three things you offer someone.
+  Spanish   : [Lo que aportas] Tres cosas valiosas que ofreces a una relación.
+  Portuguese: [O que você traz] Três qualidades valiosas que você oferece a uma relação.
+  French    : [Ce que vous apportez] Trois qualités précieuses que vous offrez dans une relation.
+  German    : [Was du einbringst] Drei wertvolle Qualitäten, die du in eine Partnerschaft einbringst.
+  Russian   : [Что вы приносите] Три ценных качества, которые вы вносите в отношения.
+  Arabic    : [ما تقدمه] ثلاثة أشياء قيّمة تقدمها في العلاقة.
+  Hebrew    : [מה שאתה מביא] שלושה דברים שאתה מציע לקשר.
+  Bulgarian : [Какво внасяте] Три ценни качества, които вие давате в една връзка.
+
+--- Day 7 ---
+EN: [Week review] Which answer was hardest to write?
+  Spanish   : [Revisión semanal] ¿Qué respuesta fue la más difícil de escribir?
+  Portuguese: [Revisão da semana] Qual resposta foi a mais difícil de escrever com sinceridade?
+  French    : [Bilan de la semaine] Quelle réponse a été la plus difficile à formuler honnêtement ?
+  German    : [Wochenrückblick] Welche Antwort fiel dir am schwersten, ganz ehrlich aufzuschreiben?
+  Russian   : [Итоги недели] Какой ответ было труднее всего написать предельно честно?
+  Arabic    : [مراجعة الأسبوع] أي إجابة كانت الأصعب في الكتابة؟
+  Hebrew    : [סקירת שבוע] איזו תשובה הייתה הכי קשה לכתיבה?
+  Bulgarian : [Седмичен обзор] Кой отговор ви беше най-трудно да напишете напълно честно?
+
+--- Day 8 ---
+EN: [Still carrying] Write what you haven't put down from the last one.
+  Spanish   : [Lo que aún cargas] Escribe qué no has terminado de soltar de tu relación anterior.
+  Portuguese: [O que ainda pesa] Escreva o que você ainda não conseguiu desapegar do seu último relacionamento.
+  French    : [Ce qui pèse encore] Écrivez ce que vous n'avez pas encore lâché de votre histoire passée.
+  German    : [Alte Lasten] Schreibe auf, was du aus deiner vergangenen Beziehung noch nicht losgelassen hast.
+  Russian   : [Старый багаж] Напишите то, что вы до сих пор не отпустили из прошлых отношений.
+  Arabic    : [ما زلت تحمله] اكتب ما لم تضعه جانباً بعد من علاقتك السابقة.
+  Hebrew    : [עדיין נושא] כתוב מה עדיין לא הנחת מהקשר הקודם.
+  Bulgarian : [Стари товари] Запишете какво все още не сте пуснали от минала връзка.
+
+--- Day 9 ---
+EN: [Unsent] Write the message you'd send them. Don't send it.
+  Spanish   : [Mensaje no enviado] Escribe el mensaje que le enviarías a esa persona. No lo envíes.
+  Portuguese: [Mensagem não enviada] Escreva a mensagem que você enviaria para aquela pessoa. Não a envie.
+  French    : [La lettre non envoyée] Écrivez le message que vous aimeriez lui envoyer. Ne l'envoyez pas.
+  German    : [Ungesendet] Schreibe die Nachricht, die du gerne senden würdest. Sende sie nicht ab.
+  Russian   : [Неотправленное письмо] Напишите сообщение, которое хотели бы отправить, но оставьте его только себе.
+  Arabic    : [رسالة لن ترسل] اكتب الرسالة التي تود إرسالها إليهم. لا ترسلها.
+  Hebrew    : [לא נשלח] כתוב את ההודעה שהיית שולח להם. אל תשלח אותה.
+  Bulgarian : [Неизпратено съобщение] Напишете съобщението, което бихте искали да изпратите, но го запазете за себе си.
+
+--- Day 10 ---
+EN: [The fear] Name what you're actually afraid of finding.
+  Spanish   : [El miedo] Nombra qué temes encontrar en realidad.
+  Portuguese: [O medo real] Diga o que você realmente teme encontrar ao se abrir.
+  French    : [La vraie peur] Nommez ce que vous redoutez réellement de découvrir.
+  German    : [Die Angst] Benenne, was du wirklich zu finden fürchtest.
+  Russian   : [Страх] Назовите то, что вы на самом деле боитесь обнаружить.
+  Arabic    : [المخاوف] سمِّ ما تخاف حقاً من اكتشافه.
+  Hebrew    : [הפחד] ציין ממה אתה באמת מפחד למצוא.
+  Bulgarian : [Страхът] Посочете какво наистина се страхувате да откриете.
+
+--- Day 11 ---
+EN: [The excuse] Write the reason you give for not dating right now.
+  Spanish   : [La excusa] Escribe la razón que das para no salir con nadie en este momento.
+  Portuguese: [A desculpa] Escreva a justificativa que você usa para não conhecer ninguém agora.
+  French    : [Le prétexte] Écrivez l'excuse que vous avancez pour ne pas faire de rencontres actuellement.
+  German    : [Der Vorwand] Schreibe die Begründung auf, warum du angeblich gerade nicht datest.
+  Russian   : [Оправдание] Запишите повод, которым вы объясняете то, что сейчас не знакомитесь.
+  Arabic    : [العذر] اكتب السبب الذي تقدمه لعدم المواعدة الآن.
+  Hebrew    : [התירוץ] כתוב את הסיבה שאתה נותן לכך שאינך יוצא לדייטים כרגע.
+  Bulgarian : [Оправданието] Запишете довода, с който обяснявате защо не излизате по срещи в момента.
+
+--- Day 12 ---
+EN: [Standards or armor] Take your Day 2 list and mark which items are needs and which are armor.
+  Spanish   : [Estándares o armadura] Toma tu lista del Día 2 y marca qué puntos son necesidades y cuáles son armadura.
+  Portuguese: [Padrões ou armadura] Pegue a lista do Dia 2 e marque o que são necessidades reais e o que é armadura.
+  French    : [Critères ou armure] Reprenez votre liste du Jour 2 : distinguez besoins réels et carapaces de protection.
+  German    : [Maßstäbe oder Schutzpanzer] Nimm deine Liste von Tag 2: Markiere, was echte Bedürfnisse und was Schutzpanzer sind.
+  Russian   : [Стандарты или броня] Возьмите список из дня 2: отметьте, что из этого реальные потребности, а что защита.
+  Arabic    : [معايير أم دروع] راجع قائمة اليوم 2 وحدد أيها احتياج حقيقي وأيها مجرد درع واقٍ.
+  Hebrew    : [סטנדרטים או שריון] קח את רשימת יום 2 וסמן מהם צרכים אמיתיים ומהו שריון הגנה.
+  Bulgarian : [Стандарти или броня] Вземете списъка от ден 2: отбележете кое е истинска нужда и кое защита.
+
+--- Day 13 ---
+EN: [Let one go] Cross off one item that's armor.
+  Spanish   : [Suelta una coraza] Tacha un elemento de tu lista que sea solo armadura.
+  Portuguese: [Livre-se de uma couraça] Risque um item da lista que seja apenas autoproteção e armadura.
+  French    : [Déposez une arme] Rayer un élément qui ne relève que d'une armure défensive.
+  German    : [Lege die Rüstung ab] Streiche einen Punkt, der nur deiner Abwehr dient.
+  Russian   : [Снимите защиту] Вычеркните один пункт, который служит лишь стеной от мира.
+  Arabic    : [تخلَّ عن درع] اشطب أمراً واحداً يمثل درعاً لحمايتك فقط.
+  Hebrew    : [להרפות מאחד] מחק פריט אחד שהוא שריון בלבד.
+  Bulgarian : [Свалете щита] Зачеркнете една точка, която служи единствено като бариера.
+
+--- Day 14 ---
+EN: [Week review] What feels lighter?
+  Spanish   : [Revisión semanal] ¿Qué se siente más liviano hoy?
+  Portuguese: [Revisão da semana] O que já parece mais leve em seu coração?
+  French    : [Bilan de la semaine] Qu'est-ce qui vous semble plus léger aujourd'hui ?
+  German    : [Wochenrückblick] Was fühlt sich bereits leichter an?
+  Russian   : [Итоги недели] Что уже ощущается легче?
+  Arabic    : [مراجعة الأسبوع] ما الذي تشعر بأنه أصبح أخف وطأة؟
+  Hebrew    : [סקירת שבוע] מה מרגיש קל יותר?
+  Bulgarian : [Седмичен обзор] Какво вече се усеща по-леко?
+
+--- Day 15 ---
+EN: [Be seen] Update one photo or line that shows who you actually are.
+  Spanish   : [Hazte visible] Actualiza una foto o frase que muestre quién eres verdaderamente.
+  Portuguese: [Mostre quem você é] Atualize uma foto ou descrição que mostre quem você é de verdade.
+  French    : [Montrez-vous] Mettez à jour une photo ou un mot qui reflète qui vous êtes vraiment.
+  German    : [Zeige dich] Aktualisiere ein Foto oder eine Beschreibung, die zeigt, wer du wirklich bist.
+  Russian   : [Проявите себя] Обновите фото или описание, отражающее то, кем вы являетесь на самом деле.
+  Arabic    : [دع الآخرين يروك] حدّث صورة أو وصفاً واحداً يظهر حقيقتك كما أنت.
+  Hebrew    : [להיראות] עדכן תמונה או משפט אחד שמראה מי אתה באמת.
+  Bulgarian : [Покажете се] Актуализирайте профил или снимка, която показва кои сте всъщност.
+
+--- Day 16 ---
+EN: [Reach out] Start one conversation with someone new.
+  Spanish   : [Inicia contacto] Comienza una conversación con alguien nuevo.
+  Portuguese: [Inicie o contato] Comece uma conversa com alguém novo.
+  French    : [Engagez le contact] Initiez une conversation avec une personne nouvelle.
+  German    : [Gehe in Kontakt] Beginne ein Gespräch mit einer neuen Person.
+  Russian   : [Сделайте шаг навстречу] Начните диалог с новым человеком.
+  Arabic    : [بادر بالتواصل] ابدأ محادثة واحدة مع شخص جديد.
+  Hebrew    : [ליצור קשר] התחל שיחה אחת עם מישהו חדש.
+  Bulgarian : [Направете контакт] Започнете разговор с нов човек.
+
+--- Day 17 ---
+EN: [The true thing] In a conversation, say one honest thing you'd normally soften.
+  Spanish   : [Lo auténtico] En una conversación, di una verdad honesta que normalmente suavizarías.
+  Portuguese: [A verdade honesta] Em uma conversa, expresse uma verdade sincera que você normalmente suavizaria.
+  French    : [L'authenticité] Au cours d'un échange, exprimez une vérité sincère que vous adouciriez d'ordinaire.
+  German    : [Die ehrliche Wahrheit] Sprich in einem Gespräch eine Wahrheit aus, die du sonst abmildern würdest.
+  Russian   : [Искренность] Скажите в разговоре правду, которую обычно попытались бы сгладить.
+  Arabic    : [الحقيقة الصادقة] في محادثة، قل أمراً صادقاً كنت تخففه في العادة.
+  Hebrew    : [הדבר האמיתי] בשיחה, אמור דבר אחד כן ואמיתי שבדרך כלל היית מעדן.
+  Bulgarian : [Истинност] Споделете истина в разговор, която обикновено бихте спестили.
+
+--- Day 18 ---
+EN: [Be in the room] Put yourself somewhere with people this week.
+  Spanish   : [Estar en el lugar] Ve a algún sitio donde haya personas esta semana.
+  Portuguese: [Esteja no ambiente] Vá a algum lugar com pessoas nesta semana.
+  French    : [Soyez présent(e)] Allez dans un lieu où se trouvent des gens cette semaine.
+  German    : [Sei unter Menschen] Begib dich diese Woche an einen Ort, an dem Menschen zusammenkommen.
+  Russian   : [Будьте среди людей] Сходите на этой неделе в место, где собираются люди по интересам.
+  Arabic    : [كن في المكان] ضع نفسك في مكان يتواجد فيه الناس هذا الأسبوع.
+  Hebrew    : [להיות בחדר] הצב את עצמך במקום עם אנשים השבוע.
+  Bulgarian : [Бъдете сред хора] Отидете на място, където се събират хора със сходни интереси тази седмица.
+
+--- Day 19 ---
+EN: [The no] Decline one thing that doesn't match your Day 2 list.
+  Spanish   : [El no] Rechaza una invitación o propuesta que no coincida con tu lista del Día 2.
+  Portuguese: [O 'não'] Recuse uma proposta ou convite que não combine com a sua lista do Dia 2.
+  French    : [Le refus clair] Déclinez une proposition qui ne correspond pas à votre liste du Jour 2.
+  German    : [Ein klares Nein] Lehne etwas ab, das nicht zu deiner Liste von Tag 2 passt.
+  Russian   : [Твердое 'нет'] Откажитесь от того, что противоречит вашему списку из дня 2.
+  Arabic    : [قوة الرفض] ارفض شيئاً واحداً لا يتطابق مع قائمة اليوم 2.
+  Hebrew    : [הלא] סרב לדבר אחד שאינו תואם את רשימת יום 2 שלך.
+  Bulgarian : [Ясно 'не'] Откажете нещо, което не отговаря на списъка ви от ден 2.
+
+--- Day 20 ---
+EN: [Ask a friend] Ask what they see in you that you don't.
+  Spanish   : [Pregunta a una amistad] Pregúntale qué virtudes ve en ti que tú mismo no ves.
+  Portuguese: [Pergunte a um amigo] Pergunte a ele o que ele enxerga em você que você mesmo não costuma ver.
+  French    : [Demandez à un(e) ami(e)] Demandez-lui ce qu'il/elle apprécie chez vous et que vous ne voyez pas.
+  German    : [Frage eine Freundin / einen Freund] Frage sie, welche Stärken sie in dir sehen, die du selbst übersiehst.
+  Russian   : [Спросите друга] Спросите близкого друга, какие сильные стороны он видит в вас, которых вы не замечаете.
+  Arabic    : [اسأل صديقاً] اسألهم عما يرونه فيك ولا تراه في نفسك.
+  Hebrew    : [לשאול חבר] שאל אותם מה הם רואים בך שאתה לא רואה בעצמך.
+  Bulgarian : [Попитайте приятел] Попитайте близък кои ваши силни страни вижда, които вие пропускате.
+
+--- Day 21 ---
+EN: [Week review] What felt different?
+  Spanish   : [Revisión semanal] ¿Qué se sintió diferente?
+  Portuguese: [Revisão da semana] O que pareceu diferente desta vez?
+  French    : [Bilan de la semaine] Qu'avez-vous ressenti de différent ?
+  German    : [Wochenrückblick] Was hat sich diesmal anders angefühlt?
+  Russian   : [Итоги недели] Что ощущалось по-другому на этот раз?
+  Arabic    : [مراجعة الأسبوع] ما الذي شعرت باختلافه؟
+  Hebrew    : [סקירת שבוע] מה הרגיש שונה?
+  Bulgarian : [Седмичен обзор] Какво се усети различно този път?
+
+--- Day 22 ---
+EN: [What worked] Which move brought you closest to someone?
+  Spanish   : [Lo que funcionó] ¿Qué iniciativa te acercó más a conectar con alguien?
+  Portuguese: [O que funcionou] Qual atitude aproximou você de uma conexão verdadeira?
+  French    : [Ce qui a fonctionné] Quel geste vous a le plus rapproché(e) d'une belle connexion ?
+  German    : [Was gewirkt hat] Welche Initiative hat dich einer echten Verbindung am nächsten gebracht?
+  Russian   : [Что сработало] Какая инициатива приблизила вас к настоящей связи?
+  Arabic    : [ما الذي نجح] أي خطوة جعلتك تشعر بالقرب الحقيقي من شخص ما؟
+  Hebrew    : [מה עבד] איזה צעד קירב אותך ביותר למישהו?
+  Bulgarian : [Какво проработи] Коя инициатива ви доближи най-много до автентична връзка?
+
+--- Day 23 ---
+EN: [The rhythm] Decide how often you'll do that.
+  Spanish   : [El ritmo] Decide con qué frecuencia repetirás esa acción.
+  Portuguese: [O ritmo] Decida com que frequência você vai manter esse hábito.
+  French    : [Le rythme] Décidez de la régularité avec laquelle vous garderez cette ouverture.
+  German    : [Der Rhythmus] Entscheide, wie oft du diese Offenheit im Alltag beibehalten willst.
+  Russian   : [Новый ритм] Решите, как часто вы хотите сохранять эту открытость.
+  Arabic    : [الإيقاع المستمر] قرر كم مرة ستكرر هذا التصرف.
+  Hebrew    : [הקצב] החלט באיזו תדירות תחזור על הפעולה הזו.
+  Bulgarian : [Новият ритъм] Решете колко често искате да поддържате тази откритост в ежедневието.
+
+--- Day 24 ---
+EN: [Non-negotiables] Write the three you won't trade.
+  Spanish   : [Innegociables] Escribe los tres límites que no vas a transigir.
+  Portuguese: [Invioláveis] Escreva os três valores dos quais você não abre mão por ninguém.
+  French    : [Les inégociables] Écrivez les trois repères sur lesquels vous ne transigerez pas.
+  German    : [Nicht verhandelbar] Schreibe die drei Werte auf, bei denen du keine faulen Kompromisse machst.
+  Russian   : [Красные флаги] Запишите три вещи, увидев которые, вы сразу отойдете в сторону.
+  Arabic    : [خطوط حمراء إيجابية] اكتب الأمور الثلاثة التي لن تساوم عليها.
+  Hebrew    : [קווים אדומים חיוביים] כתוב את שלושת הדברים שלא תתפשר עליהם.
+  Bulgarian : [Червени флагове] Запишете три предупредителни знака, заради които ще се отдръпнете веднага.
+
+--- Day 25 ---
+EN: [The early sign] Name the red flag you'll act on next time.
+  Spanish   : [La señal temprana] Nombra la bandera roja ante la que actuarás de inmediato la próxima vez.
+  Portuguese: [O sinal de alerta] Diga o sinal de alerta com o qual você agirá prontamente na próxima vez.
+  French    : [Le signal d'alerte] Identifiez le signal d'alarme devant lequel vous agirez sans tarder la prochaine fois.
+  German    : [Das frühe Warnsignal] Benenne das Alarmsignal, bei dem du das nächste Mal sofort handelst.
+  Russian   : [Зеленые флаги] Запишите три вещи, увидев которые, вы сделаете шаг навстречу.
+  Arabic    : [الإشارة المبكرة] سمِّ إشارة الخطر التي ستتصرف حيالها فوراً في المرة القادمة.
+  Hebrew    : [הסימן המוקדם] ציין את הנורית האדומה שתפעל לפיה בפעם הבאה.
+  Bulgarian : [Зелени флагове] Запишете три признака, които ви насърчават да се отворите.
+
+--- Day 26 ---
+EN: [Your people] Who do you call when it goes wrong?
+  Spanish   : [Tu gente] ¿A quién llamas cuando algo sale mal?
+  Portuguese: [Seus aliados] Para quem você liga quando as coisas dão errado?
+  French    : [Vos alliés] Qui appelez-vous quand vous avez besoin de soutien ?
+  German    : [Dein Rückhalt] Wen rufst du an, wenn etwas schiefgeht?
+  Russian   : [Ваша поддержка] Кто тот человек, с кем вы будете честно обсуждать свидания?
+  Arabic    : [دائرتك الداعمة] بمن تتصل عندما تسوء الأمور؟
+  Hebrew    : [האנשים שלך] למי אתה מתקשר כשמשהו משתבש?
+  Bulgarian : [Вашата подкрепа] Кой е човекът, с когото ще обсъждате срещите си без преструвки?
+
+--- Day 27 ---
+EN: [Be kind] Write what you'd tell a friend in your position.
+  Spanish   : [Sé amable contigo] Escribe qué le dirías a un amigo que estuviera en tu lugar.
+  Portuguese: [Autocompaixão] Escreva o que você diria a um bom amigo que estivesse na sua posição.
+  French    : [Bienveillance] Écrivez ce que vous diriez à un(e) ami(e) qui vivrait votre situation.
+  German    : [Selbstmitgefühl] Schreibe auf, was du einem guten Freund in deiner Situation sagen würdest.
+  Russian   : [Следующие 30 дней] Одно простое обязательство перед своей личной жизнью на месяц вперед.
+  Arabic    : [كن رفيقاً بنفسك] اكتب ما كنت لتقوله لصديق يمر بظروفك.
+  Hebrew    : [להיות טוב לעצמך] כתוב מה היית אומר לחבר שנמצא במצבך.
+  Bulgarian : [Следващите 30 дни] Едно ясно обещание към любовния ви живот за предстоящия месец.
+
+--- Day 28 ---
+EN: [Next 30 days] One thing you'll do differently.
+  Spanish   : [Próximos 30 días] Una cosa que harás de manera diferente a partir de ahora.
+  Portuguese: [Próximos 30 dias] Uma atitude que você se compromete a fazer diferente daqui para frente.
+  French    : [Les 30 prochains jours] Une chose que vous choisirez d'aborder différemment.
+  German    : [Die nächsten 30 Tage] Eine Sache, die du ab jetzt bewusst anders handhaben wirst.
+  Russian   : [Обратная связь] Расскажите другу из дня 20 о своем прогрессе.
+  Arabic    : [الـ 30 يوماً القادمة] أمر واحد ستقوم به بشكل مختلف.
+  Hebrew    : [30 הימים הבאים] דבר אחד שתעשה אחרת מעכשיו.
+  Bulgarian : [Споделете напредъка] Разкажете на приятеля от ден 20 как се развиват нещата.
+
+--- Day 29 ---
+EN: [Reread Day 1] Has the pattern changed?
+  Spanish   : [Relee el Día 1] ¿Ha cambiado tu percepción sobre el patrón?
+  Portuguese: [Releia o Dia 1] Sua percepção sobre o seu padrão anterior mudou?
+  French    : [Relisez le Jour 1] Votre regard sur vos schémas amoureux a-t-il évolué ?
+  German    : [Lies Tag 1 erneut] Hat sich deine Sicht auf dein Beziehungsmuster verändert?
+  Russian   : [Перечитайте день 1] Сравните описание паттерна с вашим взглядом сегодня.
+  Arabic    : [أعد قراءة اليوم 1] هل تغير النمط الذي اعتدت عليه؟
+  Hebrew    : [לקרוא מחדש את יום 1] האם הדפוס שלך השתנה?
+  Bulgarian : [Прочетете отново ден 1] Сравнете описания модел с днешния си поглед.
+
+--- Day 30 ---
+EN: [Close the cycle] Write who you're becoming.
+  Spanish   : [Cierra el ciclo] Escribe en quién te estás convirtiendo.
+  Portuguese: [Feche o ciclo] Escreva quem você está se tornando.
+  French    : [Bouclez le cycle] Écrivez la personne que vous êtes en train de devenir.
+  German    : [Schließe den Kreis] Schreibe auf, zu welcher Persönlichkeit du gerade heranwächst.
+  Russian   : [Завершите круг] Запишите обещание, которое вы даете самому себе в сфере любви.
+  Arabic    : [أغلِق الدائرة] اكتب من الشخص الذي أصبحت في طريقك لتكونه.
+  Hebrew    : [סגירת מעגל] כתוב מי האדם שאתה הופך להיות.
+  Bulgarian : [Затворете кръга] Запишете обещание към себе си в любовта.
+
+======================================================
+BRANCH: love_rel
+======================================================
+
+--- Day 1 ---
+EN: [The gap] Name what's missing between you.
+  Spanish   : [La brecha] Nombra qué es lo que falta entre ustedes.
+  Portuguese: [A distância] Diga o que você sente que está faltando entre vocês dois.
+  French    : [La distance] Nommez ce qui vous semble manquer entre vous deux.
+  German    : [Die Distanz] Benenne, was zwischen euch beiden gerade spürbar fehlt.
+  Russian   : [Реальность] Опишите состояние ваших отношений одним честным предложением.
+  Arabic    : [الفجوة] سمِّ ما تفتقده العلاقة بينكما حالياً.
+  Hebrew    : [הפער] ציין מה חסר ביניכם.
+  Bulgarian : [Реалността] Опишете състоянието на връзката си в едно честно изречение.
+
+--- Day 2 ---
+EN: [The good] Write three things that still work.
+  Spanish   : [Lo bueno] Escribe tres cosas que aún funcionan muy bien entre ustedes.
+  Portuguese: [O que é bom] Escreva três coisas que ainda funcionam muito bem na relação.
+  French    : [Ce qui est précieux] Écrivez trois choses qui fonctionnent encore à merveille dans votre couple.
+  German    : [Das Gute] Schreibe drei Dinge auf, die zwischen euch immer noch hervorragend funktionieren.
+  Russian   : [Повторяющийся круг] Опишите спор или разногласие, которое происходит у вас снова и снова.
+  Arabic    : [الجوانب الطيبة] اكتب ثلاثة أشياء ما زالت تسير بشكل رائع بينكما.
+  Hebrew    : [הטוב] כתוב שלושה דברים שעדיין עובדים מצוין ביניכם.
+  Bulgarian : [Порочният кръг] Опишете спора, който се повтаря отново и отново между вас.
+
+--- Day 3 ---
+EN: [The loop] Describe the argument you keep having.
+  Spanish   : [El bucle] Describe la discusión que siempre vuelven a tener.
+  Portuguese: [O ciclo repetitivo] Descreva a discussão que vocês continuam tendo com frequência.
+  French    : [Le cercle vicieux] Décrivez la dispute que vous avez tendance à rejouer en boucle.
+  German    : [Die Endlosschleife] Beschreibe den Streit, den ihr immer und immer wieder führt.
+  Russian   : [Что не высказано] Запишите то, что вы не решаетесь сказать партнеру.
+  Arabic    : [الحلقة المفرغة] صف الجدال الذي يتكرر دائماً بينكما.
+  Hebrew    : [הלופ] תאר את הוויכוח שאתם ממשיכים לנהל שוב ושוב.
+  Bulgarian : [Неизказаното] Запишете това, което се колебаете да кажете на партньора си.
+
+--- Day 4 ---
+EN: [Your part] Write your role in that loop.
+  Spanish   : [Tu parte] Escribe cuál es tu papel dentro de ese bucle.
+  Portuguese: [A sua parte] Escreva qual é o seu papel dentro desse ciclo repetitivo.
+  French    : [Votre propre rôle] Écrivez votre part de responsabilité dans ce cercle vicieux.
+  German    : [Dein eigener Anteil] Schreibe deinen Beitrag zu dieser Endlosschleife auf.
+  Russian   : [Скрытая обида] Назовите то, за что вы все еще держите затаенную обиду.
+  Arabic    : [دورك الخاص] اكتب دورك أنت في تلك الحلقة المتكررة.
+  Hebrew    : [החלק שלך] כתוב מה התפקיד שלך באותו לופ.
+  Bulgarian : [Скритата обида] Посочете нещо, за което все още таите горчивина.
+
+--- Day 5 ---
+EN: [Their world] Write what you think they're carrying right now.
+  Spanish   : [Su mundo] Escribe qué crees que tu pareja está cargando emocionalmente ahora.
+  Portuguese: [O mundo dele(a)] Escreva o que você acha que seu parceiro está carregando emocionalmente agora.
+  French    : [Son univers] Écrivez ce que votre partenaire porte sur le cœur en ce moment selon vous.
+  German    : [Seine / Ihre Welt] Schreibe auf, welche Lasten dein Partner gerade auf den Schultern trägt.
+  Russian   : [Дар признания] Напишите три вещи, за которые вы искренне благодарны партнеру, но редко говорите об этом.
+  Arabic    : [عالمهم الداخلي] اكتب ما تعتقد أن شريكك يحمله من أعباء الآن.
+  Hebrew    : [העולם שלהם] כתוב מה לדעתך הם נושאים עליהם כרגע.
+  Bulgarian : [Признателност] Запишете три неща, за които искрено цените партньора си, но рядко го казвате.
+
+--- Day 6 ---
+EN: [Last time] When did you last feel close? What was happening?
+  Spanish   : [La última vez] ¿Cuándo fue la última vez que se sintieron cercanos? ¿Qué pasaba?
+  Portuguese: [A última vez] Quando foi a última vez que vocês se sentiram próximos? O que estava acontecendo?
+  French    : [La dernière étincelle] Quand avez-vous ressenti une vraie complicité pour la dernière fois ? Que faisiez-vous ?
+  German    : [Das letzte Mal Nähe] Wann habt ihr euch zuletzt richtig nah gefühlt? Was war da los?
+  Russian   : [Ваша роль] Каков ваш личный вклад в тот повторяющийся спор из дня 2?
+  Arabic    : [آخر لحظة قرب] متى كانت آخر مرة شعرتما فيها بالقرب الحقيقي؟ ماذا كان يحدث؟
+  Hebrew    : [בפעם האחרונה] מתי הרגשתם קרובים לאחרונה? מה קרה אז?
+  Bulgarian : [Вашата роля] Какъв е личният ви принос в онзи повтарящ се спор от ден 2?
+
+--- Day 7 ---
+EN: [Week review] Which of your answers would surprise them?
+  Spanish   : [Revisión semanal] ¿Cuál de tus respuestas le sorprendería más si la leyera?
+  Portuguese: [Revisão da semana] Qual das suas respostas mais surpreenderia seu parceiro se ele lesse?
+  French    : [Bilan de la semaine] Laquelle de vos réponses le/la surprendrait le plus s'il/elle la lisait ?
+  German    : [Wochenrückblick] Welche deiner Antworten würde deinen Partner am meisten überraschen?
+  Russian   : [Итоги недели] Какое осознание на этой неделе потребовало наибольшей смелости?
+  Arabic    : [مراجعة الأسبوع] أي من إجاباتك قد تفاجئ شريكك لو قرأها؟
+  Hebrew    : [סקירת שבוע] איזו מהתשובות שלך הייתה מפתיעה אותם?
+  Bulgarian : [Седмичен обзор] Кое осъзнаване през тази седмица изискваше най-много смелост?
+
+--- Day 8 ---
+EN: [The grudge] Write what you haven't forgiven.
+  Spanish   : [El rencor] Escribe lo que aún no has perdonado en tu interior.
+  Portuguese: [A mágoa guardada] Escreva o que você ainda não perdoou por completo.
+  French    : [Le grief] Écrivez ce que vous n'avez pas encore pleinement pardonné.
+  German    : [Der Groll] Schreibe auf, was du innerlich noch nicht verziehen hast.
+  Russian   : [Разговор] Выберите одну тему из невысказанного на этой неделе для честного обсуждения.
+  Arabic    : [العتب الدفين] اكتب ما لم تسامح عليه بعد في داخلك.
+  Hebrew    : [הטינה] כתוב על מה עדיין לא סלחת.
+  Bulgarian : [Разговорът] Изберете една тема от неизказаното за спокоен и откровен разговор.
+
+--- Day 9 ---
+EN: [Old or new] Decide whether it's about now, or about something older.
+  Spanish   : [Viejo o nuevo] Decide si ese malestar es de ahora o si proviene de algo anterior.
+  Portuguese: [Antigo ou atual] Avalie se essa mágoa diz respeito ao presente ou se vem de feridas antigas.
+  French    : [Ancien ou récent] Déterminez si ce ressenti concerne le présent ou fait écho à des blessures passées.
+  German    : [Alt oder neu] Prüfe, ob dieser Groll der Gegenwart gehört oder aus alten Verletzungen stammt.
+  Russian   : [Время разговора] Выберите время, когда вы оба спокойны, сыты и не отвлекаетесь.
+  Arabic    : [قديم أم جديد] حدد هل الخلاف حول الحاضر أم حول رواسب سابقة.
+  Hebrew    : [ישן או חדש] החלט האם זה נוגע להווה, או למשהו ישן יותר.
+  Bulgarian : [Точният момент] Изберете време, в което и двамата сте спокойни и без разсейвания.
+
+--- Day 10 ---
+EN: [The scoreboard] List what you've been keeping score of.
+  Spanish   : [El marcador] Haz una lista de las faltas que le has estado contabilizando.
+  Portuguese: [O placar mental] Liste tudo aquilo que você vem contabilizando contra o outro.
+  French    : [Le carnet de comptes] Dressez la liste de ce que vous lui reprochez intérieurement.
+  German    : [Die Abrechnung] Liste auf, was du deinem Partner innerlich vorhältst.
+  Russian   : [Слушайте без спора] Послушайте партнера 10 минут, не перебивая и не защищаясь.
+  Arabic    : [دفتر الحسابات] سجل الأمور التي ما زلت تحاسبهم وتعدّها عليهم.
+  Hebrew    : [לוח הנקודות] פרט מה אתה סופר ורושם להם לחובתם.
+  Bulgarian : [Изслушайте без спор] Слушайте партньора си 10 минути, без да го прекъсвате или да се защитавате.
+
+--- Day 11 ---
+EN: [Drop one] Take one thing off the scoreboard.
+  Spanish   : [Borra un punto] Elimina una falta de ese marcador mental.
+  Portuguese: [Apague um ponto] Retire um item desse placar mental.
+  French    : [Effacez une ligne] Rayez un reproche de votre carnet de comptes mental.
+  German    : [Streich einen Vorwurf] Lösche einen Punkt von deiner inneren Abrechnungsliste.
+  Russian   : [Чего вы хотите] Сформулируйте свое желание через 'мне важно', а не через 'ты должен'.
+  Arabic    : [إسقاط نقطة] احذف أمراً واحداً من دفتر الحسابات.
+  Hebrew    : [להוריד אחד] מחק דבר אחד מלוח הנקודות.
+  Bulgarian : [Какво ви трябва] Изразете желанието си през 'за мен е важно', а не през упрек.
+
+--- Day 12 ---
+EN: [The assumption] Name one thing you assume about them that you've never checked.
+  Spanish   : [La suposición] Nombra algo que asumes sobre tu pareja y que nunca has verificado.
+  Portuguese: [A suposição] Diga algo que você sempre supõe sobre o outro, mas que nunca perguntou de verdade.
+  French    : [La supposition] Nommez une idée que vous prêtez à votre partenaire sans jamais lui avoir demandé.
+  German    : [Die Vermutung] Benenne etwas, das du über deinen Partner annimmst, ohne je gefragt zu haben.
+  Russian   : [Точка соприкосновения] В чем вы оба согласны, даже если расходитесь в деталях?
+  Arabic    : [الافتراض] سمِّ أمراً واحداً تفترضه عنهم ولم تتأكد منه قط.
+  Hebrew    : [ההנחה] ציין דבר אחד שאתה מניח לגביהם ומעולם לא בדקת.
+  Bulgarian : [Общата основа] За какво сте съгласни и двамата, дори ако спорите за детайлите?
+
+--- Day 13 ---
+EN: [Ask it] Ask them the question instead of assuming.
+  Spanish   : [Pregúntale] Hazle la pregunta directamente en lugar de seguir suponiendo.
+  Portuguese: [Pergunte diretamente] Faça a pergunta abertamente em vez de tirar conclusões sozinho(a).
+  French    : [Posez la question] Posez-lui la question directement plutôt que d'interpréter.
+  German    : [Sprich es an] Stelle die Frage direkt, anstatt Vermutungen anzustellen.
+  Russian   : [Маленький жест] Сделайте для партнера то, что приносит ему радость, не ожидая ничего взамен.
+  Arabic    : [اسأل مباشرة] اطرح عليهم السؤال بوضوح بدلاً من التخمين.
+  Hebrew    : [לשאול ישירות] שאל אותם את השאלה במקום להניח הנחות.
+  Bulgarian : [Малък жест] Направете нещо мило за партньора си, без да очаквате нищо в замяна.
+
+--- Day 14 ---
+EN: [Week review] What did they say?
+  Spanish   : [Revisión semanal] ¿Qué fue lo que te respondió?
+  Portuguese: [Revisão da semana] O que o outro respondeu?
+  French    : [Bilan de la semaine] Qu'a-t-il/elle répondu ?
+  German    : [Wochenrückblick] Was war die Antwort?
+  Russian   : [Итоги недели] Изменилась ли атмосфера между вами?
+  Arabic    : [مراجعة الأسبوع] ماذا كان ردهم؟
+  Hebrew    : [סקירת שבוע] מה הם ענו?
+  Bulgarian : [Седмичен обзор] Промени ли се атмосферата между вас?
+
+--- Day 15 ---
+EN: [Say the real thing] Tell them one thing from week 1.
+  Spanish   : [Di lo auténtico] Comparte con tu pareja una reflexión de la semana 1.
+  Portuguese: [Fale com o coração] Compartilhe com ele(a) um aprendizado sincero da primeira semana.
+  French    : [L'authenticité partagée] Partagez avec lui/elle un constat sincère issu de la semaine 1.
+  German    : [Echtes Teilen] Teile mit deinem Partner eine aufrichtige Erkenntnis aus Woche 1.
+  Russian   : [Время только для двоих] Запланируйте один час на этой неделе исключительно для вас двоих без телефонов.
+  Arabic    : [تحدث بصدق] أخبرهم بأمر واحد من استنتاجات الأسبوع الأول.
+  Hebrew    : [לומר את הדבר האמיתי] ספר להם דבר אחד מתובנות שבוע 1.
+  Bulgarian : [Време само за двама] Планирайте един час тази седмица само за вас двамата без телефони.
+
+--- Day 16 ---
+EN: [Change your move] Next time the loop starts, do the opposite of your usual.
+  Spanish   : [Cambia tu jugada] La próxima vez que inicie el bucle, haz lo contrario de tu reacción habitual.
+  Portuguese: [Mude sua reação] Na próxima vez que o ciclo começar, faça o oposto da sua reação usual.
+  French    : [Changez de réflexe] La prochaine fois que le conflit démarre, adoptez l'exact inverse de votre réaction habituelle.
+  German    : [Verändere deine Reaktion] Reagiere beim nächsten Beginn des Streits genau gegenteilig zu deinem Muster.
+  Russian   : [Без старых счетов] Проведите этот час вместе, не вспоминая прошлые обиды и проблемы.
+  Arabic    : [غيّر طريقتك] في المرة القادمة التي تبدأ فيها الحلقة المفرغة، تصرف بعكس عادتك.
+  Hebrew    : [לשנות את המהלך] בפעם הבאה שהלופ מתחיל, עשה את ההפך ממה שאתה עושה בדרך כלל.
+  Bulgarian : [Без стари сметки] Прекарайте този час, без да споменавате минали проблеми и обиди.
+
+--- Day 17 ---
+EN: [Ask what they need] Then just listen.
+  Spanish   : [Pregunta qué necesita] Pregúntale qué necesita y dedícate solo a escuchar.
+  Portuguese: [Pergunte do que ele(a) precisa] Pergunte como ajudar e apenas escute, sem rebater.
+  French    : [Écoutez ses besoins] Demandez-lui de quoi il/elle a besoin et contentez-vous d'écouter sans répliquer.
+  German    : [Frage nach Bedürfnissen] Frage, was dein Partner braucht, und höre einfach nur zu, ohne Gegenrede.
+  Russian   : [Спросите партнера] Спросите партнера: 'В чем ты больше всего нуждаешься от меня на этой неделе?'
+  Arabic    : [اسأل عن حاجتهم] اسأل عما يحتاجون إليه ثم أنصت دون مقاطعة.
+  Hebrew    : [לשאול למה הם זקוקים] ואז פשוט הקשב בלי להגיב.
+  Bulgarian : [Попитайте партньора] Попитайте: 'От какво имаш най-голяма нужда от мен тази седмица?'
+
+--- Day 18 ---
+EN: [Give one] Do the thing they've asked for more than once.
+  Spanish   : [Cumple un deseo] Haz aquello que te ha pedido más de una vez.
+  Portuguese: [Atenda a um pedido] Faça algo que seu parceiro já pediu mais de uma vez.
+  French    : [Faites un pas] Faites la chose qu'il/elle vous a déjà demandée à plusieurs reprises.
+  German    : [Erfülle einen Wunsch] Tu etwas, worum dich dein Partner schon mehrfach gebeten hat.
+  Russian   : [Услышьте ответ] Сделайте то, о чем партнер попросил, если это в ваших силах.
+  Arabic    : [بادر بالعطاء] افعل الأمر الذي طلبوه منك أكثر من مرة.
+  Hebrew    : [להעניק אחד] עשה את הדבר שהם ביקשו יותר מפעם אחת.
+  Bulgarian : [Чуйте отговора] Направете това, за което партньорът ви помоли, ако е по силите ви.
+
+--- Day 19 ---
+EN: [Time] Put one hour with them in the calendar this week.
+  Spanish   : [Tiempo juntos] Agenda una hora a solas con tu pareja en el calendario de esta semana.
+  Portuguese: [Tempo a dois] Reserve uma hora exclusiva com ele(a) na agenda desta semana.
+  French    : [Du temps à deux] Planifiez une heure exclusive à deux dans votre emploi du temps cette semaine.
+  German    : [Exklusive Zeit] Trage diese Woche eine feste Stunde nur für euch zwei in den Kalender ein.
+  Russian   : [Граница] Определите границу вокруг ваших отношений, которую вам обоим важно беречь.
+  Arabic    : [وقت مخصص] ضع ساعة واحدة معهم في جدولك لهذا الأسبوع.
+  Hebrew    : [זמן ייעודי] קבע שעה אחת איתם ביומן השבוע.
+  Bulgarian : [Границата] Определете граница около връзката ви, която и двамата искате да пазите.
+
+--- Day 20 ---
+EN: [Out loud] Tell them one specific thing you noticed and appreciated.
+  Spanish   : [En voz alta] Dile algo específico que hayas notado y apreciado de su forma de ser.
+  Portuguese: [Reconhecimento verbal] Diga em voz alta algo específico que você notou e admirou nele(a).
+  French    : [Exprimez votre gratitude] Dites-lui une chose précise que vous avez remarquée et appréciée chez lui/elle.
+  German    : [Wertschätzung] Sprich laut eine konkrete Kleinigkeit aus, die du an ihm/ihr bemerkt und geschätzt hast.
+  Russian   : [Договоренность] Пересмотрите одно бытовое или эмоциональное правило, которое устарело.
+  Arabic    : [عبر بالامتنان] أخبرهم بأمر محدد لاحظته وقدّرته فيهم مؤخراً.
+  Hebrew    : [בקול רם] אמור להם דבר אחד ספציפי ששמת לב אליו והערכת.
+  Bulgarian : [Споразумението] Преразгледайте едно остаряло битово или емоционално правило между вас.
+
+--- Day 21 ---
+EN: [Week review] What shifted?
+  Spanish   : [Revisión semanal] ¿Qué cambió en la dinámica entre ambos?
+  Portuguese: [Revisão da semana] O que mudou no clima entre vocês?
+  French    : [Bilan de la semaine] Qu'est-ce qui s'est apaisé ou transformé entre vous ?
+  German    : [Wochenrückblick] Was hat sich in eurer Dynamik spürbar entspannt?
+  Russian   : [Итоги недели] Какое действие принесло наибольшее ощущение близости?
+  Arabic    : [مراجعة الأسبوع] ما الذي تغير بينكما؟
+  Hebrew    : [סקירת שבוע] מה השתנה ביניכם?
+  Bulgarian : [Седмичен обзор] Кое действие създаде най-силно усещане за близост?
+
+--- Day 22 ---
+EN: [What worked] Which move landed?
+  Spanish   : [Lo que funcionó] ¿Qué gesto logró el mayor acercamiento?
+  Portuguese: [O que funcionou] Qual atitude trouxe maior aproximação e carinho?
+  French    : [Ce qui a fonctionné] Quelle initiative a créé le plus de complicité ?
+  German    : [Was gewirkt hat] Welche Geste hat euch wieder näher zusammengebracht?
+  Russian   : [Что помогло] Какой момент за эту неделю вызвал у вас обоих улыбку и тепло?
+  Arabic    : [ما الذي نجح] أي مبادرة أحدثت أفضل أثر؟
+  Hebrew    : [מה עבד] איזה צעד יצר את החיבור הטוב ביותר?
+  Bulgarian : [Какво помогна] Кой момент през седмицата ви накара да се усмихнете заедно?
+
+--- Day 23 ---
+EN: [The ritual] Pick one thing you'll keep doing weekly.
+  Spanish   : [El ritual] Elijan una práctica positiva que mantendrán juntos cada semana.
+  Portuguese: [O ritual do casal] Escolha um hábito positivo que vocês vão manter juntos toda semana.
+  French    : [Le rituel] Choisissez une habitude positive que vous tiendrez ensemble chaque semaine.
+  German    : [Das Ritual] Wählt eine schöne Gewohnheit, die ihr jede Woche gemeinsam beibehalten wollt.
+  Russian   : [Ваш ритуал] Создайте один маленький ежедневный или еженедельный ритуал для вас двоих.
+  Arabic    : [الطقس المشترك] اختر عادة واحدة تلتزمان بالاستمرار فيها أسبوعياً.
+  Hebrew    : [הריטואל] בחר דבר אחד שתמשיכו לעשות יחד מדי שבוע.
+  Bulgarian : [Вашият ритуал] Създайте малък общ ритуал, който да практикувате редовно.
+
+--- Day 24 ---
+EN: [The signal] Agree on how you'll flag it when the loop starts.
+  Spanish   : [La señal de alerta] Acuerden una señal para avisar en cuanto el bucle comience.
+  Portuguese: [O sinal de trégua] Combinem um sinal mútuo para quando o ciclo de atrito começar a se armar.
+  French    : [Le mot de passe] Convenez d'un signal bienveillant dès que le conflit commence à monter.
+  German    : [Das Stoppsignal] Vereinbart ein Signal, sobald die Endlosschleife wieder hochzukochen droht.
+  Russian   : [План при напряжении] Договоритесь, что вы делаете, когда спор из дня 2 начинается снова.
+  Arabic    : [إشارة التنبيه] اتفقا على إشارة واضحة عند بدء الدخول في الحلقة المفرغة.
+  Hebrew    : [האיתות] הסכימו על סימן מוסכם שמאותת כשהלופ מתחיל.
+  Bulgarian : [План при напрежение] Уговорете се какво правите, когато познатият спор започне отново.
+
+--- Day 25 ---
+EN: [The repair] Decide how you come back after a fight.
+  Spanish   : [La reconciliación] Decidan cómo volverán a conectar después de un desacuerdo.
+  Portuguese: [A reconciliação] Definam como vocês vão se reaproximar após uma briga.
+  French    : [La réconciliation] Définissez ensemble la façon dont vous revenez l'un vers l'autre après une dispute.
+  German    : [Die Versöhnung] Legt fest, wie ihr nach Meinungsverschiedenheiten wieder zueinander findet.
+  Russian   : [Следующие 30 дней] Одно главное намерение для углубления вашей связи на следующий месяц.
+  Arabic    : [طريقة الإصلاح] اتفقا على كيفية عودتكما للتواصل بعد أي خلاف.
+  Hebrew    : [התיקון] החליטו כיצד אתם מתקרבים בחזרה אחרי ריב.
+  Bulgarian : [Следващите 30 дни] Едно водещо намерение за задълбочаване на връзката през идния месец.
+
+--- Day 26 ---
+EN: [Your limit] Name what you won't accept long-term.
+  Spanish   : [Tu límite] Nombra lo que no estás dispuesto a tolerar a largo plazo.
+  Portuguese: [Seu limite saudável] Diga o que você não aceitará no relacionamento a longo prazo.
+  French    : [Votre limite saine] Nommez ce que vous ne pouvez pas accepter sur la durée.
+  German    : [Deine gesunde Grenze] Benenne, was du auf Dauer in einer Beziehung nicht hinnehmen wirst.
+  Russian   : [Слова благодарности] Скажите партнеру вслух то, что вы записали в день 5.
+  Arabic    : [حدودك الراسخة] سمِّ ما لن تقبله على المدى البعيد.
+  Hebrew    : [הגבול שלך] ציין מה לא תסכים לקבל לטווח ארוך.
+  Bulgarian : [Изкажете благодарност] Кажете на глас на партньора си нещата, които записахте в ден 5.
+
+--- Day 27 ---
+EN: [The honest check] Is this getting better, or are you managing it?
+  Spanish   : [Examen honesto] ¿Esto está mejorando de verdad o solo lo estás sobrellevando?
+  Portuguese: [Avaliação honesta] A relação está realmente melhorando ou você está apenas contornando a situação?
+  French    : [Lucidité sincère] La relation s'améliore-t-elle vraiment, ou êtes-vous simplement en train de la gérer ?
+  German    : [Ehrlicher Check] Wird es wirklich besser, oder verwaltest du nur noch den Stillstand?
+  Russian   : [Проверка курса] Оцените атмосферу отношений по шкале от 1 до 5.
+  Arabic    : [فحص صادق] هل تتحسن العلاقة حقاً، أم أنك تدير الأزمة فقط؟
+  Hebrew    : [בדיקה כנה] האם זה באמת משתפר, או שאתה רק מנהל את זה?
+  Bulgarian : [Проверка на климата] Оценете атмосферата във връзката си по скала от 1 до 5.
+
+--- Day 28 ---
+EN: [Next 30 days] One thing to keep building.
+  Spanish   : [Próximos 30 días] Un aspecto clave en el que seguirán construyendo juntos.
+  Portuguese: [Próximos 30 dias] Um ponto essencial em que vocês continuarão construindo juntos.
+  French    : [Les 30 prochains jours] Un pilier sur lequel vous continuerez de bâtir ensemble.
+  German    : [Die nächsten 30 Tage] Ein wichtiger Bereich, an dem ihr gemeinsam weiterbauen wollt.
+  Russian   : [Перечитайте день 3] Осталось ли в списке невысказанного что-то важное?
+  Arabic    : [الـ 30 يوماً القادمة] أمر واحد تلتزمان بمواصلة بنائه سوياً.
+  Hebrew    : [30 הימים הבאים] דבר אחד להמשיך לבנות יחד.
+  Bulgarian : [Прочетете отново ден 3] Остана ли нещо важно от неизказаните теми?
+
+--- Day 29 ---
+EN: [Reread Day 1] Has the gap changed?
+  Spanish   : [Relee el Día 1] ¿Ha cambiado la brecha que sentías al principio?
+  Portuguese: [Releia o Dia 1] A distância mencionada no início continua a mesma?
+  French    : [Relisez le Jour 1] Le manque identifié au départ a-t-il changé de nature ?
+  German    : [Lies Tag 1 erneut] Hat sich die Distanz vom Anfang verändert?
+  Russian   : [Перечитайте день 1] Сравните ваше первое предложение с тем, что вы чувствуете сегодня.
+  Arabic    : [أعد قراءة اليوم 1] هل تقلصت الفجوة التي ذكرتها في البداية؟
+  Hebrew    : [לקרוא מחדש את יום 1] האם הפער השתנה?
+  Bulgarian : [Прочетете отново ден 1] Сравнете първото си изречение с това как се чувствате днес.
+
+--- Day 30 ---
+EN: [Close the cycle] Write what you want this to look like in a year.
+  Spanish   : [Cierra el ciclo] Escribe cómo deseas que sea esta relación dentro de un año.
+  Portuguese: [Feche o ciclo] Escreva como você deseja que esta relação esteja daqui a um ano.
+  French    : [Bouclez le cycle] Écrivez ce que vous souhaitez voir dans votre couple d'ici un an.
+  German    : [Schließe den Kreis] Schreibe auf, wie deine Beziehung in einem Jahr aussehen soll.
+  Russian   : [Завершите круг] Запишите общее обещание или надежду на будущее ваших отношений.
+  Arabic    : [أغلِق الدائرة] اكتب كيف ترغب أن تكون علاقتكما بعد عام من الآن.
+  Hebrew    : [סגירת מעגל] כתוב איך היית רוצה שהקשר ייראה בעוד שנה.
+  Bulgarian : [Затворете кръга] Запишете обща надежда или обещание за бъдещето на връзката.

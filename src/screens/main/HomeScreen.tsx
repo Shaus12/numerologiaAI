@@ -1,5 +1,5 @@
 import React from 'react';
-import { StyleSheet, View, ScrollView, TouchableOpacity, Share as RNShare, Modal, Animated, Dimensions, Pressable, LayoutChangeEvent } from 'react-native';
+import { StyleSheet, View, ScrollView, TouchableOpacity, Modal, Animated, Dimensions, Pressable, LayoutChangeEvent, Text } from 'react-native';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { GradientBackground } from '../../components/shared/GradientBackground';
@@ -8,8 +8,16 @@ import { GlassCard } from '../../components/ui/GlassCard';
 import { Colors } from '../../constants/Colors';
 import { BottomTabScreenProps } from '@react-navigation/bottom-tabs';
 import { MainTabParamList, RootStackParamList } from '../../navigation/types';
-import { Sparkles, ChevronRight, BookOpen, Share2, Lock, Briefcase, Heart, Zap, MessageCircle, Users, LayoutGrid, Phone, Home, Type, Calendar, Info, X, Moon } from 'lucide-react-native';
-import { LinearGradient } from 'expo-linear-gradient';
+import { ChevronRight, BookOpen, Zap, MessageCircle, Users, Phone, Home, Type, Calendar, Info, X, Heart, Compass, AlertTriangle } from 'lucide-react-native';
+import { DailyTrinityCards } from '../../components/home/DailyTrinityCards';
+import { DailyForecastSheet } from '../../components/home/DailyForecastSheet';
+import { CosmicIdentityBadge } from '../../components/home/CosmicIdentityBadge';
+import { OracleBanner } from '../../components/home/OracleBanner';
+import { TarotRevealModal } from '../../components/home/TarotRevealModal';
+import { PathHomeCard } from '../../components/home/PathHomeCard';
+// import { DeepDiveCta } from '../../components/home/DeepDiveCta';
+import { StatPillsRow } from '../../components/home/StatPillsRow';
+import { zodiacGlyphForBirthdate } from '../../utils/cosmicHeroBadges';
 import { AIService } from '../../services/ai';
 import { useSettings } from '../../context/SettingsContext';
 import { useUser } from '../../context/UserContext';
@@ -20,12 +28,23 @@ import {
     requestNotificationPermissions,
     scheduleDailyMorningReminder,
     scheduleDailyMorningReminderIfGranted,
+    isNotificationPermissionDetermined,
+    scheduleStep1SkippedEveningNotification,
 } from '../../utils/notifications';
+import { buildLifePathFallbackInsight } from '../../utils/dailyOracleStorage';
 import {
-    buildLifePathFallbackInsight,
-    loadTodayOracleInsight,
-    saveTodayOracleInsight,
-} from '../../utils/dailyOracleStorage';
+    getStoredLastFetchedDate,
+    getTodayLocalDateKey,
+    loadDailyBlueprint,
+    saveDailyBlueprint,
+} from '../../utils/dailyBlueprintStorage';
+import { getWesternSunSign, NumerologyEngine } from '../../utils/numerology';
+import { getDailyTarotCard, getDailyPersonalNumber } from '../../utils/dailyCosmic';
+import { useOnboardingStore } from '../../../store/onboardingStore';
+import { usePathStore } from '../../../store/pathStore';
+import { ScoreExplanationModal } from '../../components/shared/ScoreExplanationModal';
+import { getDailyGuidancePathContext } from '../../utils/pathPersonalizationStorage';
+import { cleanDashes } from '../../utils/cleanDashes';
 
 /** Only show the OS notification prompt once, on the user's first visit to Home (e.g. after analysis → MainTabs). */
 const NOTIFICATION_FIRST_HOME_PROMPT_KEY = 'notification_first_home_prompt_v1';
@@ -39,11 +58,11 @@ export type DailyInsightData = {
 };
 
 export type DailyActionGuideData = {
-    dailyNumber: number;
-    theme: string;
-    career: string;
-    relationships: string;
-    action: string;
+    cosmicMessage: string;
+    todaysAction: string;
+    deepDiveCareer: string;
+    deepDiveLove: string;
+    deepDiveSelf: string;
 };
 
 function extractJsonString(raw: string): string {
@@ -61,17 +80,18 @@ function parseDailyActionGuide(raw: string): DailyActionGuideData | null {
     try {
         const parsed = JSON.parse(toParse) as Record<string, unknown>;
         if (
-            typeof parsed.theme === 'string' &&
-            typeof parsed.career === 'string' &&
-            typeof parsed.relationships === 'string' &&
-            typeof parsed.action === 'string'
+            typeof parsed.cosmicMessage === 'string' &&
+            typeof parsed.todaysAction === 'string' &&
+            typeof parsed.deepDiveCareer === 'string' &&
+            typeof parsed.deepDiveLove === 'string' &&
+            typeof parsed.deepDiveSelf === 'string'
         ) {
             return {
-                dailyNumber: typeof parsed.dailyNumber === 'number' ? parsed.dailyNumber : 0,
-                theme: parsed.theme.trim(),
-                career: parsed.career.trim(),
-                relationships: parsed.relationships.trim(),
-                action: parsed.action.trim(),
+                cosmicMessage: cleanDashes(parsed.cosmicMessage.trim()),
+                todaysAction: cleanDashes(parsed.todaysAction.trim()),
+                deepDiveCareer: cleanDashes(parsed.deepDiveCareer.trim()),
+                deepDiveLove: cleanDashes(parsed.deepDiveLove.trim()),
+                deepDiveSelf: cleanDashes(parsed.deepDiveSelf.trim()),
             };
         }
         return null;
@@ -80,85 +100,80 @@ function parseDailyActionGuide(raw: string): DailyActionGuideData | null {
     }
 }
 
-function parseDailyInsight(raw: string): DailyInsightData {
+function parseDailyInsight(raw: string, fallbackMessage: string): DailyInsightData | null {
+    if (!raw) return null;
     const toParse = extractJsonString(raw);
     try {
         const parsed = JSON.parse(toParse) as Record<string, unknown>;
-        const cosmicMessage = typeof parsed.cosmicMessage === 'string' && parsed.cosmicMessage.trim()
-            ? parsed.cosmicMessage.trim() : 'Trust your intuition today.';
+        if (typeof parsed.cosmicMessage !== 'string' || !parsed.cosmicMessage.trim()) {
+            return null;
+        }
+        const cosmicMessage = cleanDashes(parsed.cosmicMessage.trim());
         const energyScore = typeof parsed.energyScore === 'number' && parsed.energyScore >= 1 && parsed.energyScore <= 100
             ? Math.round(parsed.energyScore) : 50;
         const luckyHour = typeof parsed.luckyHour === 'string' && parsed.luckyHour.trim()
-            ? parsed.luckyHour.trim() : '—';
+            ? cleanDashes(parsed.luckyHour.trim()) : '—';
         const luckyColor = typeof parsed.luckyColor === 'string' && parsed.luckyColor.trim()
-            ? parsed.luckyColor.trim() : '—';
+            ? cleanDashes(parsed.luckyColor.trim()) : '—';
         return { cosmicMessage, energyScore, luckyHour, luckyColor };
     } catch {
-        // Not valid JSON: treat whole response as cosmic message only
-        return {
-            cosmicMessage: raw.trim() || 'Trust your intuition today.',
-            energyScore: 50,
-            luckyHour: '—',
-            luckyColor: '—',
-        };
+        return null;
     }
 }
+
+const getAstroMeaning = (sign: string, t: (key: string) => string) => {
+    const s = sign.toLowerCase();
+    if (s.includes('aries')) return t('astroMeaningAries');
+    if (s.includes('taurus')) return t('astroMeaningTaurus');
+    if (s.includes('gemini')) return t('astroMeaningGemini');
+    if (s.includes('cancer')) return t('astroMeaningCancer');
+    if (s.includes('leo')) return t('astroMeaningLeo');
+    if (s.includes('virgo')) return t('astroMeaningVirgo');
+    if (s.includes('libra')) return t('astroMeaningLibra');
+    if (s.includes('scorpio')) return t('astroMeaningScorpio');
+    if (s.includes('sagittarius')) return t('astroMeaningSagittarius');
+    if (s.includes('capricorn')) return t('astroMeaningCapricorn');
+    if (s.includes('aquarius')) return t('astroMeaningAquarius');
+    if (s.includes('pisces')) return t('astroMeaningPisces');
+    return t('astroMeaningDefault');
+};
+
+const getNumMeaning = (num: number, t: (key: string) => string) => {
+    const n = Number(num);
+    switch (n) {
+        case 1: return t('numMeaning1');
+        case 2: return t('numMeaning2');
+        case 3: return t('numMeaning3');
+        case 4: return t('numMeaning4');
+        case 5: return t('numMeaning5');
+        case 6: return t('numMeaning6');
+        case 7: return t('numMeaning7');
+        case 8: return t('numMeaning8');
+        case 9: return t('numMeaning9');
+        case 11: return t('numMeaning11');
+        case 22: return t('numMeaning22');
+        case 33: return t('numMeaning33');
+        default: return t('numMeaningDefault');
+    }
+};
 
 type Props = BottomTabScreenProps<MainTabParamList, 'Home'> & {
     route: { params?: MainTabParamList['Home'] & { openDailyInsight?: boolean } }
 };
 
-const MapNode = ({
-    label,
-    value,
-    angle,
-    color,
-}: {
-    label: string;
-    value: number;
-    angle: number;
-    color: string;
-}) => {
-    const radius = 80;
-    const x = Math.cos((angle * Math.PI) / 180) * radius;
-    const y = Math.sin((angle * Math.PI) / 180) * radius;
-    return (
-        <View style={[styles.mapNode, { transform: [{ translateX: x }, { translateY: y }] }]}>
-            <View style={[styles.mapNodeCircle, { borderColor: color }]}>
-                <MysticalText style={[styles.mapNodeValue, { color }]}>{value}</MysticalText>
-            </View>
-            <MysticalText variant="caption" style={styles.mapNodeLabel}>{label}</MysticalText>
-        </View>
-    );
-};
-
-const ConnectionLine = ({ angle }: { angle: number }) => (
-    <View
-        style={[
-            styles.mapLine,
-            {
-                transform: [{ rotate: `${angle}deg` }, { translateX: 35 }],
-            },
-        ]}
-    >
-        <View style={styles.mapLineGlow} />
-    </View>
-);
-
 export const HomeScreen: React.FC<Props> = ({ route, navigation }) => {
-    const { language, t } = useSettings();
+    const { language, t, isRTL } = useSettings();
     const { userProfile, numerologyResults } = useUser();
-    const { isPro } = useRevenueCat();
+    const { isPro, hasBillingIssue, presentCustomerCenter } = useRevenueCat();
+    const [billingBannerDismissed, setBillingBannerDismissed] = React.useState(false);
 
     const hasStoredReading = Boolean(numerologyResults?.reading?.trim());
-    const parentNav = navigation.getParent() as any;
-
     // ── Walkthrough ──────────────────────────────────────────────────────────
     const WALKTHROUGH_KEY = 'home_walkthrough_v2';
+    const [showWelcomeOrientation, setShowWelcomeOrientation] = React.useState(false);
     const [walkthroughStep, setWalkthroughStep] = React.useState(0);
     const [guideCardY, setGuideCardY] = React.useState(0);
     const pulseAnim = React.useRef(new Animated.Value(1)).current;
-    const guideGlowAnim = React.useRef(new Animated.Value(0)).current;
     const insets = useSafeAreaInsets();
     const SCREEN_W = Dimensions.get('window').width;
 
@@ -174,8 +189,18 @@ export const HomeScreen: React.FC<Props> = ({ route, navigation }) => {
             language: userProfile?.language ?? language,
             personalYear: numerologyResults!.personalYear ?? 0,
             dailyNumber: numerologyResults!.dailyNumber ?? 0,
+            birthdate: userProfile?.birthdate,
         };
         (parent as any)?.navigate('AnalysisComplete', params);
+    };
+
+    const openPathStep = (day?: number) => {
+        const parent = navigation.getParent();
+        if (parent) {
+            (parent as any).navigate('PathStep', day ? { day } : undefined);
+        } else {
+            (navigation as any).navigate('PathStep', day ? { day } : undefined);
+        }
     };
 
     // Use context (persistent) data as primary, route.params as fallback for fresh navigation
@@ -195,12 +220,43 @@ export const HomeScreen: React.FC<Props> = ({ route, navigation }) => {
         luckyColor: '—',
     }));
     const [loadingInsight, setLoadingInsight] = React.useState(true);
-    const moonSpin = React.useRef(new Animated.Value(0)).current;
+    /** Tarot + Personal Daily Number from daily blueprint cache or fresh daily engine (requires birthdate). */
+    const [blueprintTarotName, setBlueprintTarotName] = React.useState<string | null>(null);
+    const [blueprintPersonalNum, setBlueprintPersonalNum] = React.useState<number | null>(null);
+    const skeletonPulse = React.useRef(new Animated.Value(0.38)).current;
 
     const [dailyGuide, setDailyGuide] = React.useState<DailyActionGuideData | null>(null);
     const [loadingGuide, setLoadingGuide] = React.useState(true);
     const scrollViewRef = React.useRef<ScrollView>(null);
     const [showToolkitInfo, setShowToolkitInfo] = React.useState(false);
+    const [showForecastSheet, setShowForecastSheet] = React.useState(false);
+    const [showTarotModal, setShowTarotModal] = React.useState(false);
+    const [isTarotRevealed, setIsTarotRevealed] = React.useState(false);
+    const [showEnergyExplainModal, setShowEnergyExplainModal] = React.useState(false);
+
+    const todayDateKey = React.useMemo(() => {
+        const now = new Date();
+        return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+    }, []);
+
+    React.useEffect(() => {
+        AsyncStorage.getItem(`tarot_revealed_${todayDateKey}`).then((val) => {
+            if (val === 'true') {
+                setIsTarotRevealed(true);
+            }
+        }).catch(() => {});
+    }, [todayDateKey]);
+
+    const energyBreakdown = React.useMemo(() => {
+        const activeDailyNum = blueprintPersonalNum ?? dailyNumber ?? 1;
+        return NumerologyEngine.getDailyEnergyBreakdown(
+            lifePath,
+            activeDailyNum,
+            new Date(),
+            dailyInsight.energyScore,
+            t
+        );
+    }, [blueprintPersonalNum, dailyNumber, lifePath, dailyInsight.energyScore, t]);
 
     React.useEffect(() => {
         if (route.params?.openDailyInsight) {
@@ -208,56 +264,63 @@ export const HomeScreen: React.FC<Props> = ({ route, navigation }) => {
         }
     }, [route.params?.openDailyInsight]);
 
-    // First visit to Home only: OS notification prompt (typically right after analysis → dashboard).
-    // Later visits / language changes: reschedule reminder only if permission already granted.
+    // Fallback permission request: if the user reaches Home and notification permission is still undetermined
+    // (e.g. they left Step 1 without completing it), show the NotificationPermissionScreen with the path variant once,
+    // the first time Home is opened. Never show it more than once per install.
     React.useEffect(() => {
         let cancelled = false;
         const timer = setTimeout(async () => {
             try {
                 if (cancelled) return;
 
-                // Paying subscribers use the 08:30 subscriber-journey stack only — never reschedule generic 08:00 here.
-                if (isPro) {
-                    const prompted = await AsyncStorage.getItem(NOTIFICATION_FIRST_HOME_PROMPT_KEY);
-                    if (prompted !== '1' && !cancelled) {
-                        await AsyncStorage.setItem(NOTIFICATION_FIRST_HOME_PROMPT_KEY, '1');
+                const alreadyPrompted = await AsyncStorage.getItem(NOTIFICATION_FIRST_HOME_PROMPT_KEY);
+                if (cancelled) return;
+
+                if (alreadyPrompted === '1') {
+                    if (!isPro) {
+                        await scheduleDailyMorningReminderIfGranted(language);
                     }
+                    await scheduleStep1SkippedEveningNotification(language);
                     return;
                 }
 
-                const alreadyPrompted = await AsyncStorage.getItem(NOTIFICATION_FIRST_HOME_PROMPT_KEY);
+                // Mark immediately so it never shows more than once per install
+                await AsyncStorage.setItem(NOTIFICATION_FIRST_HOME_PROMPT_KEY, '1');
+
+                const determined = await isNotificationPermissionDetermined();
                 if (cancelled) return;
-                if (alreadyPrompted === '1') {
-                    await scheduleDailyMorningReminderIfGranted(language);
+
+                if (determined) {
+                    if (!isPro) {
+                        await scheduleDailyMorningReminderIfGranted(language);
+                    }
+                    await scheduleStep1SkippedEveningNotification(language);
                     return;
                 }
-                const granted = await requestNotificationPermissions();
-                if (!cancelled) {
-                    await AsyncStorage.setItem(NOTIFICATION_FIRST_HOME_PROMPT_KEY, '1');
-                }
-                if (granted && !cancelled) {
-                    await scheduleDailyMorningReminder(language);
-                }
-            } catch {
-                try {
-                    await AsyncStorage.setItem(NOTIFICATION_FIRST_HOME_PROMPT_KEY, '1');
-                } catch (_) {}
+
+                // Notification permission is still undetermined: show NotificationPermissionScreen with path variant
+                const parent = navigation.getParent();
+                const targetNav = parent && typeof (parent as any).navigate === 'function' ? parent : navigation;
+                (targetNav as any).navigate('NotificationPermission', { variant: 'path' });
+            } catch (err) {
+                console.warn('HomeScreen: notification fallback check failed', err);
             }
-        }, 1800);
+        }, 800);
+
         return () => {
             cancelled = true;
             clearTimeout(timer);
         };
-    }, [language, isPro]);
+    }, [language, isPro, navigation]);
 
     React.useEffect(() => {
         AsyncStorage.getItem(WALKTHROUGH_KEY)
-            .then(done => { if (!done) setTimeout(() => setWalkthroughStep(1), 900); })
+            .then(done => { if (!done) setTimeout(() => setShowWelcomeOrientation(true), 900); })
             .catch(() => {});
     }, []);
 
     React.useEffect(() => {
-        if (walkthroughStep === 2 || walkthroughStep === 3) {
+        if (walkthroughStep === 2 || walkthroughStep === 3 || walkthroughStep === 4) {
             Animated.loop(
                 Animated.sequence([
                     Animated.timing(pulseAnim, { toValue: 1.45, duration: 750, useNativeDriver: true }),
@@ -271,18 +334,27 @@ export const HomeScreen: React.FC<Props> = ({ route, navigation }) => {
     }, [walkthroughStep]);
 
     React.useEffect(() => {
-        if (walkthroughStep === 1) {
-            Animated.loop(
-                Animated.sequence([
-                    Animated.timing(guideGlowAnim, { toValue: 1, duration: 850, useNativeDriver: true }),
-                    Animated.timing(guideGlowAnim, { toValue: 0.2, duration: 850, useNativeDriver: true }),
-                ])
-            ).start();
-        } else {
-            guideGlowAnim.stopAnimation?.();
-            guideGlowAnim.setValue(0);
-        }
-    }, [walkthroughStep, guideGlowAnim]);
+        if (!loadingInsight) return;
+        const loop = Animated.loop(
+            Animated.sequence([
+                Animated.timing(skeletonPulse, {
+                    toValue: 0.92,
+                    duration: 650,
+                    useNativeDriver: true,
+                }),
+                Animated.timing(skeletonPulse, {
+                    toValue: 0.32,
+                    duration: 650,
+                    useNativeDriver: true,
+                }),
+            ]),
+        );
+        loop.start();
+        return () => {
+            loop.stop();
+            skeletonPulse.setValue(0.38);
+        };
+    }, [loadingInsight, skeletonPulse]);
 
     /** Scroll Daily Action Guide into view when step 1 opens */
     React.useEffect(() => {
@@ -306,94 +378,177 @@ export const HomeScreen: React.FC<Props> = ({ route, navigation }) => {
     useFocusEffect(
         React.useCallback(() => {
             let active = true;
-            setLoadingInsight(true);
 
-            const runMoonSpinner = Animated.loop(
-                Animated.timing(moonSpin, {
-                    toValue: 1,
-                    duration: 3200,
-                    useNativeDriver: true,
-                }),
-            );
-            moonSpin.setValue(0);
-            runMoonSpinner.start();
+            const runDailyEngine = async () => {
+                const todayKey = getTodayLocalDateKey();
+                const birthdate = (userProfile?.birthdate ?? '').trim();
+                const focusArea = userProfile?.focus ?? '';
 
-            const fetchInsight = async () => {
                 try {
-                    const focusArea = userProfile?.focus ?? '';
+                    const [lastDate, cached] = await Promise.all([
+                        getStoredLastFetchedDate(),
+                        loadDailyBlueprint(),
+                    ]);
+                    if (!active) return;
 
-                    const cached = await loadTodayOracleInsight({
-                        lifePath,
-                        language,
-                        focusArea,
-                    });
-                    if (cached?.cosmicMessage) {
-                        if (!active) return;
-                        setDailyInsight(cached);
+                    const cacheValid =
+                        lastDate === todayKey &&
+                        cached !== null &&
+                        birthdate.length > 0 &&
+                        cached.birthdate === birthdate &&
+                        cached.language === language;
+
+                    if (cacheValid && cached) {
+                        setDailyInsight({
+                            cosmicMessage: cached.insight.cosmicMessage,
+                            energyScore: cached.insight.energyScore,
+                            luckyHour: cached.insight.luckyHour,
+                            luckyColor: cached.insight.luckyColor,
+                        });
+                        setBlueprintTarotName(cached.tarotCardName);
+                        setBlueprintPersonalNum(cached.personalDailyNumber);
                         setLoadingInsight(false);
                         return;
                     }
 
-                    const live = await AIService.getDailyInsight(
-                        lifePath,
-                        language,
-                        {
-                            identity: userProfile?.identity,
-                            focus: focusArea,
-                        },
+                    if (!birthdate) {
+                        setLoadingInsight(true);
+                        setBlueprintTarotName(null);
+                        setBlueprintPersonalNum(null);
+                        try {
+                            const fetchLive = () => AIService.getDailyInsight(
+                                lifePath,
+                                language,
+                                {
+                                    identity: userProfile?.identity,
+                                    focus: focusArea,
+                                },
+                            );
+                            let live = await fetchLive();
+                            let parsed = live ? parseDailyInsight(live, t('dailyInsightFallback')) : null;
+                            if (!parsed) {
+                                console.warn('[HomeScreen] First daily insight parse failed, retrying once...');
+                                try {
+                                    live = await fetchLive();
+                                    parsed = live ? parseDailyInsight(live, t('dailyInsightFallback')) : null;
+                                } catch {
+                                    parsed = null;
+                                }
+                            }
+                            if (!active) return;
+                            setDailyInsight(parsed ?? buildLifePathFallbackInsight(lifePath, focusArea, language));
+                        } catch (error) {
+                            console.error('Daily insight (no birthdate) error:', error);
+                            if (!active) return;
+                            setDailyInsight(buildLifePathFallbackInsight(lifePath, focusArea, language));
+                        } finally {
+                            if (active) setLoadingInsight(false);
+                        }
+                        return;
+                    }
+
+                    setLoadingInsight(true);
+                    setBlueprintTarotName(null);
+                    setBlueprintPersonalNum(null);
+
+                    const personalDailyNumber = getDailyPersonalNumber(birthdate);
+                    const zodiacSign = getWesternSunSign(birthdate);
+                    const card = getDailyTarotCard(birthdate, name || t('seeker'), todayKey);
+
+                    const pathContext = getDailyGuidancePathContext(
+                        userProfile,
+                        language as any,
+                        userProfile?.identity || userProfile?.gender || useOnboardingStore.getState().gender
                     );
 
-                    if (live) {
-                        const parsed = parseDailyInsight(live);
-                        if (parsed.cosmicMessage) {
-                            await saveTodayOracleInsight(
-                                { lifePath, language, focusArea },
-                                parsed,
-                                'ai',
-                            );
-                            if (!active) return;
-                            setDailyInsight(parsed);
-                            setLoadingInsight(false);
-                            return;
+                    const personalDailyNumberMeaning = getNumMeaning(personalDailyNumber, t);
+                    const fetchDaily = () => AIService.generateDailyMessage({
+                        zodiacSign,
+                        personalDailyNumber,
+                        personalDailyNumberMeaning,
+                        tarotCardName: card.name,
+                        lifePath,
+                        language,
+                        context: { identity: userProfile?.identity, focus: focusArea },
+                        pathContext,
+                    });
+
+                    let raw = await fetchDaily();
+                    let parsedInsight = raw ? parseDailyInsight(raw, t('dailyInsightFallback')) : null;
+                    if (!parsedInsight) {
+                        console.warn('[HomeScreen] First daily message parse failed, retrying once...');
+                        try {
+                            raw = await fetchDaily();
+                            parsedInsight = raw ? parseDailyInsight(raw, t('dailyInsightFallback')) : null;
+                        } catch {
+                            parsedInsight = null;
                         }
                     }
 
-                    const hardFallback = buildLifePathFallbackInsight(lifePath, focusArea);
-                    await saveTodayOracleInsight(
-                        { lifePath, language, focusArea },
-                        hardFallback,
-                        'life-path-fallback',
-                    );
+                    const insight = parsedInsight ?? buildLifePathFallbackInsight(lifePath, focusArea, language);
+
+                    await saveDailyBlueprint(todayKey, {
+                        birthdate,
+                        language,
+                        zodiacSign,
+                        personalDailyNumber,
+                        tarotCardId: card.id,
+                        tarotCardName: card.name,
+                        insight: {
+                            cosmicMessage: insight.cosmicMessage,
+                            energyScore: insight.energyScore,
+                            luckyHour: insight.luckyHour,
+                            luckyColor: insight.luckyColor,
+                        },
+                    });
+
                     if (!active) return;
-                    setDailyInsight(hardFallback);
+                    setDailyInsight(insight);
+                    setBlueprintTarotName(card.name);
+                    setBlueprintPersonalNum(personalDailyNumber);
                 } catch (error) {
-                    console.error('Daily Oracle fallback error:', error);
-                    const hardFallback = buildLifePathFallbackInsight(lifePath, userProfile?.focus);
-                    try {
-                        await saveTodayOracleInsight(
-                            { lifePath, language, focusArea: userProfile?.focus },
-                            hardFallback,
-                            'life-path-fallback',
-                        );
-                    } catch {
-                        // noop: best-effort cache write
+                    console.error('Daily engine error:', error);
+                    if (!active) return;
+                    const fallbackInsight = buildLifePathFallbackInsight(lifePath, focusArea, language);
+                    setDailyInsight(fallbackInsight);
+                    if (birthdate) {
+                        try {
+                            const personalDailyNumber = getDailyPersonalNumber(birthdate);
+                            const card = getDailyTarotCard(birthdate, name || t('seeker'), todayKey);
+                            setBlueprintTarotName(card.name);
+                            setBlueprintPersonalNum(personalDailyNumber);
+                            await saveDailyBlueprint(todayKey, {
+                                birthdate,
+                                language,
+                                zodiacSign: getWesternSunSign(birthdate),
+                                personalDailyNumber,
+                                tarotCardId: card.id,
+                                tarotCardName: card.name,
+                                insight: {
+                                    cosmicMessage: fallbackInsight.cosmicMessage,
+                                    energyScore: fallbackInsight.energyScore,
+                                    luckyHour: fallbackInsight.luckyHour,
+                                    luckyColor: fallbackInsight.luckyColor,
+                                },
+                            });
+                        } catch {
+                            /* noop */
+                        }
+                    } else {
+                        setBlueprintTarotName(null);
+                        setBlueprintPersonalNum(null);
                     }
-                    if (!active) return;
-                    setDailyInsight(hardFallback);
                 } finally {
-                    if (!active) return;
-                    setLoadingInsight(false);
+                    if (active) setLoadingInsight(false);
                 }
             };
 
-            fetchInsight();
+            runDailyEngine();
 
             return () => {
                 active = false;
-                runMoonSpinner.stop();
-                moonSpin.stopAnimation();
             };
-        }, [lifePath, language, moonSpin, userProfile?.focus, userProfile?.identity]),
+        }, [lifePath, language, name, t, userProfile?.birthdate, userProfile?.focus, userProfile?.identity]),
     );
 
     React.useEffect(() => {
@@ -402,8 +557,8 @@ export const HomeScreen: React.FC<Props> = ({ route, navigation }) => {
             return;
         }
         const fetchGuide = async () => {
-            const todayKey = new Date().toISOString().split('T')[0];
-            const cacheKey = `daily_action_guide_${userProfile.birthdate}_${language}_${todayKey}`;
+            const todayKey = getTodayLocalDateKey();
+            const cacheKey = `daily_action_guide_v4_${userProfile.birthdate}_${language}_${todayKey}`;
             try {
                 const cached = await AsyncStorage.getItem(cacheKey);
                 if (cached) {
@@ -411,13 +566,37 @@ export const HomeScreen: React.FC<Props> = ({ route, navigation }) => {
                     setLoadingGuide(false);
                     return;
                 }
-                const raw = await AIService.getDailyActionGuide(
-                    userProfile.birthdate,
-                    language,
-                    userProfile?.identity ? { identity: userProfile.identity } : undefined,
+                const zodiacSign = getWesternSunSign(userProfile.birthdate);
+                const personalDailyNumber = getDailyPersonalNumber(userProfile.birthdate);
+                const personalDailyNumberMeaning = getNumMeaning(personalDailyNumber, t);
+                const card = getDailyTarotCard(userProfile.birthdate, name || t('seeker'), todayKey);
+                const pathContext = getDailyGuidancePathContext(
+                    userProfile,
+                    language as any,
+                    userProfile?.identity || userProfile?.gender || useOnboardingStore.getState().gender
                 );
-                if (raw) {
-                    const parsed = parseDailyActionGuide(raw);
+                const fetchGuideCall = () => AIService.getDailyActionGuide({
+                    birthdate: userProfile.birthdate,
+                    zodiacSign,
+                    dailyNumber: personalDailyNumber,
+                    dailyNumberMeaning: personalDailyNumberMeaning,
+                    tarotCardName: card.name,
+                    language,
+                    identity: userProfile?.identity || userProfile?.gender || useOnboardingStore.getState().gender,
+                    pathContext,
+                });
+                let raw = await fetchGuideCall();
+                let parsed = raw ? parseDailyActionGuide(raw) : null;
+                if (!parsed) {
+                    console.warn('[HomeScreen] First daily action guide parse failed, retrying once...');
+                    try {
+                        raw = await fetchGuideCall();
+                        parsed = raw ? parseDailyActionGuide(raw) : null;
+                    } catch {
+                        parsed = null;
+                    }
+                }
+                if (parsed && raw) {
                     setDailyGuide(parsed);
                     await AsyncStorage.setItem(cacheKey, raw);
                 }
@@ -432,9 +611,45 @@ export const HomeScreen: React.FC<Props> = ({ route, navigation }) => {
 
     const dismissWalkthrough = () => {
         setWalkthroughStep(0);
+        setShowWelcomeOrientation(false);
         AsyncStorage.setItem(WALKTHROUGH_KEY, 'true').catch(() => {});
     };
-    const advanceWalkthrough = () => setWalkthroughStep((s) => (s < 3 ? s + 1 : s));
+    const startWalkthrough = () => {
+        setShowWelcomeOrientation(false);
+        setWalkthroughStep(1);
+    };
+    const advanceWalkthrough = () => setWalkthroughStep((s) => (s < 4 ? s + 1 : s));
+
+    const orientationFeatures = [
+        {
+            title: t('welcomeOrientationDailyTitle'),
+            description: t('welcomeOrientationDailyDesc'),
+            icon: Zap,
+            color: Colors.primary,
+            backgroundColor: 'rgba(212,175,55,0.14)',
+        },
+        {
+            title: t('welcomeOrientationOracleTitle'),
+            description: t('welcomeOrientationOracleDesc'),
+            icon: MessageCircle,
+            color: Colors.secondary,
+            backgroundColor: 'rgba(155,89,182,0.14)',
+        },
+        {
+            title: t('welcomeOrientationLoveTitle'),
+            description: t('welcomeOrientationLoveDesc'),
+            icon: Heart,
+            color: '#34d399',
+            backgroundColor: 'rgba(52,211,153,0.14)',
+        },
+        {
+            title: t('welcomeOrientationForecastTitle'),
+            description: t('welcomeOrientationForecastDesc'),
+            icon: Compass,
+            color: '#8ab4ff',
+            backgroundColor: 'rgba(138,180,255,0.14)',
+        },
+    ];
 
     const today = new Date();
     const locale = localeForLanguage[language as keyof typeof localeForLanguage] || 'en-US';
@@ -443,6 +658,24 @@ export const HomeScreen: React.FC<Props> = ({ route, navigation }) => {
         month: 'long',
         day: 'numeric'
     });
+
+    const birthdateForTrinity = userProfile?.birthdate ?? '';
+    const trinityZodiac = React.useMemo(() => {
+        if (!birthdateForTrinity) return { glyph: '✦', sign: '—' };
+        return zodiacGlyphForBirthdate(birthdateForTrinity);
+    }, [birthdateForTrinity]);
+    const trinityTarotName = React.useMemo(() => {
+        if (blueprintTarotName) return blueprintTarotName;
+        if (!birthdateForTrinity) return '—';
+        return getDailyTarotCard(birthdateForTrinity, name).name;
+    }, [birthdateForTrinity, blueprintTarotName, name]);
+
+    const trinityPersonalDailyNumber = blueprintPersonalNum ?? getDailyPersonalNumber(birthdateForTrinity);
+
+    const trinityTarotMeaning = dailyGuide?.todaysAction ?? t('guidanceAndClarity');
+    const trinityAstroMeaning = getAstroMeaning(trinityZodiac.sign, t);
+    const trinityNumMeaning = getNumMeaning(trinityPersonalDailyNumber, t);
+    const dayTheme = `${trinityAstroMeaning.split(' & ')[0]} & ${trinityNumMeaning.split(' & ')[0]}`;
 
     return (
         <>
@@ -456,228 +689,199 @@ export const HomeScreen: React.FC<Props> = ({ route, navigation }) => {
                     delaysContentTouches={false}
                 >
 
-                    {/* Header Section */}
+                    {/* ── Billing Issue Alert Banner ── */}
+                    {hasBillingIssue && !billingBannerDismissed && (
+                        <TouchableOpacity
+                            style={[styles.billingBanner, isRTL && styles.billingBannerRtl]}
+                            activeOpacity={0.88}
+                            onPress={presentCustomerCenter}
+                            accessibilityRole="button"
+                            accessibilityLabel={t('billingIssueBannerText')}
+                        >
+                            <AlertTriangle color="#f59e0b" size={20} style={styles.billingBannerIcon} />
+                            <Text style={[styles.billingBannerText, isRTL && styles.billingBannerTextRtl]}>
+                                {t('billingIssueBannerText')}
+                            </Text>
+                            <TouchableOpacity
+                                onPress={() => setBillingBannerDismissed(true)}
+                                hitSlop={{ top: 12, bottom: 12, left: 12, right: 12 }}
+                                style={styles.billingBannerClose}
+                                accessibilityRole="button"
+                                accessibilityLabel={t('close')}
+                            >
+                                <X color="rgba(254, 243, 199, 0.75)" size={18} />
+                            </TouchableOpacity>
+                        </TouchableOpacity>
+                    )}
+
+                    {/* ── Header: Greeting + Cosmic Identity Badge ── */}
                     <View style={styles.header}>
-                        <MysticalText style={styles.welcomeText}>{t('welcomeBack')}</MysticalText>
+                        {(() => {
+                            const hr = new Date().getHours();
+                            const greeting = hr < 12 ? t('homeGreetingMorning') : hr < 18 ? t('homeGreetingAfternoon') : t('homeGreetingTonight');
+                            return (
+                                <MysticalText style={styles.welcomeText}>{greeting}</MysticalText>
+                            );
+                        })()}
                         <MysticalText variant="h1" style={styles.nameText}>{name || t('seeker')}</MysticalText>
+                        <CosmicIdentityBadge
+                            zodiacSign={trinityZodiac.sign}
+                            dailyNumber={trinityPersonalDailyNumber}
+                            tarotCardName={trinityTarotName}
+                            isTarotRevealed={isTarotRevealed}
+                        />
                         <MysticalText style={styles.dateText}>{formattedDate}</MysticalText>
                     </View>
 
-                    {/* Cosmic Message Section */}
-                    <GlassCard style={styles.cosmicCard}>
-                        <View style={styles.cosmicHeader}>
-                            <View style={styles.cosmicHeaderLeft}>
-                                <Sparkles color={Colors.primary} size={18} />
-                                <MysticalText variant="subtitle" style={styles.cosmicTitle}>{t('cosmicMessage')}</MysticalText>
-                            </View>
-                            <TouchableOpacity
-                                style={styles.shareIconBtn}
-                                onPress={() => {
-                                    const msg = loadingInsight
-                                        ? t('consultingStars')
-                                        : `${dailyInsight.cosmicMessage}\n\n— ${t('shareDailyMessageCta')}`;
-                                    RNShare.share({ message: msg, title: t('cosmicMessage') });
-                                }}
-                                hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
-                            >
-                                <Share2 color={Colors.primary} size={20} />
-                            </TouchableOpacity>
-                        </View>
-                        <MysticalText variant="body" style={styles.cosmicContent}>
-                            {loadingInsight ? '' : dailyInsight.cosmicMessage}
-                        </MysticalText>
-                        {loadingInsight && (
-                            <View style={styles.oracleLoadingWrap}>
-                                <Animated.View
-                                    style={{
-                                        transform: [
-                                            {
-                                                rotate: moonSpin.interpolate({
-                                                    inputRange: [0, 1],
-                                                    outputRange: ['0deg', '360deg'],
-                                                }),
-                                            },
-                                        ],
-                                    }}
-                                >
-                                    <Moon color={Colors.primary} size={24} />
-                                </Animated.View>
-                                <MysticalText style={styles.oracleLoadingText}>
-                                    האורקל מתחבר לאנרגיה שלך...
-                                </MysticalText>
-                            </View>
-                        )}
-                    </GlassCard>
+                    {/* ── 30-Day Personal Path Card (at the very top, above Cosmic Blueprint) ── */}
+                    <PathHomeCard onPress={openPathStep} />
 
-                    {/* Daily Action Guide – full for Pro, teaser for free */}
+                    <View onLayout={onGuideCardLayout} collapsable={false}>
+                    {/* Daily Trinity — Tarot, Astrology, Numerology snapshot */}
+                    <DailyTrinityCards
+                        tarotCardName={trinityTarotName}
+                        zodiacGlyph={trinityZodiac.glyph}
+                        zodiacSign={trinityZodiac.sign}
+                        personalDailyNumber={trinityPersonalDailyNumber}
+                        tarotLabel={t('homeTrinityTarot')}
+                        astrologyLabel={t('homeTrinityAstrology')}
+                        numerologyLabel={t('homeTrinityNumerology')}
+                        headerLabel={t('homeTrinityHeader')}
+                        personalDayLabel={t('homePersonalDay')}
+                        tapToRevealLabel={t('homeTapToReveal')}
+                        tarotMeaning={trinityTarotMeaning}
+                        astrologyMeaning={trinityAstroMeaning}
+                        numerologyMeaning={trinityNumMeaning}
+                        onTarotPress={() => setShowTarotModal(true)}
+                        isTarotRevealed={isTarotRevealed}
+                    />
+
+                    {/* ── Oracle Banner (replaces GlassCard cosmic message) ── */}
                     {(() => {
-                        const openPaywall = () => parentNav?.navigate('Paywall');
-                        const guideDisplayNumber = dailyGuide?.dailyNumber ?? dailyNumberForGuide(dailyNumber);
-                        const theme = loadingGuide ? '…' : (dailyGuide?.theme ?? '…');
-                        const career = loadingGuide ? t('consultingStars') : (dailyGuide?.career ?? '');
-                        const relationships = loadingGuide ? '' : (dailyGuide?.relationships ?? '');
-                        const action = loadingGuide ? '' : (dailyGuide?.action ?? '');
+                        const activePath = usePathStore.getState();
+                        const onboarding = useOnboardingStore.getState();
+                        const userGender = userProfile?.identity || userProfile?.gender || onboarding.gender || '';
 
-                        const VaultCtaInGuide = () => (
-                            <TouchableOpacity
-                                style={[styles.ctaBanner, styles.ctaInGuide]}
-                                onPress={() => navigation.navigate('Vault')}
-                                activeOpacity={0.75}
-                            >
-                                <View style={[styles.ctaIconCircle, { backgroundColor: 'rgba(52,211,153,0.15)' }]}>
-                                    <Users color="#34d399" size={18} />
-                                </View>
-                                <View style={styles.ctaBody}>
-                                    <MysticalText style={styles.ctaQuestion}>{t('ctaVaultQuestion')}</MysticalText>
-                                    <MysticalText style={[styles.ctaAction, { color: '#34d399' }]}>{t('ctaVaultAction')} →</MysticalText>
-                                </View>
-                                <ChevronRight color="rgba(255,255,255,0.2)" size={16} />
-                            </TouchableOpacity>
-                        );
+                        let focusDisplayName = (t('branchLabel_default') as string) || 'your focus';
+                        if (activePath.isStarted && !activePath.isCompleted && activePath.branch) {
+                            const branchKey = `branchLabel_${activePath.branch}` as keyof typeof t;
+                            focusDisplayName = (t(branchKey) as string) || activePath.branch;
+                        } else if (userProfile?.focus) {
+                            const fKey = `focus${userProfile.focus.charAt(0).toUpperCase() + userProfile.focus.slice(1)}` as keyof typeof t;
+                            focusDisplayName = (t(fKey) as string) || userProfile.focus;
+                        }
 
-                        const OracleCtaInGuide = () => (
-                            <TouchableOpacity
-                                style={[styles.ctaBanner, styles.ctaInGuide, styles.ctaInGuideLast]}
-                                onPress={() => navigation.navigate('Oracle', { lifePath, language })}
-                                activeOpacity={0.75}
-                            >
-                                <View style={[styles.ctaIconCircle, { backgroundColor: 'rgba(155,89,182,0.18)' }]}>
-                                    <MessageCircle color={Colors.secondary} size={18} />
-                                </View>
-                                <View style={styles.ctaBody}>
-                                    <MysticalText style={styles.ctaQuestion}>{t('ctaOracleQuestion')}</MysticalText>
-                                    <MysticalText style={[styles.ctaAction, { color: Colors.secondary }]}>{t('ctaOracleAction')} →</MysticalText>
-                                </View>
-                                <ChevronRight color="rgba(255,255,255,0.2)" size={16} />
-                            </TouchableOpacity>
-                        );
-
-                        const GuideBody = ({ embedCtas }: { embedCtas: boolean }) => (
-                            <>
-                                {/* Career */}
-                                <View style={styles.guideSection}>
-                                    <View style={[styles.guideSectionIcon, { backgroundColor: 'rgba(155,89,182,0.15)' }]}>
-                                        <Briefcase color={Colors.secondary} size={18} />
-                                    </View>
-                                    <View style={styles.guideSectionBody}>
-                                        <MysticalText style={styles.guideSectionLabel}>{t('dailyActionGuideCareer')}</MysticalText>
-                                        <MysticalText style={styles.guideSectionText}>{career}</MysticalText>
-                                    </View>
-                                </View>
-
-                                <View style={styles.guideSectionDivider} />
-
-                                {/* Relationships */}
-                                <View style={styles.guideSection}>
-                                    <View style={[styles.guideSectionIcon, { backgroundColor: 'rgba(231,76,60,0.12)' }]}>
-                                        <Heart color="#e74c3c" size={18} />
-                                    </View>
-                                    <View style={styles.guideSectionBody}>
-                                        <MysticalText style={styles.guideSectionLabel}>{t('dailyActionGuideRelationships')}</MysticalText>
-                                        <MysticalText style={styles.guideSectionText}>{relationships}</MysticalText>
-                                    </View>
-                                </View>
-
-                                {embedCtas && <VaultCtaInGuide />}
-
-                                {/* Today's Action – gold highlight */}
-                                <View style={styles.guideActionBlock}>
-                                    <View style={styles.guideActionHeader}>
-                                        <Zap color={Colors.primary} size={13} />
-                                        <MysticalText style={styles.guideActionLabel}>{t('dailyActionGuideAction')}</MysticalText>
-                                    </View>
-                                    <MysticalText style={styles.guideActionText}>{action}</MysticalText>
-                                </View>
-
-                                {embedCtas && <OracleCtaInGuide />}
-                            </>
-                        );
+                        let focusPrefixTemplate = (t('guidanceFocusPrefix') as string) || 'Focused on {{focus}}';
+                        if (language === 'Hebrew' || language === 'Arabic') {
+                            const g = (userGender || '').toLowerCase().trim();
+                            if (g === 'male') {
+                                focusPrefixTemplate = (t('guidanceFocusPrefix_masc') as string) || focusPrefixTemplate;
+                            } else if (g === 'female') {
+                                focusPrefixTemplate = (t('guidanceFocusPrefix_fem') as string) || focusPrefixTemplate;
+                            } else if (g === 'non_binary' || g === 'prefer_not_to_say' || g === 'neutral') {
+                                focusPrefixTemplate = (t('guidanceFocusPrefix_neutral') as string) || focusPrefixTemplate;
+                            }
+                        }
+                        const focusAttributionPrefix = focusPrefixTemplate.replace('{{focus}}', focusDisplayName);
 
                         return (
-                            <View style={styles.guideCardOuter} onLayout={onGuideCardLayout} collapsable={false}>
-                            <View style={[styles.guideCard, walkthroughStep === 1 && styles.guideCardHighlight]}>
-                                {/* Card header: number circle + title + theme */}
-                                <View style={styles.guideCardHeader}>
-                                    <View style={styles.guideNumberCircle}>
-                                        <MysticalText style={styles.guideNumberText}>{guideDisplayNumber}</MysticalText>
-                                    </View>
-                                    <View style={styles.guideHeaderMeta}>
-                                        <MysticalText style={styles.guideCardTitle}>{t('dailyActionGuide')}</MysticalText>
-                                        <MysticalText style={styles.guideTheme} numberOfLines={2}>{theme}</MysticalText>
-                                    </View>
-                                </View>
-
-                                <View style={styles.guideHeaderDivider} />
-
-                                {isPro ? (
-                                    <GuideBody embedCtas />
-                                ) : (
-                                    <>
-                                        <TouchableOpacity onPress={openPaywall} activeOpacity={1}>
-                                            <View style={styles.guideTeaserContent} pointerEvents="none">
-                                                <GuideBody embedCtas={false} />
-                                            </View>
-                                            <LinearGradient
-                                                colors={['rgba(10,6,18,0)', 'rgba(10,6,18,0.82)', 'rgba(10,6,18,0.97)']}
-                                                style={styles.guideTeaserGradient}
-                                                pointerEvents="none"
-                                            />
-                                            <View style={styles.guideTeaserCta} pointerEvents="none">
-                                                <Lock color={Colors.primary} size={24} />
-                                                <MysticalText style={styles.guideTeaserText}>{t('dailyGuideUnlockCta')}</MysticalText>
-                                            </View>
-                                        </TouchableOpacity>
-                                        {/* Tappable CTAs outside paywall overlay (same order as Pro) */}
-                                        <VaultCtaInGuide />
-                                        <OracleCtaInGuide />
-                                    </>
-                                )}
-                                <MysticalText style={styles.guideFooterHint}>
-                                    {t('dailyActionGuideComeBackTomorrow')}
-                                </MysticalText>
-                            </View>
-                            {walkthroughStep === 1 && (
-                                <Animated.View
-                                    style={[StyleSheet.absoluteFill, styles.guideCardGlowRing, { opacity: guideGlowAnim }]}
-                                    pointerEvents="none"
-                                />
-                            )}
-                            </View>
+                            <OracleBanner
+                                message={dailyInsight.cosmicMessage}
+                                loading={loadingInsight}
+                                zodiacSign={trinityZodiac.sign}
+                                dailyNumber={trinityPersonalDailyNumber}
+                                tarotCardName={trinityTarotName}
+                                shareLabel={t('shareDailyMessageCta')}
+                                shareTitle={t('cosmicMessage')}
+                                loadingLabel={t('consultingStars')}
+                                teaserLabels={{
+                                    career: t('dailyActionGuideCareer'),
+                                    love: t('dailyActionGuideRelationships'),
+                                    growth: t('dailyActionGuideSelfGrowth'),
+                                }}
+                                deepDiveLabel={t('readFullGuidance')}
+                                attributionPrefix={focusAttributionPrefix}
+                                career={dailyGuide?.deepDiveCareer}
+                                love={dailyGuide?.deepDiveLove}
+                                growth={dailyGuide?.deepDiveSelf}
+                                onDeepDive={() => setShowForecastSheet(true)}
+                            />
                         );
                     })()}
+
+                    {/* ── Stat Pills Row (energy, hour, colour, year) ── */}
+                    <View style={[styles.section, { marginTop: 4 }]}>
+                        <StatPillsRow
+                            energyScore={dailyInsight.energyScore}
+                            luckyHour={dailyInsight.luckyHour}
+                            luckyColor={dailyInsight.luckyColor}
+                            personalYear={personalYear}
+                            loading={loadingInsight}
+                            onEnergyPress={() => setShowEnergyExplainModal(true)}
+                            labels={{
+                                energy: t('energy').toUpperCase(),
+                                peakHour: t('peakHour').toUpperCase(),
+                                colour: t('luckyColor').toUpperCase(),
+                                personalYear: t('personalYearShort').toUpperCase(),
+                            }}
+                        />
+                    </View>
+
+                    {/* ── Oracle + Vault CTAs (two pills side-by-side) ── */}
+                    <View style={styles.ctaPillRow}>
+                        <TouchableOpacity
+                            style={styles.ctaPill}
+                            onPress={() => navigation.navigate('Oracle', { lifePath, language })}
+                            activeOpacity={0.78}
+                        >
+                            <MessageCircle color={Colors.secondary} size={15} strokeWidth={2} />
+                            <Text style={[styles.ctaPillText, { color: Colors.secondary }]}>{t('ctaOracleAction')}</Text>
+                        </TouchableOpacity>
+                        <TouchableOpacity
+                            style={styles.ctaPill}
+                            onPress={() => navigation.navigate('Vault')}
+                            activeOpacity={0.78}
+                        >
+                            <Users color="#34d399" size={15} strokeWidth={2} />
+                            <Text style={[styles.ctaPillText, { color: '#34d399' }]}>{t('ctaVaultAction')}</Text>
+                        </TouchableOpacity>
+                    </View>
+                    </View>
 
                     {/* Cosmic Toolkit Section */}
                     <View style={styles.section}>
                         <View style={styles.toolkitHeader}>
-                            <MysticalText variant="subtitle" style={[styles.sectionTitle, { marginBottom: 0 }]}>{t('toolkitTitle') || 'Cosmic Toolkit'}</MysticalText>
+                            <MysticalText variant="subtitle" style={[styles.sectionTitle, { marginBottom: 0 }]}>
+                                {t('energyToolsSectionTitle')}
+                            </MysticalText>
                             <TouchableOpacity onPress={() => setShowToolkitInfo(true)} hitSlop={10} style={styles.infoBtn}>
                                 <Info color={Colors.textSecondary} size={16} />
                             </TouchableOpacity>
                         </View>
                         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.toolkitScroll}>
+                            <TouchableOpacity style={styles.toolkitCard} onPress={() => (navigation as any).navigate('DateEnergy')}>
+                                <View style={styles.toolkitIconBox}>
+                                    <Calendar color={Colors.primary} size={24} />
+                                </View>
+                                <MysticalText style={styles.toolkitCardTitle}>{t('toolkitCardDatesTitle')}</MysticalText>
+                            </TouchableOpacity>
                             <TouchableOpacity style={styles.toolkitCard} onPress={() => (navigation as any).navigate('PhoneNumberEnergy')}>
                                 <View style={styles.toolkitIconBox}>
                                     <Phone color={Colors.primary} size={24} />
                                 </View>
-                                <MysticalText style={styles.toolkitCardTitle}>{t('toolkitCardPhoneTitle') || 'Phone Number'}</MysticalText>
-                            </TouchableOpacity>
-                            <TouchableOpacity style={styles.toolkitCard} onPress={() => (navigation as any).navigate('HomeEnergy')}>
-                                <View style={styles.toolkitIconBox}>
-                                    <Home color={Colors.primary} size={24} />
-                                </View>
-                                <MysticalText style={styles.toolkitCardTitle}>{t('toolkitCardHomeTitle') || 'Home Energy'}</MysticalText>
+                                <MysticalText style={styles.toolkitCardTitle}>{t('toolkitCardPhoneTitle')}</MysticalText>
                             </TouchableOpacity>
                             <TouchableOpacity style={styles.toolkitCard} onPress={() => (navigation as any).navigate('NameEnergy')}>
                                 <View style={styles.toolkitIconBox}>
                                     <Type color={Colors.primary} size={24} />
                                 </View>
-                                <MysticalText style={styles.toolkitCardTitle}>{t('toolkitCardNamesTitle') || 'Name Energy'}</MysticalText>
+                                <MysticalText style={styles.toolkitCardTitle}>{t('toolkitCardNamesTitle')}</MysticalText>
                             </TouchableOpacity>
-                            <TouchableOpacity style={styles.toolkitCard} onPress={() => (navigation as any).navigate('DateEnergy')}>
+                            <TouchableOpacity style={styles.toolkitCard} onPress={() => (navigation as any).navigate('HomeEnergy')}>
                                 <View style={styles.toolkitIconBox}>
-                                    <Calendar color={Colors.primary} size={24} />
+                                    <Home color={Colors.primary} size={24} />
                                 </View>
-                                <MysticalText style={styles.toolkitCardTitle}>{t('toolkitCardDatesTitle') || 'Important Dates'}</MysticalText>
+                                <MysticalText style={styles.toolkitCardTitle}>{t('toolkitCardHomeTitle')}</MysticalText>
                             </TouchableOpacity>
                         </ScrollView>
                     </View>
@@ -705,98 +909,33 @@ export const HomeScreen: React.FC<Props> = ({ route, navigation }) => {
                         </TouchableOpacity>
                     )}
 
-                    {/* Numerology Map – diagram (after View full analysis, before Your numbers) */}
-                    {(lifePath > 0 || destiny > 0 || soulUrge > 0 || personality > 0) && (
-                        <View style={styles.mapSection}>
-                            <MysticalText variant="subtitle" style={styles.mapSectionTitle}>{t('numerologyMap')}</MysticalText>
-                            <View style={styles.mapContainer}>
-                                <View style={styles.mapGraphic}>
-                                    <View style={styles.mapCoreNode}>
-                                        <View style={[styles.mapNodeCircle, styles.mapCoreCircle]}>
-                                            <MysticalText style={[styles.mapCoreValue, { lineHeight: 40 }]}>{lifePath}</MysticalText>
-                                        </View>
-                                        <MysticalText variant="caption" style={styles.mapNodeLabel}>{t('core')}</MysticalText>
-                                    </View>
-                                    <MapNode label={t('destiny')} value={destiny} angle={-90} color={Colors.secondary} />
-                                    <MapNode label={t('soulUrge')} value={soulUrge} angle={30} color="#3498db" />
-                                    <MapNode label={t('personality')} value={personality} angle={150} color="#e74c3c" />
-                                    <ConnectionLine angle={-90} />
-                                    <ConnectionLine angle={30} />
-                                    <ConnectionLine angle={150} />
+                    {/* ── Core Numbers compact row ── */}
+                    {hasStoredReading && (
+                        <TouchableOpacity
+                            style={styles.coreNumRow}
+                            onPress={onAnalysisCardPress}
+                            activeOpacity={0.78}
+                        >
+                            <Text style={styles.coreNumLabel}>{t('coreNumbersShort').toUpperCase()}</Text>
+                            <View style={styles.coreNumPills}>
+                                <View style={styles.coreNumPill}>
+                                    <Text style={styles.coreNumKey}>LP</Text>
+                                    <Text style={styles.coreNumVal}>{lifePath}</Text>
                                 </View>
-                                <View style={styles.mapLegend}>
-                                    <View style={styles.mapLegendItem}>
-                                        <View style={[styles.mapDot, { backgroundColor: Colors.secondary }]} />
-                                        <MysticalText variant="caption" style={styles.mapLegendText}>{t('destiny')}: {destiny}</MysticalText>
-                                    </View>
-                                    <View style={styles.mapLegendItem}>
-                                        <View style={[styles.mapDot, { backgroundColor: '#3498db' }]} />
-                                        <MysticalText variant="caption" style={styles.mapLegendText}>{t('soulUrge')}: {soulUrge}</MysticalText>
-                                    </View>
-                                    <View style={styles.mapLegendItem}>
-                                        <View style={[styles.mapDot, { backgroundColor: '#e74c3c' }]} />
-                                        <MysticalText variant="caption" style={styles.mapLegendText}>{t('personality')}: {personality}</MysticalText>
-                                    </View>
+                                <View style={styles.coreNumDivider} />
+                                <View style={styles.coreNumPill}>
+                                    <Text style={styles.coreNumKey}>D</Text>
+                                    <Text style={styles.coreNumVal}>{destiny}</Text>
+                                </View>
+                                <View style={styles.coreNumDivider} />
+                                <View style={styles.coreNumPill}>
+                                    <Text style={styles.coreNumKey}>SU</Text>
+                                    <Text style={styles.coreNumVal}>{soulUrge}</Text>
                                 </View>
                             </View>
-                        </View>
+                            <ChevronRight color="rgba(212,175,55,0.4)" size={16} />
+                        </TouchableOpacity>
                     )}
-
-                    {/* YOUR NUMBERS Section */}
-                    <View style={styles.section}>
-                        <MysticalText variant="subtitle" style={styles.sectionTitle}>{t('yourNumbers')}</MysticalText>
-                        <View style={styles.numbersGrid}>
-                            <NumberCard
-                                value={personalYear}
-                                label={t('personalYear')}
-                                sub={t('yearTransformation')}
-                                color={Colors.secondary}
-                            />
-                            <NumberCard
-                                value={dailyNumber}
-                                label={t('dailyNumber')}
-                                sub={t('energyToday')}
-                                color={Colors.primary}
-                            />
-                            <NumberCard
-                                value={destiny}
-                                label={t('destiny')}
-                                sub={t('soulPurpose')}
-                                color="#3498db"
-                            />
-                        </View>
-                    </View>
-
-                    {/* Daily Stats (Energy, Lucky Hour, Lucky Color) */}
-                    <View style={styles.section}>
-                        <MysticalText variant="subtitle" style={styles.sectionTitle}>{t('energyToday')}</MysticalText>
-                        <GlassCard style={styles.dailyStatsCard}>
-                            <View style={styles.dailyStatsRow}>
-                                <View style={styles.energyBlock}>
-                                    <View style={[styles.energyRing, { borderColor: Colors.primary }]}>
-                                        <MysticalText style={[styles.energyScoreText, { color: Colors.primary }]}>
-                                            {dailyInsight.energyScore}
-                                        </MysticalText>
-                                    </View>
-                                    <MysticalText variant="caption" style={styles.energyLabel}>{t('energy')}</MysticalText>
-                                </View>
-                                <View style={styles.luckyBlock}>
-                                    <GlassCard style={styles.luckyCard}>
-                                        <MysticalText variant="caption" style={styles.luckyLabel}>{t('luckyHour')}</MysticalText>
-                                        <MysticalText variant="body" style={styles.luckyValue} numberOfLines={1}>
-                                            {dailyInsight.luckyHour || '—'}
-                                        </MysticalText>
-                                    </GlassCard>
-                                    <GlassCard style={styles.luckyCard}>
-                                        <MysticalText variant="caption" style={styles.luckyLabel}>{t('luckyColor')}</MysticalText>
-                                        <MysticalText variant="body" style={styles.luckyValue} numberOfLines={2}>
-                                            {dailyInsight.luckyColor || '—'}
-                                        </MysticalText>
-                                    </GlassCard>
-                                </View>
-                            </View>
-                        </GlassCard>
-                    </View>
 
 
 
@@ -804,7 +943,132 @@ export const HomeScreen: React.FC<Props> = ({ route, navigation }) => {
             </SafeAreaView>
         </GradientBackground>
 
-        {/* ── Three-step Walkthrough Overlay ── */}
+        {/* ── Daily Forecast Bottom Sheet ── */}
+        <DailyForecastSheet
+            visible={showForecastSheet}
+            onClose={() => setShowForecastSheet(false)}
+            guide={dailyGuide ? {
+                career: dailyGuide.deepDiveCareer,
+                relationships: dailyGuide.deepDiveLove,
+                action: dailyGuide.todaysAction,
+                selfGrowth: dailyGuide.deepDiveSelf,
+                cosmicMessage: dailyGuide.cosmicMessage,
+            } : null}
+            loading={loadingGuide}
+            labels={{
+                title: t('dailyActionGuide'),
+                career: t('dailyActionGuideCareer'),
+                relationships: t('dailyActionGuideRelationships'),
+                action: t('dailyActionGuideAction'),
+                selfGrowth: t('dailyActionGuideSelfGrowth'),
+                cosmicMessage: t('dailyForecastSynthesis'),
+                close: t('close'),
+                loading: t('consultingStars'),
+                subtitle: t('dailyForecastSubtitle'),
+                footerHint: t('dailyForecastFooterHint'),
+            }}
+        />
+
+        {/* ── Daily Tarot Reveal Modal ── */}
+        <TarotRevealModal
+            visible={showTarotModal}
+            onClose={() => setShowTarotModal(false)}
+            tarotCardName={trinityTarotName}
+            isRevealed={isTarotRevealed}
+            onReveal={() => {
+                setIsTarotRevealed(true);
+                AsyncStorage.setItem(`tarot_revealed_${todayDateKey}`, 'true').catch(() => {});
+            }}
+            zodiacSign={trinityZodiac.sign}
+            personalDailyNumber={trinityPersonalDailyNumber}
+            keyword={t('guidanceAndClarity')}
+            interpretation={dailyGuide?.todaysAction ?? t('dailyTarotFallbackInterpretation')}
+            connectionText={t('tarotModalConnection')
+                .replace('{{zodiacSign}}', trinityZodiac.sign)
+                .replace('{{personalDay}}', String(trinityPersonalDailyNumber))}
+            labels={{
+                title: t('tarotModalTitle'),
+                subtitle: t('tarotModalSubtitle'),
+                astrology: t('cosmicPreviewAstrologyLabel'),
+                numerology: t('cosmicPreviewNumerologyLabel'),
+                tarot: t('cosmicPreviewTarotLabel'),
+                dayPrefix: t('dayPrefix'),
+                backButton: t('backToTodaysGuidance'),
+            }}
+        />
+
+        {/* ── Daily Energy Score Explanation Modal ── */}
+        <ScoreExplanationModal
+            visible={showEnergyExplainModal}
+            onClose={() => setShowEnergyExplainModal(false)}
+            title={t('scoreExplainTitleEnergy') || 'Daily Energy Score'}
+            score={energyBreakdown.score}
+            tierLabel={energyBreakdown.tierLabel}
+            formula={`${t('scoreExplainLifePath')} ${energyBreakdown.lifePath} × ${t('scoreExplainPersonalDay')} ${energyBreakdown.personalDailyNumber}`}
+            items={[
+                {
+                    label: t('scoreExplainLifePath'),
+                    value: energyBreakdown.lifePath,
+                    note: t('scoreExplainFormula') || 'Core Frequency',
+                },
+                {
+                    label: t('scoreExplainPersonalDay'),
+                    value: energyBreakdown.personalDailyNumber,
+                    note: t('scoreTierBalanced'),
+                },
+                {
+                    label: t('scoreExplainUniversalDay'),
+                    value: energyBreakdown.universalDay,
+                },
+            ]}
+            explanation={energyBreakdown.explanation}
+        />
+
+        {/* ── Welcome Orientation Popup ── */}
+        <Modal
+            visible={showWelcomeOrientation}
+            transparent
+            animationType="fade"
+            statusBarTranslucent
+            onRequestClose={dismissWalkthrough}
+        >
+            <View style={[styles.wtBackdrop, styles.orientationBackdrop]}>
+                <View style={styles.orientationCard}>
+                    <MysticalText variant="h2" style={styles.orientationTitle}>
+                        {t('welcomeOrientationTitle')}
+                    </MysticalText>
+                    <MysticalText style={styles.orientationSubtitle}>
+                        {t('welcomeOrientationSubtitle')}
+                    </MysticalText>
+
+                    <View style={styles.orientationFeatureList}>
+                        {orientationFeatures.map((feature) => {
+                            const Icon = feature.icon;
+                            return (
+                                <View key={feature.title} style={styles.orientationFeatureRow}>
+                                    <View style={[styles.orientationFeatureIcon, { backgroundColor: feature.backgroundColor }]}>
+                                        <Icon color={feature.color} size={19} strokeWidth={2.2} />
+                                    </View>
+                                    <View style={styles.orientationFeatureText}>
+                                        <MysticalText style={styles.orientationFeatureTitle}>{feature.title}</MysticalText>
+                                        <MysticalText style={styles.orientationFeatureDescription}>{feature.description}</MysticalText>
+                                    </View>
+                                </View>
+                            );
+                        })}
+                    </View>
+
+                    <Pressable style={styles.orientationPrimaryBtn} onPress={startWalkthrough} hitSlop={8}>
+                        <MysticalText style={styles.orientationPrimaryText}>{t('welcomeOrientationPrimary')}</MysticalText>
+                    </Pressable>
+                    <Pressable style={styles.orientationSecondaryBtn} onPress={dismissWalkthrough} hitSlop={8}>
+                        <MysticalText style={styles.orientationSecondaryText}>{t('welcomeOrientationSecondary')}</MysticalText>
+                    </Pressable>
+                </View>
+            </View>
+        </Modal>
+
+        {/* ── Welcome Orientation Guided Tour ── */}
         <Modal
             visible={walkthroughStep > 0}
             transparent
@@ -829,15 +1093,18 @@ export const HomeScreen: React.FC<Props> = ({ route, navigation }) => {
                                 <View style={[styles.wtDot, styles.wtDotActive]} />
                                 <View style={styles.wtDot} />
                                 <View style={styles.wtDot} />
+                                <View style={styles.wtDot} />
                             </View>
                             <View style={[styles.wtIconCircle, { backgroundColor: 'rgba(155,89,182,0.18)' }]}>
                                 <Zap color={Colors.secondary} size={26} />
                             </View>
-                            <MysticalText variant="h2" style={styles.wtTitle}>{t('walkthroughStep1Title')}</MysticalText>
-                            <MysticalText style={styles.wtBody}>{t('walkthroughStep1Body')}</MysticalText>
+                            <MysticalText variant="h2" style={styles.wtTitle}>{t('tourDailyTitle')}</MysticalText>
+                            <MysticalText style={styles.wtBody}>
+                                {t('tourDailyBody')}
+                            </MysticalText>
                             <View style={styles.wtBtnRow}>
                                 <Pressable style={styles.wtNextBtn} onPress={advanceWalkthrough} hitSlop={8}>
-                                    <MysticalText style={styles.wtNextText}>{t('walkthroughNext')} →</MysticalText>
+                                    <MysticalText style={styles.wtNextText}>{t('walkthroughNext')}</MysticalText>
                                 </Pressable>
                             </View>
                         </View>
@@ -864,15 +1131,18 @@ export const HomeScreen: React.FC<Props> = ({ route, navigation }) => {
                                     <View style={styles.wtDot} />
                                     <View style={[styles.wtDot, styles.wtDotActive]} />
                                     <View style={styles.wtDot} />
+                                    <View style={styles.wtDot} />
                                 </View>
                                 <View style={[styles.wtIconCircle, { backgroundColor: 'rgba(155,89,182,0.15)' }]}>
                                     <MessageCircle color="#9b59b6" size={26} />
                                 </View>
-                                <MysticalText variant="h2" style={styles.wtTitle}>{t('walkthroughStep2Title')}</MysticalText>
-                                <MysticalText style={styles.wtBody}>{t('walkthroughStep2Body')}</MysticalText>
+                                <MysticalText variant="h2" style={styles.wtTitle}>{t('tourOracleTitle')}</MysticalText>
+                                <MysticalText style={styles.wtBody}>
+                                    {t('tourOracleBody')}
+                                </MysticalText>
                                 <View style={styles.wtBtnRow}>
                                     <Pressable style={styles.wtNextBtn} onPress={advanceWalkthrough} hitSlop={8}>
-                                        <MysticalText style={styles.wtNextText}>{t('walkthroughNext')} →</MysticalText>
+                                        <MysticalText style={styles.wtNextText}>{t('walkthroughNext')}</MysticalText>
                                     </Pressable>
                                 </View>
                             </View>
@@ -881,7 +1151,7 @@ export const HomeScreen: React.FC<Props> = ({ route, navigation }) => {
                     </>
                 )}
 
-                {/* Step 3 — Vault tab */}
+                {/* Step 3 — Love tab */}
                 {walkthroughStep === 3 && (
                     <>
                         <Animated.View
@@ -900,12 +1170,54 @@ export const HomeScreen: React.FC<Props> = ({ route, navigation }) => {
                                     <View style={styles.wtDot} />
                                     <View style={styles.wtDot} />
                                     <View style={[styles.wtDot, styles.wtDotActive]} />
+                                    <View style={styles.wtDot} />
                                 </View>
                                 <View style={[styles.wtIconCircle, { backgroundColor: 'rgba(52,211,153,0.15)' }]}>
-                                    <Users color="#34d399" size={26} />
+                                    <Heart color="#34d399" size={26} />
                                 </View>
-                                <MysticalText variant="h2" style={styles.wtTitle}>{t('walkthroughStep3Title')}</MysticalText>
-                                <MysticalText style={styles.wtBody}>{t('walkthroughStep3Body')}</MysticalText>
+                                <MysticalText variant="h2" style={styles.wtTitle}>{t('tourLoveTitle')}</MysticalText>
+                                <MysticalText style={styles.wtBody}>
+                                    {t('tourLoveBody')}
+                                </MysticalText>
+                                <View style={styles.wtBtnRow}>
+                                    <Pressable style={styles.wtNextBtn} onPress={advanceWalkthrough} hitSlop={8}>
+                                        <MysticalText style={styles.wtNextText}>{t('walkthroughNext')}</MysticalText>
+                                    </Pressable>
+                                </View>
+                            </View>
+                            <View style={styles.wtArrowDown} />
+                        </View>
+                    </>
+                )}
+
+                {/* Step 4 — Forecast tab */}
+                {walkthroughStep === 4 && (
+                    <>
+                        <Animated.View
+                            style={[
+                                styles.wtForecastPulse,
+                                {
+                                    left: SCREEN_W * 0.7 - 28,
+                                    bottom: insets.bottom + 4,
+                                    transform: [{ scale: pulseAnim }],
+                                },
+                            ]}
+                        />
+                        <View style={[styles.wtStep2Wrapper, { bottom: insets.bottom + 84 }]}>
+                            <View style={styles.wtCard}>
+                                <View style={styles.wtDots}>
+                                    <View style={styles.wtDot} />
+                                    <View style={styles.wtDot} />
+                                    <View style={styles.wtDot} />
+                                    <View style={[styles.wtDot, styles.wtDotActive]} />
+                                </View>
+                                <View style={[styles.wtIconCircle, { backgroundColor: 'rgba(138,180,255,0.15)' }]}>
+                                    <Compass color="#8ab4ff" size={26} />
+                                </View>
+                                <MysticalText variant="h2" style={styles.wtTitle}>{t('tourForecastTitle')}</MysticalText>
+                                <MysticalText style={styles.wtBody}>
+                                    {t('tourForecastBody')}
+                                </MysticalText>
                                 <Pressable style={styles.wtDoneBtn} onPress={dismissWalkthrough} hitSlop={8}>
                                     <MysticalText style={styles.wtNextText}>{t('walkthroughDone')}</MysticalText>
                                 </Pressable>
@@ -928,16 +1240,18 @@ export const HomeScreen: React.FC<Props> = ({ route, navigation }) => {
             <View style={[styles.wtBackdrop, { justifyContent: 'center', paddingHorizontal: 24 }]}>
                 <View style={styles.wtCard}>
                     <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
-                        <MysticalText variant="h2" style={styles.wtTitle}>{t('toolkitTitle') || 'Numerology Toolkit'}</MysticalText>
+                        <MysticalText variant="h2" style={styles.wtTitle}>
+                            {t('energyToolsSectionTitle')}
+                        </MysticalText>
                         <TouchableOpacity onPress={() => setShowToolkitInfo(false)} hitSlop={10}>
                             <X color={Colors.textSecondary} size={24} />
                         </TouchableOpacity>
                     </View>
                     <MysticalText style={styles.wtBody}>
-                        {t('toolkitExplanation') || 'Quick tools to read the energy of numbers, names, and dates.'}
+                        {t('toolkitExplanation')}
                     </MysticalText>
                     <Pressable style={[styles.wtDoneBtn, { marginTop: 16 }]} onPress={() => setShowToolkitInfo(false)}>
-                        <MysticalText style={styles.wtNextText}>{t('continue') || 'Continue'}</MysticalText>
+                        <MysticalText style={styles.wtNextText}>{t('continue')}</MysticalText>
                     </Pressable>
                 </View>
             </View>
@@ -975,6 +1289,7 @@ const styles = StyleSheet.create({
         fontSize: 14,
         color: Colors.textSecondary,
     },
+    // trinity styles moved to DailyTrinityCards.tsx
     cosmicCard: {
         padding: 20,
         marginBottom: 30,
@@ -1008,6 +1323,16 @@ const styles = StyleSheet.create({
         fontStyle: 'italic',
         opacity: 0.9,
     },
+    cosmicSkeletonWrap: {
+        gap: 10,
+        paddingVertical: 6,
+        minHeight: 72,
+    },
+    cosmicSkeletonLine: {
+        height: 12,
+        borderRadius: 6,
+        backgroundColor: 'rgba(255,255,255,0.12)',
+    },
     oracleLoadingWrap: {
         alignItems: 'center',
         justifyContent: 'center',
@@ -1022,6 +1347,7 @@ const styles = StyleSheet.create({
     },
     // Daily Action Guide — redesigned
     guideCardOuter: {
+        position: 'relative',
         marginBottom: 24,
         borderRadius: 20,
     },
@@ -1031,6 +1357,7 @@ const styles = StyleSheet.create({
         borderWidth: 1,
         borderColor: 'rgba(155,89,182,0.22)',
         overflow: 'hidden',
+        paddingTop: 12,
     },
     guideCardHighlight: {
         borderColor: Colors.secondary,
@@ -1040,96 +1367,6 @@ const styles = StyleSheet.create({
         borderRadius: 20,
         borderWidth: 3,
         borderColor: Colors.secondary,
-    },
-    guideCardHeader: {
-        flexDirection: 'row',
-        alignItems: 'center',
-        gap: 14,
-        padding: 16,
-        paddingBottom: 14,
-    },
-    guideNumberCircle: {
-        width: 52,
-        height: 52,
-        borderRadius: 26,
-        backgroundColor: 'rgba(155,89,182,0.2)',
-        borderWidth: 1.5,
-        borderColor: 'rgba(155,89,182,0.5)',
-        alignItems: 'center',
-        justifyContent: 'center',
-        flexShrink: 0,
-        shadowColor: Colors.secondary,
-        shadowOffset: { width: 0, height: 0 },
-        shadowOpacity: 0.4,
-        shadowRadius: 8,
-        elevation: 4,
-    },
-    guideNumberText: {
-        fontSize: 24,
-        fontWeight: '800',
-        color: Colors.secondary,
-        lineHeight: 28,
-    },
-    guideHeaderMeta: {
-        flex: 1,
-    },
-    guideCardTitle: {
-        fontSize: 10,
-        fontWeight: '800',
-        letterSpacing: 2,
-        textTransform: 'uppercase',
-        color: Colors.secondary,
-        marginBottom: 4,
-        opacity: 0.8,
-    },
-    guideTheme: {
-        fontSize: 15,
-        fontWeight: '700',
-        color: Colors.primary,
-        lineHeight: 20,
-    },
-    guideHeaderDivider: {
-        height: 1,
-        backgroundColor: 'rgba(155,89,182,0.15)',
-        marginHorizontal: 16,
-        marginBottom: 4,
-    },
-    guideSection: {
-        flexDirection: 'row',
-        alignItems: 'flex-start',
-        gap: 12,
-        paddingHorizontal: 16,
-        paddingVertical: 14,
-    },
-    guideSectionIcon: {
-        width: 40,
-        height: 40,
-        borderRadius: 10,
-        alignItems: 'center',
-        justifyContent: 'center',
-        flexShrink: 0,
-        marginTop: 1,
-    },
-    guideSectionBody: {
-        flex: 1,
-    },
-    guideSectionLabel: {
-        fontSize: 10,
-        fontWeight: '700',
-        letterSpacing: 1.5,
-        textTransform: 'uppercase',
-        color: Colors.textSecondary,
-        marginBottom: 5,
-    },
-    guideSectionText: {
-        fontSize: 14,
-        lineHeight: 22,
-        color: 'rgba(255,255,255,0.88)',
-    },
-    guideSectionDivider: {
-        height: 1,
-        backgroundColor: 'rgba(255,255,255,0.05)',
-        marginHorizontal: 16,
     },
     guideActionBlock: {
         marginHorizontal: 12,
@@ -1187,7 +1424,7 @@ const styles = StyleSheet.create({
         left: 0,
         right: 0,
         bottom: 0,
-        height: 160,
+        height: 110,
     },
     guideTeaserCta: {
         position: 'absolute',
@@ -1213,113 +1450,6 @@ const styles = StyleSheet.create({
         gap: 15,
         borderLeftWidth: 4,
         borderLeftColor: Colors.primary,
-    },
-    mapSection: {
-        marginBottom: 25,
-    },
-    mapSectionTitle: {
-        fontSize: 12,
-        fontWeight: '700',
-        color: Colors.textSecondary,
-        letterSpacing: 2,
-        marginBottom: 15,
-        textTransform: 'uppercase',
-    },
-    mapContainer: {
-        paddingVertical: 30,
-        alignItems: 'center',
-        backgroundColor: 'transparent',
-    },
-    mapGraphic: {
-        width: 250,
-        height: 250,
-        justifyContent: 'center',
-        alignItems: 'center',
-        marginBottom: 20,
-    },
-    mapCoreNode: {
-        zIndex: 10,
-        alignItems: 'center',
-    },
-    mapNodeCircle: {
-        width: 50,
-        height: 50,
-        borderRadius: 25,
-        borderWidth: 2,
-        borderColor: 'rgba(255,255,255,0.2)',
-        backgroundColor: Colors.background,
-        justifyContent: 'center',
-        alignItems: 'center',
-    },
-    mapCoreCircle: {
-        width: 70,
-        height: 70,
-        borderRadius: 35,
-        borderColor: Colors.primary,
-        borderWidth: 2,
-        shadowColor: Colors.primary,
-        shadowOffset: { width: 0, height: 0 },
-        shadowOpacity: 0.85,
-        shadowRadius: 20,
-        elevation: 12,
-    },
-    mapCoreValue: {
-        fontSize: 32,
-        fontWeight: '700',
-        color: Colors.primary,
-    },
-    mapNode: {
-        position: 'absolute',
-        alignItems: 'center',
-    },
-    mapNodeValue: {
-        fontSize: 18,
-        fontWeight: '700',
-    },
-    mapNodeLabel: {
-        marginTop: 4,
-        fontSize: 9,
-    },
-    mapLine: {
-        position: 'absolute',
-        width: 40,
-        height: 4,
-        justifyContent: 'center',
-        alignItems: 'center',
-    },
-    mapLineGlow: {
-        position: 'absolute',
-        width: 40,
-        height: 4,
-        borderRadius: 2,
-        backgroundColor: 'rgba(212, 175, 55, 0.5)',
-        shadowColor: Colors.primary,
-        shadowOffset: { width: 0, height: 0 },
-        shadowOpacity: 0.8,
-        shadowRadius: 6,
-        elevation: 2,
-    },
-    mapLegend: {
-        flexDirection: 'row',
-        flexWrap: 'wrap',
-        justifyContent: 'center',
-        gap: 15,
-        marginTop: 10,
-        paddingHorizontal: 20,
-    },
-    mapLegendItem: {
-        flexDirection: 'row',
-        alignItems: 'center',
-        gap: 6,
-    },
-    mapDot: {
-        width: 8,
-        height: 8,
-        borderRadius: 4,
-    },
-    mapLegendText: {
-        fontSize: 10,
-        color: Colors.textSecondary,
     },
     section: { marginBottom: 25 },
     sectionTitle: {
@@ -1520,6 +1650,95 @@ const styles = StyleSheet.create({
     wtBackdropLight: {
         backgroundColor: 'rgba(5,0,20,0.55)',
     },
+    orientationBackdrop: {
+        justifyContent: 'center',
+        paddingHorizontal: 22,
+    },
+    orientationCard: {
+        width: '100%',
+        backgroundColor: '#0f0820',
+        borderRadius: 22,
+        borderWidth: 1,
+        borderColor: 'rgba(212,175,55,0.28)',
+        paddingHorizontal: 22,
+        paddingTop: 24,
+        paddingBottom: 18,
+        shadowColor: '#000',
+        shadowOffset: { width: 0, height: 12 },
+        shadowOpacity: 0.5,
+        shadowRadius: 24,
+        elevation: 14,
+    },
+    orientationTitle: {
+        fontSize: 22,
+        lineHeight: 29,
+        fontWeight: '800',
+        color: Colors.primary,
+        marginBottom: 8,
+    },
+    orientationSubtitle: {
+        fontSize: 14,
+        lineHeight: 22,
+        color: 'rgba(255,255,255,0.74)',
+        marginBottom: 18,
+    },
+    orientationFeatureList: {
+        gap: 14,
+        marginBottom: 22,
+    },
+    orientationFeatureRow: {
+        flexDirection: 'row',
+        gap: 12,
+        alignItems: 'flex-start',
+    },
+    orientationFeatureIcon: {
+        width: 38,
+        height: 38,
+        borderRadius: 19,
+        alignItems: 'center',
+        justifyContent: 'center',
+        flexShrink: 0,
+    },
+    orientationFeatureText: {
+        flex: 1,
+        paddingTop: 1,
+    },
+    orientationFeatureTitle: {
+        fontSize: 15,
+        lineHeight: 20,
+        fontWeight: '800',
+        color: Colors.text,
+        marginBottom: 2,
+    },
+    orientationFeatureDescription: {
+        fontSize: 13,
+        lineHeight: 19,
+        color: 'rgba(255,255,255,0.64)',
+    },
+    orientationPrimaryBtn: {
+        backgroundColor: 'rgba(212,175,55,0.15)',
+        borderRadius: 14,
+        paddingVertical: 14,
+        alignItems: 'center',
+        borderWidth: 1,
+        borderColor: 'rgba(212,175,55,0.38)',
+    },
+    orientationPrimaryText: {
+        fontSize: 15,
+        lineHeight: 20,
+        fontWeight: '800',
+        color: Colors.primary,
+    },
+    orientationSecondaryBtn: {
+        paddingVertical: 14,
+        alignItems: 'center',
+    },
+    orientationSecondaryText: {
+        fontSize: 14,
+        lineHeight: 19,
+        fontWeight: '600',
+        color: 'rgba(255,255,255,0.56)',
+    },
     wtSkipBtn: {
         position: 'absolute',
         right: 20,
@@ -1646,5 +1865,120 @@ const styles = StyleSheet.create({
         borderWidth: 2.5,
         borderColor: '#34d399',
         backgroundColor: 'rgba(52,211,153,0.12)',
+    },
+    wtForecastPulse: {
+        position: 'absolute',
+        width: 56,
+        height: 56,
+        borderRadius: 28,
+        borderWidth: 2.5,
+        borderColor: '#8ab4ff',
+        backgroundColor: 'rgba(138,180,255,0.12)',
+    },
+
+    // ── Two-pill CTA row ──
+    ctaPillRow: {
+        flexDirection: 'row',
+        gap: 10,
+        marginHorizontal: 16,
+        marginBottom: 16,
+        marginTop: 4,
+    },
+    ctaPill: {
+        flex: 1,
+        flexDirection: 'row',
+        alignItems: 'center',
+        justifyContent: 'center',
+        gap: 7,
+        paddingVertical: 11,
+        paddingHorizontal: 12,
+        borderRadius: 12,
+        borderWidth: 1,
+        borderColor: 'rgba(255,255,255,0.1)',
+        backgroundColor: 'rgba(255,255,255,0.05)',
+    },
+    ctaPillText: {
+        fontSize: 12,
+        fontWeight: '700',
+        letterSpacing: 0.2,
+    },
+
+    // ── Core Numbers compact row ──
+    coreNumRow: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        justifyContent: 'space-between',
+        marginHorizontal: 16,
+        marginBottom: 20,
+        paddingVertical: 12,
+        paddingHorizontal: 16,
+        borderRadius: 14,
+        borderWidth: 1,
+        borderColor: 'rgba(212,175,55,0.18)',
+        backgroundColor: 'rgba(212,175,55,0.04)',
+    },
+    coreNumLabel: {
+        fontSize: 8,
+        fontWeight: '900',
+        letterSpacing: 1.8,
+        color: 'rgba(212,175,55,0.45)',
+    },
+    coreNumPills: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: 10,
+    },
+    coreNumPill: {
+        alignItems: 'center',
+        gap: 2,
+    },
+    coreNumKey: {
+        fontSize: 8,
+        fontWeight: '700',
+        color: 'rgba(255,255,255,0.3)',
+        letterSpacing: 0.5,
+    },
+    coreNumVal: {
+        fontSize: 15,
+        fontWeight: '800',
+        color: 'rgba(240,235,255,0.88)',
+    },
+    coreNumDivider: {
+        width: 1,
+        height: 22,
+        backgroundColor: 'rgba(255,255,255,0.1)',
+    },
+    billingBanner: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        backgroundColor: 'rgba(245, 158, 11, 0.12)',
+        borderColor: 'rgba(245, 158, 11, 0.45)',
+        borderWidth: 1,
+        borderRadius: 14,
+        paddingVertical: 12,
+        paddingHorizontal: 14,
+        marginBottom: 16,
+        gap: 10,
+    },
+    billingBannerRtl: {
+        flexDirection: 'row-reverse',
+    },
+    billingBannerIcon: {
+        flexShrink: 0,
+    },
+    billingBannerText: {
+        flex: 1,
+        color: '#fef3c7',
+        fontSize: 13,
+        lineHeight: 18,
+        fontWeight: '600',
+    },
+    billingBannerTextRtl: {
+        textAlign: 'right',
+        writingDirection: 'rtl',
+    },
+    billingBannerClose: {
+        padding: 2,
+        flexShrink: 0,
     },
 });

@@ -12,7 +12,14 @@ export type RootStackParamList = {
     Challenge: undefined;
     AIConsent: { userData: any };
     LoadingAnalysis: undefined;
-    Analysis: undefined;
+    /** Cosmic preview after onboarding; params optional when reopening from Paywall (uses in-memory cache). */
+    Analysis: {
+        astrologyTeaser?: string;
+        numerologyTeaser?: string;
+        tarotTeaser?: string;
+        birthDate?: string;
+        lifePathNumber?: number;
+    };
     Calculating: { userData: any };
     AnalysisComplete: {
         reading: string;
@@ -23,7 +30,25 @@ export type RootStackParamList = {
         language: string;
         personalYear: number | string;
         dailyNumber: number | string;
+        /** For zodiac + deterministic tarot hero (optional; falls back to saved profile). */
+        birthdate?: string;
+        name?: string;
+        /** Structured teasers from Gemini (same content as `reading` split into three paragraphs when present). */
+        cosmicTeasers?: {
+            astrologyTeaser: string;
+            numerologyTeaser: string;
+            tarotTeaser: string;
+        };
+        astrologyTeaser?: string;
+        numerologyTeaser?: string;
+        tarotTeaser?: string;
+        /** When true, "Enter My Sanctuary" routes to NotificationPermission before MainTabs (post-Calculating onboarding). */
+        promptForNotifications?: boolean;
     };
+    /** Soft ask for push notifications after onboarding; params are passed through to MainTabs. */
+    NotificationPermission?: (Partial<RootStackParamList['MainTabs']> & {
+        variant?: 'path' | 'onboarding' | 'evening';
+    }) | undefined;
     MainTabs: {
         reading: string;
         lifePath: number | string;
@@ -35,6 +60,14 @@ export type RootStackParamList = {
         dailyNumber: number | string;
     };
     ConnectionReading: { connectionId: string };
+    PathStep?: {
+        day?: number;
+        fromOnboarding?: boolean;
+        mainParams?: Partial<RootStackParamList['MainTabs']>;
+    };
+    Milestone: {
+        day: number;
+    };
     PhoneNumberEnergy: undefined;
     NameEnergy: undefined;
     DateEnergy: undefined;

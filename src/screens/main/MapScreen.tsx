@@ -132,10 +132,10 @@ export const MapScreen: React.FC<Props> = ({ navigation }) => {
 
                         <View style={styles.grid}>
                             <ToolkitCard
-                                icon={Home}
-                                titleKey="toolkitCardHomeTitle"
-                                descKey="toolkitCardHomeDesc"
-                                onPress={openHomeEnergy}
+                                icon={Calendar}
+                                titleKey="toolkitCardDatesTitle"
+                                descKey="toolkitCardDatesDesc"
+                                onPress={openDateEnergy}
                             />
                             <ToolkitCard
                                 icon={Phone}
@@ -150,10 +150,10 @@ export const MapScreen: React.FC<Props> = ({ navigation }) => {
                                 onPress={openNameEnergy}
                             />
                             <ToolkitCard
-                                icon={Calendar}
-                                titleKey="toolkitCardDatesTitle"
-                                descKey="toolkitCardDatesDesc"
-                                onPress={openDateEnergy}
+                                icon={Home}
+                                titleKey="toolkitCardHomeTitle"
+                                descKey="toolkitCardHomeDesc"
+                                onPress={openHomeEnergy}
                             />
                         </View>
                     </View>

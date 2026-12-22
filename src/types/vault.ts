@@ -15,4 +15,5 @@ export interface SavedConnection {
     birthdate: string;
     relationshipType: RelationshipType;
     cachedReading?: string;
+    score?: number;
 }

@@ -11,6 +11,8 @@ interface VaultContextType {
     removeConnection: (id: string) => Promise<void>;
     updateConnection: (id: string, partial: Partial<SavedConnection>) => Promise<void>;
     getConnectionById: (id: string) => SavedConnection | undefined;
+    /** Clears in-memory vault after account deletion (storage already removed). */
+    resetVault: () => void;
 }
 
 const VaultContext = createContext<VaultContextType | undefined>(undefined);
@@ -38,7 +40,21 @@ export const VaultProvider: React.FC<VaultProviderProps> = ({ children }) => {
                 if (raw) {
                     const parsed = JSON.parse(raw);
                     if (Array.isArray(parsed)) {
-                        setConnections(parsed);
+                        const validated = parsed.map((conn: SavedConnection) => {
+                            if (conn.score === undefined && conn.cachedReading) {
+                                try {
+                                    let text = conn.cachedReading.trim();
+                                    const jsonMatch = text.match(/```(?:json)?\s*([\s\S]*?)```/);
+                                    if (jsonMatch) text = jsonMatch[1].trim();
+                                    const o = JSON.parse(text);
+                                    if (o && typeof o.score === 'number' && o.score >= 1 && o.score <= 100) {
+                                        return { ...conn, score: Math.round(o.score) };
+                                    }
+                                } catch {}
+                            }
+                            return conn;
+                        });
+                        setConnections(validated);
                     }
                 }
             } catch (e) {
@@ -75,6 +91,10 @@ export const VaultProvider: React.FC<VaultProviderProps> = ({ children }) => {
 
     const getConnectionById = useCallback((id: string) => connections.find((c) => c.id === id), [connections]);
 
+    const resetVault = useCallback(() => {
+        setConnections([]);
+    }, []);
+
     const value = useMemo(() => ({
         connections,
         isLoading,
@@ -82,7 +102,8 @@ export const VaultProvider: React.FC<VaultProviderProps> = ({ children }) => {
         removeConnection,
         updateConnection,
         getConnectionById,
-    }), [connections, isLoading, addConnection, removeConnection, updateConnection, getConnectionById]);
+        resetVault,
+    }), [connections, isLoading, addConnection, removeConnection, updateConnection, getConnectionById, resetVault]);
 
     return (
         <VaultContext.Provider value={value}>

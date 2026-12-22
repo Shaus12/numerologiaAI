@@ -7,16 +7,29 @@ import { MysticalText } from '../../components/ui/MysticalText';
 import { GlassCard } from '../../components/ui/GlassCard';
 import { Button } from '../../components/ui/Button';
 import { Colors } from '../../constants/Colors';
-import { Send, Sparkles, Lock, ArrowLeft, Share, History, X } from 'lucide-react-native';
+import { Send, Sparkles, Lock, ArrowLeft, Share, History, X, RefreshCcw } from 'lucide-react-native';
 import { Share as RNShare } from 'react-native';
 import Purchases, { PurchasesPackage } from 'react-native-purchases';
+import { LinearGradient } from 'expo-linear-gradient';
 import { AIService } from '../../services/ai';
+import { getAppPersonalDayMeaning } from '../../services/aiPromptRules';
 import { useSettings } from '../../context/SettingsContext';
+import { zodiacGlyphForBirthdate } from '../../utils/cosmicHeroBadges';
+import {
+    getDeterministicDailyCosmic,
+    getDailyCosmicSnapshot,
+    formatCardWithNaturalArticle,
+    DailyCosmicSnapshot,
+} from '../../utils/dailyCosmic';
 import { useRevenueCat } from '../../context/RevenueCatContext';
 import { useUser } from '../../context/UserContext';
+import { useOnboardingStore } from '../../../store/onboardingStore';
+import { usePathStore, type PathCheckIn } from '../../../store/pathStore';
+import { getDailyGuidancePathContext } from '../../utils/pathPersonalizationStorage';
+import { getPersonalizedOracleGreeting, getPersonalizedOraclePrompts } from '../../utils/oraclePersonalization';
 import { BottomTabScreenProps } from '@react-navigation/bottom-tabs';
 import { MainTabParamList, RootStackParamList } from '../../navigation/types';
-import { CompositeScreenProps } from '@react-navigation/native';
+import { CompositeScreenProps, useFocusEffect } from '@react-navigation/native';
 import { StackScreenProps } from '@react-navigation/stack';
 
 type Props = CompositeScreenProps<
@@ -37,9 +50,84 @@ export const OracleScreen: React.FC<Props> = ({ route, navigation }) => {
 
     // Use context (persistent) data as primary, route.params as fallback
     const lifePath = numerologyResults?.lifePath ?? route.params?.lifePath ?? 0;
+    const birthdate = userProfile?.birthdate || '';
+    const lp = typeof lifePath === 'number' ? lifePath : parseInt(String(lifePath).replace(/\D/g, ''), 10) || 1;
+
+    // Single source of truth for daily cosmic data (tarot draw + personal daily number)
+    const [cosmicData, setCosmicData] = useState<DailyCosmicSnapshot>(() =>
+        getDeterministicDailyCosmic(birthdate, userProfile?.name)
+    );
+
+    useEffect(() => {
+        setCosmicData(getDeterministicDailyCosmic(birthdate, userProfile?.name));
+    }, [birthdate, userProfile?.name]);
+
+    useFocusEffect(
+        React.useCallback(() => {
+            let active = true;
+            getDailyCosmicSnapshot(userProfile).then((snapshot) => {
+                if (active) {
+                    setCosmicData(snapshot);
+                }
+            });
+            return () => {
+                active = false;
+            };
+        }, [userProfile])
+    );
+
+    const dailyTarotCard = cosmicData.tarotCardName || 'a mystic card';
+    const dailyNum = cosmicData.personalDailyNumber;
+    const zodiacSign = (cosmicData.zodiacSign && cosmicData.zodiacSign !== '—')
+        ? cosmicData.zodiacSign
+        : (birthdate ? zodiacGlyphForBirthdate(birthdate).sign : 'your star');
+
+    const formattedCard = formatCardWithNaturalArticle(dailyTarotCard);
+
+    const userGender = userProfile?.identity || userProfile?.gender || useOnboardingStore.getState().gender;
+    const pathCurrentDay = usePathStore((s) => s.currentDay);
+    const pathBranch = usePathStore((s) => s.branch);
+    const pathCheckIns = usePathStore((s) => s.checkIns);
+
+    const pathContext = React.useMemo(() => {
+        return getDailyGuidancePathContext(userProfile, language as any, userGender);
+    }, [userProfile, language, userGender, pathCurrentDay, pathBranch, pathCheckIns]);
+
+    const latestReflection = React.useMemo(() => {
+        const allCheckIns = Object.values(pathCheckIns) as PathCheckIn[];
+        const latestWithText = allCheckIns
+            .filter((ci) => (ci.stepAnswer && ci.stepAnswer.trim().length > 0) || (ci.text && ci.text.trim().length > 0))
+            .sort((a, b) => b.day - a.day)[0];
+        return latestWithText?.stepAnswer?.trim() || latestWithText?.text?.trim();
+    }, [pathCheckIns]);
+
+    const getDynamicGreeting = () => {
+        return getPersonalizedOracleGreeting({
+            language: language as any,
+            gender: userGender,
+            pathContext,
+            formattedCard,
+            dailyNum,
+            zodiacSign,
+            userProfile,
+        });
+    };
+
+    const suggestedQuestions = React.useMemo(() => {
+        return getPersonalizedOraclePrompts({
+            language: language as any,
+            pathContext,
+            hasRecentCheckIn: Boolean(latestReflection),
+            gender: userGender,
+            formattedCard,
+            dailyNum,
+            zodiacSign,
+            userProfile,
+        });
+    }, [language, pathContext, latestReflection, userGender, formattedCard, dailyNum, zodiacSign, userProfile]);
 
     const [messages, setMessages] = useState<Message[]>([
-        { id: '1', text: t('oracleGreeting'), sender: 'oracle' }
+        { id: '1', text: getDynamicGreeting(), sender: 'oracle' }
     ]);
     const [input, setInput] = useState('');
     const [loading, setLoading] = useState(false);
@@ -49,9 +137,9 @@ export const OracleScreen: React.FC<Props> = ({ route, navigation }) => {
 
     useEffect(() => {
         setMessages(prev => prev.map((m, i) =>
-            i === 0 && m.sender === 'oracle' ? { ...m, text: t('oracleGreeting') } : m
+            i === 0 && m.sender === 'oracle' ? { ...m, text: getDynamicGreeting() } : m
         ));
-    }, [language, t]);
+    }, [language, t, birthdate, dailyTarotCard, dailyNum, zodiacSign, pathContext]);
 
     useEffect(() => {
         loadHistory();
@@ -91,6 +179,13 @@ export const OracleScreen: React.FC<Props> = ({ route, navigation }) => {
         }
     };
 
+    const handleRestartConversation = () => {
+        if (loading) return;
+        setMessages([{ id: Date.now().toString(), text: getDynamicGreeting(), sender: 'oracle' }]);
+        setInput('');
+        setCooldown(false);
+    };
+
     const handleSend = async (text: string) => {
         const isInputEmpty = !text.trim();
 
@@ -110,14 +205,24 @@ export const OracleScreen: React.FC<Props> = ({ route, navigation }) => {
         }, 500);
 
         try {
-            const personalization = (userProfile?.identity || userProfile?.focus || userProfile?.challenge)
+            const personalization = (userGender || userProfile?.focus || userProfile?.challenge)
                 ? {
-                    identity: userProfile?.identity,
+                    identity: userGender,
                     focus: userProfile?.focus,
                     challenge: userProfile?.challenge,
                 }
                 : undefined;
-            const response = await AIService.generateOracleResponse(text, lifePath, language, personalization);
+            const dailyMeaning = getAppPersonalDayMeaning(dailyNum, language as any);
+            const dailyContext = birthdate ? { zodiacSign, dailyNumber: dailyNum, dailyTarotCard, dailyNumberMeaning: dailyMeaning } : undefined;
+            const response = await AIService.generateOracleResponse(
+                text,
+                lifePath,
+                language,
+                personalization,
+                dailyContext,
+                history,
+                pathContext
+            );
             const oracleMsg: Message = { id: (Date.now() + 1).toString(), text: response, sender: 'oracle' };
             setMessages(prev => [...prev, oracleMsg]);
             saveToHistory(text, response);
@@ -147,12 +252,12 @@ export const OracleScreen: React.FC<Props> = ({ route, navigation }) => {
     }
 
     return (
-        <GradientBackground>
+        <LinearGradient colors={['#0B0515', '#1A0B2E']} style={styles.mainGradient}>
             <SafeAreaView style={styles.safe} edges={['top', 'left', 'right']}>
                 <KeyboardAvoidingView
                     behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
                     style={styles.keyboardView}
-                    keyboardVerticalOffset={Platform.OS === 'ios' ? 90 : 0}
+                    keyboardVerticalOffset={0}
                 >
                     <View style={{ flex: 1 }}>
                         <View style={styles.header}>
@@ -164,10 +269,19 @@ export const OracleScreen: React.FC<Props> = ({ route, navigation }) => {
                                 <History color={Colors.textSecondary} size={24} />
                             </TouchableOpacity>
                             <View style={styles.headerTitle}>
-                                <Sparkles color={Colors.primary} size={24} />
+                                <Sparkles color="#d4af37" size={24} />
                                 <MysticalText variant="h2">{t('tabOracle')}</MysticalText>
                             </View>
-                            <View style={{ width: 24 }} />
+                            <TouchableOpacity
+                                onPress={handleRestartConversation}
+                                style={[styles.headerIconBtn, loading && styles.headerIconDisabled]}
+                                hitSlop={{ top: 15, bottom: 15, left: 15, right: 15 }}
+                                disabled={loading}
+                                accessibilityRole="button"
+                                accessibilityLabel="Restart Oracle conversation"
+                            >
+                                <RefreshCcw color={Colors.textSecondary} size={20} />
+                            </TouchableOpacity>
                         </View>
 
                         <ScrollView
@@ -183,43 +297,58 @@ export const OracleScreen: React.FC<Props> = ({ route, navigation }) => {
                                     styles.messageWrapper,
                                     msg.sender === 'user' ? styles.userWrapper : styles.oracleWrapper
                                 ]}>
-                                    <GlassCard style={[
+                                    {msg.sender === 'oracle' && (
+                                        <View style={styles.oracleAvatar}>
+                                            <Sparkles color="#d4af37" size={16} />
+                                        </View>
+                                    )}
+                                    <View style={[
                                         styles.messageCard,
                                         msg.sender === 'user' ? styles.userCard : styles.oracleCard
                                     ]}>
-                                        <MysticalText style={styles.messageText}>{msg.text}</MysticalText>
+                                        <MysticalText style={[
+                                            styles.messageText,
+                                            msg.sender === 'user' && { color: '#000' }
+                                        ]}>{msg.text}</MysticalText>
                                         {msg.sender === 'oracle' && msg.id !== '1' && (
                                             <TouchableOpacity
                                                 style={styles.shareBtn}
                                                 onPress={() => handleShare(msg.text)}
                                             >
-                                                <Share size={14} color={Colors.textSecondary} />
+                                                <Share size={14} color="rgba(212,175,55,0.7)" />
                                             </TouchableOpacity>
                                         )}
-                                    </GlassCard>
+                                    </View>
                                 </View>
                             ))}
                             {loading && (
-                                <View style={styles.oracleWrapper}>
-                                    <GlassCard style={styles.oracleCard}>
+                                <View style={[styles.messageWrapper, styles.oracleWrapper]}>
+                                    <View style={styles.oracleAvatar}>
+                                        <Sparkles color="#d4af37" size={16} />
+                                    </View>
+                                    <View style={[styles.messageCard, styles.oracleCard]}>
                                         <MysticalText style={styles.messageText}>{t('oracleChanneling')}</MysticalText>
-                                    </GlassCard>
+                                    </View>
                                 </View>
                             )}
                         </ScrollView>
 
-                        <View style={styles.inputArea}>
-                            <View style={styles.presets}>
-                                <PresetBtn text={t('presetAnalysis')} onPress={() => handleSend("Give me a full numerological analysis.")} />
-                                <PresetBtn text={t('presetLove')} onPress={() => handleSend("What does my love life look like?")} />
-                                <PresetBtn text={t('presetCareer')} onPress={() => handleSend("What is my ideal career path?")} />
-                            </View>
+                        <View style={styles.inputAreaWrapper}>
+                            <ScrollView
+                                horizontal
+                                showsHorizontalScrollIndicator={false}
+                                contentContainerStyle={styles.magicCardsContainer}
+                            >
+                                {suggestedQuestions.map((q, i) => (
+                                    <MagicCard key={i} text={q} onPress={() => handleSend(q)} />
+                                ))}
+                            </ScrollView>
 
-                            <View style={styles.inputContainer}>
+                            <View style={styles.floatingInputPill}>
                                 <View style={styles.inputWrapper}>
                                     <TextInput
-                                        style={styles.input}
-                                        placeholder={t('inputPlaceholder')}
+                                        style={styles.pillInput}
+                                        placeholder={`✨ ${t('oracleAskUniverse')}`}
                                         placeholderTextColor="rgba(255,255,255,0.4)"
                                         value={input}
                                         onChangeText={setInput}
@@ -228,16 +357,16 @@ export const OracleScreen: React.FC<Props> = ({ route, navigation }) => {
                                     />
                                     {(loading || cooldown) && (
                                         <MysticalText variant="caption" style={styles.statusInfo}>
-                                            {loading ? "Thinking..." : "One moment..."}
+                                            {loading ? t('oracleChanneling') : t('oracleOneMoment')}
                                         </MysticalText>
                                     )}
                                 </View>
                                 <TouchableOpacity
-                                    style={[styles.sendBtn, (loading || cooldown || !input.trim()) && styles.sendBtnDisabled]}
+                                    style={[styles.glowSendBtn, (loading || cooldown || !input.trim()) && styles.sendBtnDisabled]}
                                     onPress={() => handleSend(input)}
                                     disabled={loading || cooldown || !input.trim()}
                                 >
-                                    <Send color={loading || cooldown || !input.trim() ? "rgba(10, 6, 18, 0.3)" : "#0a0612"} size={20} />
+                                    <Send color={loading || cooldown || !input.trim() ? "rgba(10, 6, 18, 0.3)" : "#0B0515"} size={20} />
                                 </TouchableOpacity>
                             </View>
                         </View>
@@ -283,7 +412,7 @@ export const OracleScreen: React.FC<Props> = ({ route, navigation }) => {
                     </View>
                 </Modal>
             </SafeAreaView>
-        </GradientBackground>
+        </LinearGradient>
     );
 };
 
@@ -334,102 +463,150 @@ const OraclePaywallOverlay = ({ onBack, navigation }: { onBack: () => void; navi
 };
 
 
-const PresetBtn = ({ text, onPress }: { text: string; onPress: () => void }) => (
-    <TouchableOpacity style={styles.presetBtn} onPress={onPress}>
-        <MysticalText variant="caption" style={styles.presetText}>{text}</MysticalText>
+const MagicCard = ({ text, onPress }: { text: string; onPress: () => void }) => (
+    <TouchableOpacity style={styles.magicCard} onPress={onPress} activeOpacity={0.8}>
+        <LinearGradient
+            colors={['rgba(212,175,55,0.15)', 'rgba(212,175,55,0.02)']}
+            style={StyleSheet.absoluteFill}
+            start={{ x: 0, y: 0 }}
+            end={{ x: 1, y: 1 }}
+        />
+        <MysticalText style={styles.magicCardText} numberOfLines={2}>{text}</MysticalText>
     </TouchableOpacity>
 );
 
 const styles = StyleSheet.create({
+    mainGradient: { flex: 1 },
     safe: { flex: 1 },
     keyboardView: { flex: 1 },
     header: {
         flexDirection: 'row',
         alignItems: 'center',
-        justifyContent: 'center',
+        justifyContent: 'space-between',
         gap: 10,
+        paddingHorizontal: 16,
         paddingVertical: 15,
         borderBottomWidth: 1,
-        borderBottomColor: 'rgba(255,255,255,0.05)',
+        borderBottomColor: 'rgba(212,175,55,0.1)',
+        backgroundColor: 'rgba(11,5,21,0.6)',
     },
     chatArea: { flex: 1 },
-    chatContent: { padding: 20 },
+    chatContent: { padding: 20, paddingBottom: 40 },
     messageWrapper: {
-        marginBottom: 15,
+        marginBottom: 20,
         maxWidth: '85%',
+        flexDirection: 'row',
+        alignItems: 'flex-end',
     },
-    userWrapper: { alignSelf: 'flex-end' },
+    userWrapper: { alignSelf: 'flex-end', justifyContent: 'flex-end' },
     oracleWrapper: { alignSelf: 'flex-start' },
+    oracleAvatar: {
+        width: 32,
+        height: 32,
+        borderRadius: 16,
+        backgroundColor: 'rgba(212,175,55,0.15)',
+        alignItems: 'center',
+        justifyContent: 'center',
+        marginRight: 8,
+        borderWidth: 1,
+        borderColor: 'rgba(212,175,55,0.4)',
+    },
     messageCard: {
-        padding: 12,
-        borderRadius: 18,
+        padding: 14,
+        borderRadius: 20,
+        flexShrink: 1,
     },
     userCard: {
-        backgroundColor: Colors.primary,
-        borderTopRightRadius: 2,
+        backgroundColor: '#d4af37', // muted gold
+        borderBottomRightRadius: 4,
     },
     oracleCard: {
         backgroundColor: 'rgba(255,255,255,0.05)',
-        borderTopLeftRadius: 2,
+        borderBottomLeftRadius: 4,
+        borderWidth: 1,
+        borderColor: 'rgba(212,175,55,0.2)', // subtle glowing border
     },
     messageText: {
         fontSize: 15,
-        lineHeight: 20,
+        lineHeight: 22,
+        color: 'rgba(255,255,255,0.95)',
     },
-    inputArea: {
-        padding: 20,
-        backgroundColor: 'rgba(10, 6, 18, 0.8)',
+    inputAreaWrapper: {
+        paddingBottom: Platform.OS === 'ios' ? 20 : 15,
+        backgroundColor: 'transparent',
     },
-    presets: {
-        flexDirection: 'row',
-        flexWrap: 'wrap',
-        gap: 8,
-        marginBottom: 15,
+    magicCardsContainer: {
+        paddingHorizontal: 16,
+        gap: 12,
+        paddingBottom: 16,
     },
-    presetBtn: {
-        paddingHorizontal: 12,
-        paddingVertical: 6,
-        borderRadius: 15,
-        backgroundColor: 'rgba(255,255,255,0.05)',
+    magicCard: {
+        width: 200,
+        padding: 14,
+        borderRadius: 16,
         borderWidth: 1,
-        borderColor: 'rgba(255,255,255,0.1)',
+        borderColor: 'rgba(212,175,55,0.3)',
+        overflow: 'hidden',
+        justifyContent: 'center',
     },
-    presetText: { fontSize: 11 },
-    inputContainer: {
+    magicCardText: {
+        fontSize: 13,
+        color: 'rgba(212,175,55,0.95)',
+        lineHeight: 18,
+    },
+    floatingInputPill: {
         flexDirection: 'row',
         alignItems: 'center',
-        gap: 10,
-    },
-    input: {
-        flex: 1,
-        backgroundColor: 'rgba(255,255,255,0.05)',
-        borderRadius: 25,
-        paddingHorizontal: 20,
-        paddingVertical: 10,
-        color: '#fff',
-        fontSize: 15,
-        maxHeight: 100,
-    },
-    sendBtn: {
-        width: 44,
-        height: 44,
-        borderRadius: 22,
-        backgroundColor: Colors.primary,
-        justifyContent: 'center',
-        alignItems: 'center',
-    },
-    sendBtnDisabled: {
-        backgroundColor: 'rgba(212, 175, 55, 0.2)',
+        backgroundColor: 'rgba(255,255,255,0.08)',
+        borderWidth: 1,
+        borderColor: 'rgba(212,175,55,0.3)',
+        borderRadius: 30,
+        marginHorizontal: 16,
+        paddingHorizontal: 8,
+        paddingVertical: 6,
+        // glow effect
+        shadowColor: '#d4af37',
+        shadowOffset: { width: 0, height: 0 },
+        shadowOpacity: 0.15,
+        shadowRadius: 15,
+        elevation: 5,
     },
     inputWrapper: {
         flex: 1,
-        gap: 4,
+        justifyContent: 'center',
+    },
+    pillInput: {
+        color: '#fff',
+        fontSize: 15,
+        maxHeight: 100,
+        paddingHorizontal: 16,
+        paddingVertical: 10,
+    },
+    glowSendBtn: {
+        width: 44,
+        height: 44,
+        borderRadius: 22,
+        backgroundColor: '#d4af37',
+        justifyContent: 'center',
+        alignItems: 'center',
+        marginLeft: 8,
+        // inner glow effect
+        shadowColor: '#fde047',
+        shadowOffset: { width: 0, height: 0 },
+        shadowOpacity: 0.8,
+        shadowRadius: 10,
+        elevation: 5,
+    },
+    sendBtnDisabled: {
+        backgroundColor: 'rgba(212, 175, 55, 0.2)',
+        shadowOpacity: 0,
     },
     statusInfo: {
         fontSize: 10,
         color: Colors.textSecondary,
-        paddingLeft: 20,
+        paddingLeft: 16,
         fontStyle: 'italic',
+        marginTop: 2,
     },
     // Paywall Overlay Styles
     paywallContainer: {
@@ -498,12 +675,36 @@ const styles = StyleSheet.create({
         marginTop: 5,
     },
     // History Modal
+    headerIconBtn: {
+        padding: 5,
+        width: 34,
+        height: 34,
+        borderRadius: 17,
+        alignItems: 'center',
+        justifyContent: 'center',
+        backgroundColor: 'rgba(255,255,255,0.06)',
+        borderWidth: 1,
+        borderColor: 'rgba(212,175,55,0.16)',
+    },
+    headerIconDisabled: {
+        opacity: 0.35,
+    },
     historyBtn: {
         padding: 5,
+        width: 34,
+        height: 34,
+        borderRadius: 17,
+        alignItems: 'center',
+        justifyContent: 'center',
+        backgroundColor: 'rgba(255,255,255,0.06)',
+        borderWidth: 1,
+        borderColor: 'rgba(212,175,55,0.16)',
     },
     headerTitle: {
+        flex: 1,
         flexDirection: 'row',
         alignItems: 'center',
+        justifyContent: 'center',
         gap: 10,
     },
     modalOverlay: {
@@ -515,6 +716,10 @@ const styles = StyleSheet.create({
     historyModal: {
         maxHeight: '70%',
         padding: 20,
+        backgroundColor: '#12091F',
+        borderColor: 'rgba(212,175,55,0.45)',
+        shadowOpacity: 0.7,
+        shadowRadius: 20,
     },
     modalHeader: {
         flexDirection: 'row',
@@ -533,10 +738,12 @@ const styles = StyleSheet.create({
         gap: 15,
     },
     historyItem: {
-        backgroundColor: 'rgba(255,255,255,0.05)',
+        backgroundColor: '#1C102D',
         padding: 15,
         borderRadius: 10,
         marginBottom: 10,
+        borderWidth: 1,
+        borderColor: 'rgba(212,175,55,0.18)',
     },
     historyQ: {
         color: Colors.textSecondary,
@@ -546,6 +753,7 @@ const styles = StyleSheet.create({
     historyA: {
         fontSize: 14,
         lineHeight: 20,
+        color: Colors.text,
     },
     emptyHistory: {
         textAlign: 'center',

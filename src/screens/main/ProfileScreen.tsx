@@ -27,11 +27,15 @@ const LANGUAGE_LABEL_KEYS: Record<Language, string> = {
     Arabic: 'arabicLanguage',
     Bulgarian: 'bulgarianLanguage',
 };
-import { CompositeScreenProps, useFocusEffect } from '@react-navigation/native';
+import { CommonActions, CompositeScreenProps, useFocusEffect } from '@react-navigation/native';
 import { StackScreenProps } from '@react-navigation/stack';
 import { scheduleDailyMorningReminder } from '../../utils/notifications';
 import Purchases from 'react-native-purchases';
 import { useUser } from '../../context/UserContext';
+import { useVault } from '../../context/VaultContext';
+import { useOnboardingStore } from '../../../store/onboardingStore';
+import { clearCosmicPreviewCache } from '../../utils/cosmicPreviewCache';
+import { NumerologyMapSection } from '../../components/profile/NumerologyMapSection';
 
 type Props = CompositeScreenProps<
     BottomTabScreenProps<MainTabParamList, 'Profile'>,
@@ -41,6 +45,7 @@ type Props = CompositeScreenProps<
 export const ProfileScreen: React.FC<Props> = ({ route, navigation }) => {
     const { language, t, isRTL } = useSettings();
     const { clearUserData, userProfile, numerologyResults, saveUserProfile } = useUser();
+    const { resetVault } = useVault();
 
     // Use context (persistent) data as primary, route.params as fallback
     const name = userProfile?.name ?? route.params?.name;
@@ -113,11 +118,11 @@ export const ProfileScreen: React.FC<Props> = ({ route, navigation }) => {
                 await scheduleDailyMorningReminder(language);
             } else {
                 Alert.alert(
-                    'Notifications are disabled.',
-                    'Please enable them in your device settings to receive daily insights.',
+                    t('notificationsDisabledTitle'),
+                    t('notificationsDisabledBody'),
                     [
-                        { text: 'Cancel', style: 'cancel' },
-                        { text: 'Open Settings', onPress: () => Linking.openSettings() },
+                        { text: t('cancel'), style: 'cancel' },
+                        { text: t('openSettings'), onPress: () => Linking.openSettings() },
                     ]
                 );
             }
@@ -160,7 +165,7 @@ export const ProfileScreen: React.FC<Props> = ({ route, navigation }) => {
             await saveUserProfile(updated);
         } catch (e) {
             console.error('Failed to save profile image:', e);
-            Alert.alert('', 'Could not save photo. Please try again.');
+            Alert.alert('', t('photoSaveError'));
         }
     };
 
@@ -174,10 +179,37 @@ export const ProfileScreen: React.FC<Props> = ({ route, navigation }) => {
                     text: t('delete'),
                     style: 'destructive',
                     onPress: async () => {
-                        await clearUserData();
-                    }
-                }
-            ]
+                        try {
+                            await clearUserData();
+                            resetVault();
+                            useOnboardingStore.getState().resetOnboarding();
+                            clearCosmicPreviewCache();
+                            await Notifications.cancelAllScheduledNotificationsAsync().catch(() => undefined);
+                            try {
+                                const configured = await Purchases.isConfigured();
+                                if (configured) {
+                                    await Purchases.logOut();
+                                }
+                            } catch (e) {
+                                console.warn('Purchases.logOut after delete:', e);
+                            }
+                            let nav: any = navigation;
+                            while (nav?.getParent?.()) {
+                                nav = nav.getParent();
+                            }
+                            nav?.dispatch?.(
+                                CommonActions.reset({
+                                    index: 0,
+                                    routes: [{ name: 'Welcome' }],
+                                }),
+                            );
+                        } catch (e) {
+                            console.error('Delete account failed:', e);
+                            Alert.alert(t('deleteAccount'), t('deleteAccountError'));
+                        }
+                    },
+                },
+            ],
         );
     };
 
@@ -230,6 +262,28 @@ export const ProfileScreen: React.FC<Props> = ({ route, navigation }) => {
                             <MysticalText style={styles.manageSubText}>{t('manageSubscription')}</MysticalText>
                         </TouchableOpacity>
                     )}
+
+                    <NumerologyMapSection
+                        lifePath={lifePath}
+                        destiny={destiny}
+                        soulUrge={soulUrge}
+                        personality={personality}
+                        destinyLabel={t('destiny')}
+                        soulUrgeLabel={t('soulUrge')}
+                        personalityLabel={t('personality')}
+                        lifePathLabel={t('lifePath')}
+                        mapTitle={t('cosmicIdentitySectionTitle')}
+                        birthdate={userProfile?.birthdate}
+                        sunCaption={t('cosmicCoreSunCaption')}
+                        explanations={{
+                            lifePath: t('mapExplainLifePath'),
+                            destiny: t('mapExplainDestiny'),
+                            soulUrge: t('mapExplainSoulUrge'),
+                            personality: t('mapExplainPersonality'),
+                        }}
+                        closeLabel={t('continue')}
+                        tapHint={t('cosmicMapTapHint')}
+                    />
 
                     <View style={styles.detailsSection}>
                         <TouchableOpacity

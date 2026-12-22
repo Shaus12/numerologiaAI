@@ -84,8 +84,8 @@ export function buildAnalysisCopy(state: StoreSlice, language: Language = 'Engli
         '';
 
     const branch = branchId && ONBOARDING_BRANCHES[branchId] ? ONBOARDING_BRANCHES[branchId] : null;
-    const frictionFromBranch = branch?.frictions.some((x) => x.id === frictionId);
-    const identityFromBranch = branch?.identities.some((x) => x.id === identityId);
+    const frictionFromBranch = Boolean(branch?.frictions?.some((x) => x.id === frictionId));
+    const identityFromBranch = Boolean(branch?.identities?.some((x) => x.id === identityId));
     const frictionText = frictionFromBranch
         ? resolveOnboardingLine(language, frictionId, 'analysisFrictionFallback', 'the tension you have been feeling lately')
         : resolveOnboardingString(language, 'analysisFrictionFallback') ?? 'the tension you have been feeling lately';

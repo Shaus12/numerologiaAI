@@ -31,8 +31,8 @@ export function buildCalculatingUserPayload(
 } {
     const key = store.branchId as OnboardingBranchKey;
     const branch = key ? ONBOARDING_BRANCHES[key] : null;
-    const frictionOk = Boolean(branch?.frictions.some((f) => f.id === store.frictionId));
-    const identityOk = Boolean(branch?.identities.some((i) => i.id === store.identityId));
+    const frictionOk = Boolean(branch?.frictions?.some((f) => f.id === store.frictionId));
+    const identityOk = Boolean(branch?.identities?.some((i) => i.id === store.identityId));
     const frictionText = frictionOk
         ? resolveOnboardingLine(
               language,

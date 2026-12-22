@@ -1,4 +1,5 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { translations, type Language } from './translations';
 
 export type DailyOracleInsight = {
     cosmicMessage: string;
@@ -103,27 +104,20 @@ export async function saveTodayOracleInsight(
     await AsyncStorage.setItem(key, JSON.stringify(payload));
 }
 
-const LIFE_PATH_FALLBACK_MESSAGES: Record<number, string> = {
-    1: 'היום האנרגיה שלך מבקשת יוזמה. צעד/י ראשון באומץ ופתח/י דלת חדשה - היקום יגיב לתנועה שלך.',
-    2: 'היום מביא תדר של רכות וחיבור. הקשבה אמיתית ושיתוף פעולה מדויק יפתחו עבורך את השער הנכון.',
-    3: 'היום הוא יום של ביטוי. כשאת/ה נותן/ת לקול הפנימי שלך מקום, המציאות מסתדרת סביב המסר שלך.',
-    4: 'היום מחזק יציבות וסדר. בחירה אחת מעשית וממוקדת תבנה עבורך בסיס בטוח להמשך.',
-    5: 'היום קורא לגמישות ולחידוש. שינוי קטן בגישה יכול להפוך להזדמנות גדולה במיוחד עבורך.',
-    6: 'היום מאיר אחריות ואהבה. פעולה אחת של דאגה - לעצמך או לאחר - תחזיר אליך איזון עמוק.',
-    7: 'היום מבקש שקט ובהירות. קח/י רגע להתבוננות פנימית, ומשם יופיע הכיוון המדויק הבא שלך.',
-    8: 'היום נושא כוח והשפעה. החלטה ברורה ואמיצה תסמן ליקום שאת/ה מוכן/ה לעלות שלב.',
-    9: 'היום מתאים לשחרור ולהשלמה. סגירה של מעגל ישן תפנה מקום לברכה חדשה להיכנס.',
-};
+function resolveLanguage(language?: string): Language {
+    return language && translations[language as Language] ? (language as Language) : 'English';
+}
 
-export function buildLifePathFallbackInsight(lifePath: number | string, focusArea?: string): DailyOracleInsight {
+export function buildLifePathFallbackInsight(lifePath: number | string, focusArea?: string, language?: string): DailyOracleInsight {
     const lp = normalizeLifePath(lifePath);
-    const base = LIFE_PATH_FALLBACK_MESSAGES[lp] || LIFE_PATH_FALLBACK_MESSAGES[9];
+    const dict = translations[resolveLanguage(language)] || translations.English;
+    const base = dict[`dailyFallbackLifePath${lp}`] || dict.dailyFallbackLifePath9 || translations.English.dailyFallbackLifePath9;
     const focus = normalizeFocusArea(focusArea);
-    const focusLine = focus ? ` הפוקוס שלך היום: ${focus}.` : '';
+    const focusLine = focus ? ` ${dict.dailyFallbackFocusPrefix || translations.English.dailyFallbackFocusPrefix}: ${focus}.` : '';
     return {
         cosmicMessage: `${base}${focusLine}`,
         energyScore: 72,
         luckyHour: '11:11',
-        luckyColor: 'זהב ירחי',
+        luckyColor: dict.dailyFallbackLuckyColor || translations.English.dailyFallbackLuckyColor,
     };
 }

@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { StyleSheet, View, TouchableOpacity, ScrollView, Modal, Text } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { LinearGradient } from 'expo-linear-gradient';
 import { GradientBackground } from '../../components/shared/GradientBackground';
 import { MysticalText } from '../../components/ui/MysticalText';
 import { GlassCard } from '../../components/ui/GlassCard';
@@ -8,10 +9,11 @@ import { TimingSummaryCard } from '../../components/forecast/TimingSummaryCard';
 import { CosmicRoadmap } from '../../components/forecast/CosmicRoadmap';
 import { Button } from '../../components/ui/Button';
 import { Colors } from '../../constants/Colors';
-import { Lock, ArrowLeft, Calendar, Compass, Briefcase, Heart, AlertTriangle, Star, Moon, Sun } from 'lucide-react-native';
+import { Lock, ArrowLeft, Calendar, Compass, Briefcase, Heart, AlertTriangle, Star, Moon, Sun, Sparkles, CheckCircle2 } from 'lucide-react-native';
 import { useSettings } from '../../context/SettingsContext';
 import { useRevenueCat } from '../../context/RevenueCatContext';
 import { useUser } from '../../context/UserContext';
+import { zodiacGlyphForBirthdate } from '../../utils/cosmicHeroBadges';
 import { NumerologyEngine } from '../../utils/numerology';
 import { PersonalYearInsights, PersonalMonthInsights, ForecastInsight } from '../../data/forecastData';
 import { BottomTabScreenProps } from '@react-navigation/bottom-tabs';
@@ -30,7 +32,7 @@ export const ForecastScreen: React.FC<Props> = ({ navigation }) => {
     const { t, language } = useSettings();
     const { isPro } = useRevenueCat();
     const { userProfile } = useUser();
-    
+
     const [viewMode, setViewMode] = useState<ViewMode>('month');
     const [isTimingModalVisible, setIsTimingModalVisible] = useState(false);
 
@@ -71,88 +73,131 @@ export const ForecastScreen: React.FC<Props> = ({ navigation }) => {
             <SafeAreaView style={styles.safe} edges={['top', 'left', 'right']}>
                 <View style={styles.header}>
                     <Compass color={Colors.primary} size={28} />
-                    <MysticalText variant="h1" style={styles.headerTitle}>{t('tabForecast') || 'Forecast'}</MysticalText>
+                    <MysticalText variant="h1" style={styles.headerTitle}>{t('tabForecast')}</MysticalText>
                 </View>
 
                 {/* Segmented Control */}
                 <View style={styles.segmentContainer}>
-                    <TouchableOpacity 
-                        style={[styles.segmentButton, isMonth && styles.segmentButtonActive]} 
+                    <TouchableOpacity
+                        style={styles.segmentButtonWrapper}
                         onPress={() => setViewMode('month')}
-                        activeOpacity={0.8}
+                        activeOpacity={0.9}
                     >
-                        <MysticalText style={styles.segmentText(isMonth)}>{t('forecastMonthTitle') || 'Monthly'}</MysticalText>
+                        {isMonth ? (
+                            <LinearGradient
+                                colors={Colors.goldGradient as any}
+                                start={{ x: 0, y: 0 }}
+                                end={{ x: 1, y: 0 }}
+                                style={styles.activeSegment}
+                            >
+                                <MysticalText style={styles.segmentTextActive}>{t('forecastMonthTitle')}</MysticalText>
+                            </LinearGradient>
+                        ) : (
+                            <View style={styles.inactiveSegment}>
+                                <MysticalText style={styles.segmentTextInactive}>{t('forecastMonthTitle')}</MysticalText>
+                            </View>
+                        )}
                     </TouchableOpacity>
-                    <TouchableOpacity 
-                        style={[styles.segmentButton, !isMonth && styles.segmentButtonActive]} 
+
+                    <TouchableOpacity
+                        style={styles.segmentButtonWrapper}
                         onPress={() => setViewMode('year')}
-                        activeOpacity={0.8}
+                        activeOpacity={0.9}
                     >
-                        <MysticalText style={styles.segmentText(!isMonth)}>{t('forecastYearTitle') || 'Yearly'}</MysticalText>
+                        {!isMonth ? (
+                            <LinearGradient
+                                colors={Colors.goldGradient as any}
+                                start={{ x: 0, y: 0 }}
+                                end={{ x: 1, y: 0 }}
+                                style={styles.activeSegment}
+                            >
+                                <MysticalText style={styles.segmentTextActive}>{t('forecastYearTitle')}</MysticalText>
+                            </LinearGradient>
+                        ) : (
+                            <View style={styles.inactiveSegment}>
+                                <MysticalText style={styles.segmentTextInactive}>{t('forecastYearTitle')}</MysticalText>
+                            </View>
+                        )}
                     </TouchableOpacity>
                 </View>
 
                 <ScrollView style={styles.scrollView} contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
-                    <TimingSummaryCard onPress={() => setIsTimingModalVisible(true)} />
+                    <TimingSummaryCard onPress={() => setIsTimingModalVisible(true)} personalYear={personalYear} />
 
-                    {/* Hero Section */}
+                    {/* Hero Section - Monthly Cosmic Identity */}
                     <View style={styles.heroSection}>
-                        <HeroIcon color={Colors.primary} size={32} style={styles.heroIcon} />
+                        <View style={styles.cosmicIdentityRow}>
+                            <View style={styles.numerologyIcon}>
+                                <MysticalText style={styles.numerologyIconText}>{activeNumber || '-'}</MysticalText>
+                            </View>
+                            <View style={styles.astrologicalIcon}>
+                                <MysticalText style={styles.astrologicalIconText}>
+                                    {zodiacGlyphForBirthdate(new Date().toISOString()).glyph}
+                                </MysticalText>
+                            </View>
+                        </View>
+
                         <MysticalText variant="subtitle" style={styles.heroSubtitle}>
-                            {isMonth ? (t('forecastMonthTitle') || 'Personal Month') : (t('forecastYearTitle') || 'Personal Year')}
+                            {isMonth ? t('forecastMonthTitle') : t('forecastYearTitle')}
                         </MysticalText>
-                        <MysticalText style={styles.heroNumber}>{activeNumber || '-'}</MysticalText>
-                        {activeInsight && <MysticalText variant="h2" style={styles.heroTitle}>{activeInsight.title}</MysticalText>}
+
+                        {activeInsight && (
+                            <MysticalText variant="h2" style={styles.heroTitleElegant}>
+                                {activeInsight.title}
+                            </MysticalText>
+                        )}
                     </View>
 
                     {activeInsight ? (
                         <View style={styles.cardsContainer}>
-                            {/* Overview */}
-                            <GlassCard style={styles.contentCard}>
+                            {/* Forecast Insights Section */}
+                            <MysticalText variant="subtitle" style={styles.sectionHeader}>{t('forecastInsightsTitle')}</MysticalText>
+
+                            {/* Card 1: Key Theme */}
+                            <GlassCard style={styles.insightCard}>
                                 <View style={styles.cardHeader}>
-                                    <SparklesIcon color={Colors.secondary} />
-                                    <MysticalText variant="h3" style={styles.cardTitle}>{t('forecastOverview') || 'Overview'}</MysticalText>
+                                    <Star color={Colors.primary} size={20} />
+                                    <MysticalText variant="h3" style={styles.cardTitle}>{t('forecastKeyTheme')}</MysticalText>
                                 </View>
                                 <MysticalText style={styles.bodyText}>
-                                    {activeInsight.description || activeInsight.overview}
+                                    {activeInsight.overview}
                                 </MysticalText>
                             </GlassCard>
 
-                            {/* Deep Dives (Only render if new structure exists) */}
-                            {activeInsight.career && (
-                                <>
-                                    <GlassCard style={styles.contentCard}>
-                                        <View style={styles.cardHeader}>
-                                            <Briefcase color={Colors.primary} size={20} />
-                                            <MysticalText variant="h3" style={styles.cardTitle}>{t('forecastCareer') || 'Career & Wealth'}</MysticalText>
-                                        </View>
-                                        <MysticalText style={styles.bodyText}>{activeInsight.career}</MysticalText>
-                                    </GlassCard>
+                            {/* Card 2: Favorable For */}
+                            <GlassCard style={styles.insightCard}>
+                                <View style={styles.cardHeader}>
+                                    <Sparkles color="#4ade80" size={20} />
+                                    <MysticalText variant="h3" style={styles.cardTitle}>{t('forecastFavorableFor')}</MysticalText>
+                                </View>
+                                <View style={styles.bulletRow}>
+                                    <CheckCircle2 color="#4ade80" size={14} style={styles.bulletIcon} />
+                                    <MysticalText style={styles.bodyText}>{activeInsight.career}</MysticalText>
+                                </View>
+                                <View style={[styles.bulletRow, { marginTop: 12 }]}>
+                                    <CheckCircle2 color="#4ade80" size={14} style={styles.bulletIcon} />
+                                    <MysticalText style={styles.bodyText}>{activeInsight.love}</MysticalText>
+                                </View>
+                            </GlassCard>
 
-                                    <GlassCard style={styles.contentCard}>
-                                        <View style={styles.cardHeader}>
-                                            <Heart color="#e87070" size={20} />
-                                            <MysticalText variant="h3" style={styles.cardTitle}>{t('forecastLove') || 'Love & Connections'}</MysticalText>
-                                        </View>
-                                        <MysticalText style={styles.bodyText}>{activeInsight.love}</MysticalText>
-                                    </GlassCard>
-
-                                    <GlassCard style={styles.warningCard}>
-                                        <View style={styles.cardHeader}>
-                                            <AlertTriangle color="#ebb134" size={20} />
-                                            <MysticalText variant="h3" style={styles.warningTitle}>{t('forecastWarning') || 'Oracle Warning'}</MysticalText>
-                                        </View>
-                                        <MysticalText style={styles.warningBody}>{activeInsight.oracleWarning}</MysticalText>
-                                    </GlassCard>
-                                </>
-                            )}
+                            {/* Card 3: Challenges to Avoid */}
+                            <GlassCard style={styles.warningCardRedesigned}>
+                                <View style={styles.cardHeader}>
+                                    <AlertTriangle color="#fb923c" size={20} />
+                                    <MysticalText variant="h3" style={styles.warningTitleRedesigned}>{t('forecastChallengesToAvoid')}</MysticalText>
+                                </View>
+                                <View style={styles.bulletRow}>
+                                    <Moon color="#fb923c" size={14} style={styles.bulletIcon} />
+                                    <MysticalText style={styles.warningBodyRedesigned}>{activeInsight.oracleWarning}</MysticalText>
+                                </View>
+                            </GlassCard>
 
                             {/* Lucky Days Footer */}
                             {activeInsight.luckyDays && activeInsight.luckyDays.length > 0 && (
                                 <View style={styles.luckyDaysContainer}>
                                     <Star color={Colors.primary} size={16} />
                                     <MysticalText style={styles.luckyDaysText}>
-                                        {(t('forecastLuckyDays') || 'Lucky Days:')} {activeInsight.luckyDays.join(', ')}
+                                        {t('forecastLuckyDays')} {activeInsight.luckyDays.join(', ')}
                                     </MysticalText>
                                 </View>
                             )}
@@ -161,23 +206,23 @@ export const ForecastScreen: React.FC<Props> = ({ navigation }) => {
                         <View style={styles.cardsContainer}>
                             <GlassCard style={styles.contentCard}>
                                 <MysticalText style={styles.bodyText}>
-                                    {t('forecastPlaceholder') || 'Your insight will appear here.'}
+                                    {t('forecastPlaceholder')}
                                 </MysticalText>
                             </GlassCard>
                         </View>
                     )}
                 </ScrollView>
 
-                <Modal 
-                    visible={isTimingModalVisible} 
-                    animationType="slide" 
+                <Modal
+                    visible={isTimingModalVisible}
+                    animationType="slide"
                     presentationStyle="pageSheet"
                     onRequestClose={() => setIsTimingModalVisible(false)}
                 >
                     <SafeAreaView style={styles.modalBg}>
                         <View style={styles.modalHeader}>
                             <TouchableOpacity onPress={() => setIsTimingModalVisible(false)}>
-                                <MysticalText style={styles.modalCloseText}>{t('close') || 'Close'}</MysticalText>
+                                <MysticalText style={styles.modalCloseText}>{t('close')}</MysticalText>
                             </TouchableOpacity>
                         </View>
                         <View style={{flex: 1}}>
@@ -206,7 +251,7 @@ const ForecastPaywallOverlay = ({ onBack, navigation }: { onBack: () => void; na
                 <View style={styles.paywallContainer}>
                     <TouchableOpacity onPress={onBack} style={styles.backButton}>
                         <ArrowLeft color={Colors.textSecondary} size={24} />
-                        <MysticalText style={styles.backText}>{t('oraclePaywallBack') || 'Back to Home'}</MysticalText>
+                        <MysticalText style={styles.backText}>{t('oraclePaywallBack')}</MysticalText>
                     </TouchableOpacity>
 
                     <View style={styles.paywallContent}>
@@ -215,21 +260,21 @@ const ForecastPaywallOverlay = ({ onBack, navigation }: { onBack: () => void; na
                         </View>
 
                         <MysticalText variant="h2" style={styles.paywallTitle}>
-                            {t('forecastPaywallTitle') || 'Unlock Your Forecast'}
+                            {t('forecastPaywallTitle')}
                         </MysticalText>
 
                         <MysticalText style={styles.paywallSubtitle}>
-                            {t('forecastPaywallSubtitle') || 'Start your free trial to discover your Personal Year and Month cosmic themes.'}
+                            {t('forecastPaywallSubtitle')}
                         </MysticalText>
 
                         <View style={styles.offerContainer}>
                             <Button
-                                title={t('startFreeTrial') || 'Start 3-Day Free Trial'}
+                                title={t('startFreeTrial')}
                                 onPress={openPaywall}
                                 style={styles.paywallBtn}
                             />
                             <MysticalText variant="caption" style={styles.cancelText}>
-                                {t('trialSubtext') || '3-day free trial'}
+                                {t('trialSubtext')}
                             </MysticalText>
                         </View>
                     </View>
@@ -252,29 +297,44 @@ const styles = StyleSheet.create({
     headerTitle: {
         fontSize: 28,
         color: Colors.primary,
+        fontFamily: 'Outfit-Bold',
     },
     segmentContainer: {
         flexDirection: 'row',
         marginHorizontal: 20,
         backgroundColor: 'rgba(255,255,255,0.05)',
-        borderRadius: 12,
+        borderRadius: 30,
         padding: 4,
-        marginBottom: 20,
+        marginBottom: 25,
+        borderWidth: 1,
+        borderColor: 'rgba(255,255,255,0.05)',
     },
-    segmentButton: {
+    segmentButtonWrapper: {
         flex: 1,
-        paddingVertical: 10,
+        height: 44,
+    },
+    activeSegment: {
+        flex: 1,
+        borderRadius: 22,
+        justifyContent: 'center',
         alignItems: 'center',
-        borderRadius: 8,
     },
-    segmentButtonActive: {
-        backgroundColor: 'rgba(255,255,255,0.15)',
+    inactiveSegment: {
+        flex: 1,
+        borderRadius: 22,
+        justifyContent: 'center',
+        alignItems: 'center',
     },
-    segmentText: (isActive: boolean) => ({
-        color: isActive ? Colors.text : Colors.textSecondary,
-        fontWeight: isActive ? '600' : '400',
+    segmentTextActive: {
+        color: '#0a0612',
+        fontWeight: '700',
         fontSize: 15,
-    }),
+    },
+    segmentTextInactive: {
+        color: Colors.textSecondary,
+        fontWeight: '500',
+        fontSize: 15,
+    },
     scrollView: {
         flex: 1,
     },
@@ -285,87 +345,138 @@ const styles = StyleSheet.create({
     },
     heroSection: {
         alignItems: 'center',
-        marginBottom: 30,
-        marginTop: 10,
+        marginBottom: 35,
+        marginTop: 5,
     },
-    heroIcon: {
-        marginBottom: 10,
-        opacity: 0.8,
+    cosmicIdentityRow: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: 15,
+        marginBottom: 20,
     },
-    heroSubtitle: {
-        fontSize: 16,
-        letterSpacing: 2,
-        textTransform: 'uppercase',
-        color: Colors.textSecondary,
-        marginBottom: 5,
+    numerologyIcon: {
+        width: 68,
+        height: 68,
+        borderRadius: 18,
+        backgroundColor: 'rgba(212, 175, 55, 0.1)',
+        borderWidth: 1,
+        borderColor: 'rgba(212, 175, 55, 0.3)',
+        justifyContent: 'center',
+        alignItems: 'center',
     },
-    heroNumber: {
-        fontSize: 72,
-        lineHeight: 85,
+    numerologyIconText: {
+        fontSize: 30,
         fontWeight: 'bold',
         color: Colors.primary,
-        marginBottom: 10,
+        lineHeight: 36,
     },
-    heroTitle: {
-        fontSize: 22,
+    astrologicalIcon: {
+        width: 68,
+        height: 68,
+        borderRadius: 18,
+        backgroundColor: 'rgba(255, 255, 255, 0.05)',
+        borderWidth: 1,
+        borderColor: 'rgba(255, 255, 255, 0.1)',
+        justifyContent: 'center',
+        alignItems: 'center',
+    },
+    astrologicalIconText: {
+        fontSize: 30,
+        color: Colors.text,
+        lineHeight: 36,
+    },
+    heroSubtitle: {
+        fontSize: 14,
+        letterSpacing: 3,
+        textTransform: 'uppercase',
+        color: Colors.textSecondary,
+        marginBottom: 8,
+        opacity: 0.8,
+    },
+    heroTitleElegant: {
+        fontSize: 26,
         textAlign: 'center',
         color: Colors.text,
-        paddingHorizontal: 20,
+        paddingHorizontal: 10,
+        textShadowColor: 'rgba(212, 175, 55, 0.3)',
+        textShadowOffset: { width: 0, height: 2 },
+        textShadowRadius: 10,
+    },
+    sectionHeader: {
+        fontSize: 16,
+        letterSpacing: 1,
+        color: Colors.textSecondary,
+        marginBottom: 5,
+        marginLeft: 4,
     },
     cardsContainer: {
-        gap: 16,
+        gap: 20,
     },
-    contentCard: {
-        padding: 24,
+    insightCard: {
+        padding: 20,
+        backgroundColor: 'rgba(27, 10, 46, 0.4)',
+        borderColor: 'rgba(255, 255, 255, 0.08)',
     },
     cardHeader: {
         flexDirection: 'row',
         alignItems: 'center',
         gap: 10,
-        marginBottom: 12,
+        marginBottom: 15,
     },
     cardTitle: {
-        fontSize: 18,
+        fontSize: 17,
+        fontWeight: '600',
         color: Colors.primary,
+        letterSpacing: 0.5,
+    },
+    bulletRow: {
+        flexDirection: 'row',
+        alignItems: 'flex-start',
+        gap: 12,
+    },
+    bulletIcon: {
+        marginTop: 4,
     },
     bodyText: {
         fontSize: 15,
-        lineHeight: 24,
+        lineHeight: 22,
         color: Colors.textSecondary,
-        opacity: 0.9,
+        flex: 1,
     },
-    warningCard: {
-        padding: 24,
-        borderColor: 'rgba(235, 177, 52, 0.3)',
+    warningCardRedesigned: {
+        padding: 20,
+        borderColor: 'rgba(251, 146, 60, 0.2)',
         borderWidth: 1,
-        backgroundColor: 'rgba(235, 177, 52, 0.05)',
+        backgroundColor: 'rgba(251, 146, 60, 0.03)',
     },
-    warningTitle: {
-        fontSize: 18,
-        color: '#ebb134',
+    warningTitleRedesigned: {
+        fontSize: 17,
+        fontWeight: '600',
+        color: '#fb923c',
     },
-    warningBody: {
+    warningBodyRedesigned: {
         fontSize: 15,
-        lineHeight: 24,
-        color: '#f0ce84', // Much lighter orange/yellow text
-        opacity: 0.9,
-        fontWeight: '500',
+        lineHeight: 22,
+        color: 'rgba(251, 146, 60, 0.8)',
+        flex: 1,
     },
     luckyDaysContainer: {
         flexDirection: 'row',
         alignItems: 'center',
         justifyContent: 'center',
         gap: 8,
-        marginTop: 10,
-        paddingVertical: 15,
-        borderRadius: 12,
-        backgroundColor: 'rgba(255,255,255,0.03)',
+        marginTop: 5,
+        paddingVertical: 18,
+        borderRadius: 15,
+        backgroundColor: 'rgba(212, 175, 55, 0.05)',
+        borderWidth: 1,
+        borderColor: 'rgba(212, 175, 55, 0.1)',
     },
     luckyDaysText: {
-        fontSize: 15,
+        fontSize: 14,
         color: Colors.text,
         fontWeight: '600',
-        letterSpacing: 1,
+        letterSpacing: 2,
     },
     // Paywall Styles
     paywallContainer: {

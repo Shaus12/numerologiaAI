@@ -4,7 +4,12 @@ import { GradientBackground } from '../../components/shared/GradientBackground';
 import { MysticalText } from '../../components/ui/MysticalText';
 import { Colors } from '../../constants/Colors';
 import { NumerologyEngine } from '../../utils/numerology';
-import { AIService } from '../../services/ai';
+import {
+    AIService,
+    getCosmicDeliveredFallback,
+    parseCosmicDeliveredJson,
+    type CosmicBlueprintDeliveredReading,
+} from '../../services/ai';
 import { useUser } from '../../context/UserContext';
 import { clearOnboardingResume } from '../../utils/onboardingResumeStorage';
 import { useSettings } from '../../context/SettingsContext';
@@ -28,7 +33,7 @@ export const CalculatingScreen: React.FC<CalculatingScreenProps> = ({ userData, 
     const { saveUserProfile, saveNumerologyResults } = useUser();
 
     useEffect(() => {
-        // Rotation animation
+        // Start visuals immediately so the loader stays smooth — network/AI work runs async below.
         Animated.loop(
             Animated.timing(spinValue, {
                 toValue: 1,
@@ -38,18 +43,14 @@ export const CalculatingScreen: React.FC<CalculatingScreenProps> = ({ userData, 
             })
         ).start();
 
-        // Step progression
         const interval = setInterval(() => {
             setStepIndex((prev) => (prev < STEP_KEYS.length - 1 ? prev + 1 : prev));
         }, 1500);
 
-        // Parallel calculations and AI generation
         const process = async () => {
             try {
                 if (!userData || !userData.birthdate || !userData.name) {
                     console.error('Missing mandatory userData for calculation:', userData);
-                    // If we are missing critical data, we can't calculate. 
-                    // Let's at least allow a fallback or just wait for timeout.
                 }
 
                 const lifePath = NumerologyEngine.calculateLifePath(userData.birthdate || new Date().toISOString());
@@ -59,24 +60,39 @@ export const CalculatingScreen: React.FC<CalculatingScreenProps> = ({ userData, 
                 const personalYear = NumerologyEngine.calculatePersonalYear(userData.birthdate || new Date().toISOString());
                 const dailyNumber = NumerologyEngine.calculateDailyNumber(personalYear);
 
-                let reading = "Your celestial blueprint is being prepared...";
+                let delivered: CosmicBlueprintDeliveredReading;
+                const fetchDelivered = () => AIService.generateDeliveredReading({
+                    name: userData.name || 'Seeker',
+                    birthdate: userData.birthdate || new Date().toISOString(),
+                    lifePath,
+                    destiny,
+                    soulUrge,
+                    personality,
+                    language: userData.language || 'English',
+                    identity: userData.identity,
+                    focus: userData.focus,
+                    challenge: userData.challenge,
+                });
+
                 try {
-                    reading = await AIService.generateReading({
-                        name: userData.name || 'Seeker',
-                        birthdate: userData.birthdate || new Date().toISOString(),
-                        lifePath,
-                        destiny,
-                        soulUrge,
-                        personality,
-                        language: userData.language || 'English',
-                        identity: userData.identity,
-                        focus: userData.focus,
-                        challenge: userData.challenge,
-                    });
-                } catch (aiError) {
-                    console.error('AI Reading Error:', aiError);
-                    // Continue with default reading if AI fails
+                    try {
+                        const rawJson = await fetchDelivered();
+                        delivered = parseCosmicDeliveredJson(rawJson);
+                    } catch (firstErr) {
+                        console.warn('[CalculatingScreen] First attempt failed, retrying once...', firstErr);
+                        const retryJson = await fetchDelivered();
+                        delivered = parseCosmicDeliveredJson(retryJson);
+                    }
+                } catch (parseOrNetworkErr) {
+                    console.warn('[CalculatingScreen] Cosmic delivered JSON fetch/parse failed after retry:', parseOrNetworkErr);
+                    delivered = getCosmicDeliveredFallback(userData.language || 'English');
                 }
+
+                const reading = [
+                    delivered.astrology,
+                    delivered.numerology,
+                    delivered.tarot,
+                ].join('\n\n');
 
                 const results = {
                     lifePath,
@@ -85,10 +101,15 @@ export const CalculatingScreen: React.FC<CalculatingScreenProps> = ({ userData, 
                     personality,
                     reading,
                     personalYear,
-                    dailyNumber
+                    dailyNumber,
+                    cosmicTeasers: {
+                        astrologyTeaser: delivered.astrology,
+                        numerologyTeaser: delivered.numerology,
+                        tarotTeaser: delivered.tarot,
+                    },
+                    birthdate: userData.birthdate || new Date().toISOString(),
                 };
 
-                // Save to persistence
                 try {
                     await saveUserProfile(userData);
                     await saveNumerologyResults(results);
@@ -97,24 +118,55 @@ export const CalculatingScreen: React.FC<CalculatingScreenProps> = ({ userData, 
                     console.error('Data Save Error:', saveError);
                 }
 
-                // Ensure we stay on screen for at least a few seconds for effect
+                const displayName = userData.name || 'Seeker';
+                const lang = userData.language || 'English';
+
                 setTimeout(() => {
                     onFinish({
-                        name: userData.name || 'Seeker',
+                        name: displayName,
                         ...results,
-                        language: userData.language || 'English',
+                        language: lang,
+                        birthdate: userData.birthdate || new Date().toISOString(),
+                        astrologyTeaser: delivered.astrology,
+                        numerologyTeaser: delivered.numerology,
+                        tarotTeaser: delivered.tarot,
+                        promptForNotifications: true,
                     });
                 }, 6000);
             } catch (error) {
                 console.error('CRITICAL CALCULATION ERROR:', error);
-                // Last resort: escape hatch to allow user to continue even with errors
+                const fb = getCosmicDeliveredFallback(userData?.language || 'English');
+                const reading = [fb.astrology, fb.numerology, fb.tarot].join('\n\n');
+                const bd = userData?.birthdate || new Date().toISOString();
+                const nm = userData?.name || 'Seeker';
+                const py = NumerologyEngine.calculatePersonalYear(bd);
                 setTimeout(() => {
-                    onFinish(null);
+                    onFinish({
+                        name: nm,
+                        lifePath: NumerologyEngine.calculateLifePath(bd),
+                        destiny: NumerologyEngine.calculateDestiny(nm),
+                        soulUrge: NumerologyEngine.calculateSoulUrge(nm),
+                        personality: NumerologyEngine.calculatePersonality(nm),
+                        reading,
+                        personalYear: py,
+                        dailyNumber: NumerologyEngine.calculateDailyNumber(py),
+                        cosmicTeasers: {
+                            astrologyTeaser: fb.astrology,
+                            numerologyTeaser: fb.numerology,
+                            tarotTeaser: fb.tarot,
+                        },
+                        language: userData?.language || 'English',
+                        birthdate: bd,
+                        astrologyTeaser: fb.astrology,
+                        numerologyTeaser: fb.numerology,
+                        tarotTeaser: fb.tarot,
+                        promptForNotifications: true,
+                    });
                 }, 8000);
             }
         };
 
-        process();
+        void process();
 
         return () => {
             clearInterval(interval);

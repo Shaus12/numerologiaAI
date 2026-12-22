@@ -19,6 +19,7 @@ import { CalculatingScreen } from './src/screens/onboarding/CalculatingScreen';
 import { LoadingAnalysisScreen } from './src/screens/onboarding/LoadingAnalysisScreen';
 import { AnalysisScreen } from './src/screens/onboarding/AnalysisScreen';
 import { AnalysisCompleteScreen } from './src/screens/onboarding/AnalysisCompleteScreen';
+import { NotificationPermissionScreen } from './src/screens/onboarding/NotificationPermissionScreen';
 import { HomeScreen } from './src/screens/main/HomeScreen';
 import { OracleScreen } from './src/screens/main/OracleScreen';
 import { ForecastScreen } from './src/screens/main/ForecastScreen';
@@ -30,6 +31,8 @@ import { PhoneNumberEnergyScreen } from './src/screens/main/PhoneNumberEnergyScr
 import { NameEnergyScreen } from './src/screens/main/NameEnergyScreen';
 import { DateEnergyScreen } from './src/screens/main/DateEnergyScreen';
 import { HomeEnergyScreen } from './src/screens/main/HomeEnergyScreen';
+import { PathStepScreen } from './src/screens/main/PathStepScreen';
+import { MilestoneScreen } from './src/screens/main/MilestoneScreen';
 import { StatusBar } from 'expo-status-bar';
 import { Colors } from './src/constants/Colors';
 import { Home, Sparkles, LayoutGrid, User, Heart, Compass } from 'lucide-react-native';
@@ -56,7 +59,7 @@ function MainTabNavigator({ route }: any) {
     if (name === 'Home') return t('tabHome');
     if (name === 'Oracle') return t('tabOracle');
     if (name === 'Forecast') return t('tabForecast') || 'Forecast';
-    if (name === 'Vault') return t('tabVault');
+    if (name === 'Vault') return t('tabLove');
     if (name === 'Profile') return t('tabProfile');
     return name;
   };
@@ -132,7 +135,11 @@ function PostHogNavigationContainer({
         }
         const route = nav?.getCurrentRoute?.();
         if (route?.name) {
-            void posthog.screen(route.name, route.params);
+            try {
+                void posthog?.screen(route.name, route.params as any);
+            } catch {
+                /* PostHog must never crash navigation */
+            }
         }
     }, [navigationRef, posthog]);
 
@@ -330,6 +337,7 @@ const AppContent = (props: { navigationRef: any }) => {
         <Stack.Screen name="AIConsent" component={AIConsentComponent} />
         <Stack.Screen name="Calculating" component={CalculatingScreenWrapper} />
         <Stack.Screen name="AnalysisComplete" component={AnalysisCompleteScreen} />
+        <Stack.Screen name="NotificationPermission" component={NotificationPermissionScreen} />
         <Stack.Screen name="ConnectionReading" component={ConnectionReadingScreen} />
         <Stack.Screen name="Settings" component={SettingsScreen} />
         <Stack.Screen name="PrivacyPolicy" component={PrivacyPolicyScreen} />
@@ -344,6 +352,8 @@ const AppContent = (props: { navigationRef: any }) => {
         <Stack.Screen name="NameEnergy" component={NameEnergyScreen} />
         <Stack.Screen name="DateEnergy" component={DateEnergyScreen} />
         <Stack.Screen name="HomeEnergy" component={HomeEnergyScreen} />
+        <Stack.Screen name="PathStep" component={PathStepScreen} />
+        <Stack.Screen name="Milestone" component={MilestoneScreen} />
         <Stack.Screen
           name="MainTabs"
           component={MainTabs}
@@ -357,7 +367,12 @@ const AppContent = (props: { navigationRef: any }) => {
 
 
 import * as Notifications from 'expo-notifications';
-import { configureNotificationHandler, type NotificationScreen } from './src/utils/notifications';
+import {
+  configureNotificationHandler,
+  scheduleNextPathNotification,
+  scheduleStep1SkippedEveningNotification,
+  type NotificationScreen,
+} from './src/utils/notifications';
 import { initializeMetaAppEvents } from './src/analytics/metaAppEvents';
 
 configureNotificationHandler();
@@ -370,12 +385,19 @@ export default function App() {
   }, []);
 
   React.useEffect(() => {
+    // Reschedule the single next 8am notification on app launch to match the step actually waiting
+    scheduleNextPathNotification().catch(() => {});
+    scheduleStep1SkippedEveningNotification().catch(() => {});
+  }, []);
+
+  React.useEffect(() => {
     const subscription = Notifications.addNotificationResponseReceivedListener(response => {
       if (!navigationRef.current) return;
 
       const data = response.notification.request.content.data as {
         screen?: NotificationScreen;
         openDailyInsight?: boolean;
+        day?: number;
       };
 
       const target: NotificationScreen = data?.screen ?? 'Home';
@@ -386,6 +408,9 @@ export default function App() {
           break;
         case 'Oracle':
           navigationRef.current.navigate('MainTabs', { screen: 'Oracle' });
+          break;
+        case 'PathStep':
+          navigationRef.current.navigate('PathStep', { day: data?.day });
           break;
         case 'Home':
         default:

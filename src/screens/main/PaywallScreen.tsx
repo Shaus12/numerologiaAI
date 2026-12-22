@@ -36,33 +36,78 @@ import { useSettings } from '../../context/SettingsContext';
 import { usePostHog } from 'posthog-react-native';
 import { scheduleSubscriberJourney, scheduleTrialRetentionNotifications, scheduleMonthlyForecastNotifications } from '../../utils/notifications';
 import { buildCalculatingUserPayload } from '../../utils/buildCalculatingUserPayload';
-import { CheckCircle2, Check, X } from 'lucide-react-native';
-import { useOnboardingStore } from '../../../store/onboardingStore';
-import { ONBOARDING_PAYWALL_FEATURES, type OnboardingBranchKey } from '../../../constants/onboardingData';
+import { Sparkles, X } from 'lucide-react-native';
+import { useOnboardingStore, type FocusId, type BranchId } from '../../../store/onboardingStore';
+import { usePathStore, resolvePathBranch } from '../../../store/pathStore';
+import { PATH_STAGES, type PathStage } from '../../data/pathSkeletons';
 import { persistOnboardingResumeForPaywall } from '../../utils/onboardingResumeStorage';
-
-const ONBOARDING_PAYWALL_HERO_TKEY = {
-    love_single: 'onboardingPaywallHeroLoveSingle',
-    love_rel: 'onboardingPaywallHeroLoveRel',
-    career: 'onboardingPaywallHeroCareer',
-    growth: 'onboardingPaywallHeroGrowth',
-    wellness: 'onboardingPaywallHeroWellness',
-} as const satisfies Record<OnboardingBranchKey, string>;
 
 type Props = NativeStackScreenProps<RootStackParamList, 'Paywall'>;
 
-const PAYWALL_FEATURES = ['paywallFeature1', 'paywallFeature2', 'paywallFeature3', 'paywallFeature4'] as const;
+type PaywallHybridFocus = 'love' | 'career' | 'growth' | 'wellness' | 'default';
+
+function resolvePaywallHybridFocus(focusId: FocusId | '', branchId: BranchId): PaywallHybridFocus {
+    if (focusId === 'love') return 'love';
+    if (focusId === 'career') return 'career';
+    if (focusId === 'growth') return 'growth';
+    if (focusId === 'wellness') return 'wellness';
+    if (branchId === 'love_single' || branchId === 'love_rel') return 'love';
+    if (branchId === 'career') return 'career';
+    if (branchId === 'growth') return 'growth';
+    if (branchId === 'wellness') return 'wellness';
+    return 'default';
+}
+
+const HYBRID_FOCUS_LABEL_KEY: Record<PaywallHybridFocus, string> = {
+    love: 'paywallHybridFocusLove',
+    career: 'paywallHybridFocusCareer',
+    growth: 'paywallHybridFocusGrowth',
+    wellness: 'paywallHybridFocusWellness',
+    default: 'paywallHybridFocusDefault',
+};
+
+const HYBRID_PATH_TITLE_KEY: Record<PaywallHybridFocus, string> = {
+    love: 'paywallPathTitleLove',
+    career: 'paywallPathTitleCareer',
+    growth: 'paywallPathTitleGrowth',
+    wellness: 'paywallPathTitleWellness',
+    default: 'paywallPathTitleDefault',
+};
+
+const HYBRID_FEATURE_KEYS: Record<PaywallHybridFocus, readonly [string, string, string]> = {
+    love: ['paywallHybridFeatLove1', 'paywallHybridFeatLove2', 'paywallHybridFeatLove3'],
+    career: ['paywallHybridFeatCareer1', 'paywallHybridFeatCareer2', 'paywallHybridFeatCareer3'],
+    growth: ['paywallHybridFeatGrowth1', 'paywallHybridFeatGrowth2', 'paywallHybridFeatGrowth3'],
+    wellness: ['paywallHybridFeatWellness1', 'paywallHybridFeatWellness2', 'paywallHybridFeatWellness3'],
+    default: ['paywallHybridFeatDefault1', 'paywallHybridFeatDefault2', 'paywallHybridFeatDefault3'],
+};
+
+const TIMELINE_STEP_KEYS = [
+    'paywallHybridTimelineToday',
+    'paywallHybridTimelineDay2',
+    'paywallHybridTimelineDay3',
+] as const;
 
 const DEMO_MONTHLY = '$9.99';
 const DEMO_ANNUAL = '$49.99';
 const DEMO_ANNUAL_PER_MO = '$4.17';
 
 function getMonthlyPackage(packages: PurchasesPackage[]): PurchasesPackage | null {
-    return packages.find((p) => p.packageType === Purchases.PACKAGE_TYPE.MONTHLY) ?? null;
+    return (
+        packages.find((p) => p.packageType === Purchases.PACKAGE_TYPE.MONTHLY) ??
+        packages.find((p) => p.identifier === '$rc_monthly') ??
+        packages.find((p) => p.product.identifier === 'new_monthly' || p.product.identifier.toLowerCase().includes('monthly')) ??
+        null
+    );
 }
 
 function getAnnualPackage(packages: PurchasesPackage[]): PurchasesPackage | null {
-    return packages.find((p) => p.packageType === Purchases.PACKAGE_TYPE.ANNUAL) ?? null;
+    return (
+        packages.find((p) => p.packageType === Purchases.PACKAGE_TYPE.ANNUAL) ??
+        packages.find((p) => p.identifier === '$rc_annual') ??
+        packages.find((p) => p.product.identifier === 'new_yearly' || p.product.identifier.toLowerCase().includes('yearly')) ??
+        null
+    );
 }
 
 function computeSavePercent(monthlyPkg: PurchasesPackage, annualPkg: PurchasesPackage): number | null {
@@ -80,16 +125,42 @@ function computeSavePercent(monthlyPkg: PurchasesPackage, annualPkg: PurchasesPa
 
 function formatMonthlyEquivalent(annualPkg: PurchasesPackage): string {
     try {
-        const price = annualPkg.product.price / 12;
+        const annualPrice = annualPkg.product.price;
+        if (!annualPrice || annualPrice <= 0) {
+            return DEMO_ANNUAL_PER_MO;
+        }
+        const monthlyPrice = annualPrice / 12;
+        const priceString = annualPkg.product.priceString;
+
+        if (priceString) {
+            const match = priceString.match(/(\d[\d\s.,]*\d|\d)/);
+            if (match) {
+                const numStr = match[0];
+                const hasCommaDecimal = /,\d{1,2}$/.test(numStr);
+                const hasDotDecimal = /\.\d{1,2}$/.test(numStr);
+
+                let formattedNumber: string;
+                if (!hasCommaDecimal && !hasDotDecimal && annualPrice >= 100 && Number.isInteger(annualPrice)) {
+                    formattedNumber = Math.round(monthlyPrice).toString();
+                } else if (hasCommaDecimal) {
+                    formattedNumber = monthlyPrice.toFixed(2).replace('.', ',');
+                } else {
+                    formattedNumber = monthlyPrice.toFixed(2);
+                }
+
+                return priceString.replace(numStr, formattedNumber).replace(/\s{2,}/g, ' ').trim();
+            }
+        }
+
         const currencyCode = (annualPkg.product as any).currencyCode ?? 'USD';
         return new Intl.NumberFormat(undefined, {
             style: 'currency',
             currency: currencyCode,
             minimumFractionDigits: 2,
             maximumFractionDigits: 2,
-        }).format(price);
+        }).format(monthlyPrice).replace(/\s{2,}/g, ' ').trim();
     } catch {
-        return annualPkg.product.priceString;
+        return (annualPkg.product.priceString || DEMO_ANNUAL_PER_MO).replace(/\s{2,}/g, ' ').trim();
     }
 }
 
@@ -144,43 +215,59 @@ export const PaywallScreen: React.FC<Props> = ({ navigation }) => {
     const params = route.params as { variant?: 'onboarding' } | undefined;
     const isOnboarding = params?.variant === 'onboarding';
     const branchId = useOnboardingStore((s) => s.branchId);
+    const focusId = useOnboardingStore((s) => s.focusId);
+    const relationshipStatus = useOnboardingStore((s) => s.relationshipStatus);
     const lifePathNumber = useOnboardingStore((s) => s.lifePathNumber);
-    const onboardingBranch: OnboardingBranchKey =
-        branchId && branchId in ONBOARDING_PAYWALL_HERO_TKEY ? (branchId as OnboardingBranchKey) : 'growth';
 
-    const onboardingHeroTitleKey = ONBOARDING_PAYWALL_HERO_TKEY[onboardingBranch];
-    const onboardingPaywallFeatures = ONBOARDING_PAYWALL_FEATURES[onboardingBranch];
-
-    const { t, language } = useSettings();
+    const { t, language, isRTL } = useSettings();
+    const hybridFocus = resolvePaywallHybridFocus(focusId, branchId);
+    const titleKey = HYBRID_PATH_TITLE_KEY[hybridFocus];
+    const hybridHeaderTitle = t(titleKey) || t('paywallHybridTitleTemplate').replace(
+        '{{focus}}',
+        t(HYBRID_FOCUS_LABEL_KEY[hybridFocus]),
+    );
+    const hybridFeatureKeys = HYBRID_FEATURE_KEYS[hybridFocus];
     const { numerologyResults, userProfile } = useUser();
     const posthog = usePostHog();
     const { restorePurchases, isPro } = useRevenueCat();
     const insets = useSafeAreaInsets();
     const { height } = useWindowDimensions();
     const compact = height < 700;
-    /** Safe area + footer chrome + small gap so price cards sit just above redeem row. */
-    const scrollPadBottom = Math.round(insets.bottom + (Platform.OS === 'ios' ? 172 : 158));
+    const bottomPad = Math.max(insets.bottom, 14);
+    /** Safe area + sticky footer (links + CTA + trust) + plan block. */
+    const scrollPadBottom = Math.round(insets.bottom + (Platform.OS === 'ios' ? 214 : 190));
 
     const [packages, setPackages] = useState<PurchasesPackage[]>([]);
     const [loadingOfferings, setLoadingOfferings] = useState(true);
     const [selectedPackage, setSelectedPackage] = useState<PurchasesPackage | null>(null);
+    const [trialEligibility, setTrialEligibility] = useState<Record<string, { status: number }>>({});
     const [isPurchasing, setIsPurchasing] = useState(false);
 
     const monthlyPackage = getMonthlyPackage(packages);
     const annualPackage = getAnnualPackage(packages);
     const savePercent =
-        monthlyPackage && annualPackage ? computeSavePercent(monthlyPackage, annualPackage) : null;
+        monthlyPackage && annualPackage ? computeSavePercent(monthlyPackage, annualPackage) : 58;
 
     const loadOfferings = useCallback(async () => {
         setLoadingOfferings(true);
         try {
             const offerings = await Purchases.getOfferings();
-            const current = offerings.current;
-            const list = current?.availablePackages ?? [];
+            const offering = offerings.current ?? offerings.all['memberships'] ?? null;
+            const list = offering?.availablePackages ?? [];
             setPackages(list);
             const annual = getAnnualPackage(list);
             const monthly = getMonthlyPackage(list);
-            setSelectedPackage(monthly ?? annual ?? list[0] ?? null);
+            setSelectedPackage(annual ?? monthly ?? list[0] ?? null);
+
+            const productIds = list.map((p) => p.product.identifier).filter(Boolean);
+            if (productIds.length > 0) {
+                try {
+                    const eligibility = await Purchases.checkTrialOrIntroductoryPriceEligibility(productIds);
+                    setTrialEligibility(eligibility);
+                } catch (eligErr) {
+                    console.warn('Paywall checkTrialOrIntroductoryPriceEligibility error:', eligErr);
+                }
+            }
         } catch (e) {
             console.error('Paywall getOfferings error:', e);
             setPackages([]);
@@ -219,10 +306,85 @@ export const PaywallScreen: React.FC<Props> = ({ navigation }) => {
         navigation.goBack();
     }, [isPro, navigation, isOnboarding, language]);
 
+    const annualSelected = annualPackage ? selectedPackage?.identifier === annualPackage.identifier : false;
+    const monthlySelected = monthlyPackage ? selectedPackage?.identifier === monthlyPackage.identifier : false;
+
+    // Show trial copy only when the status is ELIGIBLE (2) or UNKNOWN (0 / undefined).
+    // Hide it for both INELIGIBLE (1) and NO_INTRO_OFFER_EXISTS (3), since the latter means no trial is configured.
+    const isTrialEligibleStatus = (status?: number) => {
+        if (status === undefined) return true;
+        const isEligible =
+            status === Purchases.INTRO_ELIGIBILITY_STATUS?.INTRO_ELIGIBILITY_STATUS_ELIGIBLE ||
+            status === 2;
+        const isUnknown =
+            status === Purchases.INTRO_ELIGIBILITY_STATUS?.INTRO_ELIGIBILITY_STATUS_UNKNOWN ||
+            status === 0;
+        return isEligible || isUnknown;
+    };
+
+    const isUserTrialEligible =
+        packages.length === 0 ||
+        packages.some((p) => isTrialEligibleStatus(trialEligibility[p.product.identifier]?.status));
+
+    const isSelectedPackageTrialEligible = Boolean(
+        selectedPackage?.product.identifier &&
+        isTrialEligibleStatus(trialEligibility[selectedPackage.product.identifier]?.status)
+    );
+
+    const rawSelectedPrice =
+        selectedPackage?.product.priceString ?? (annualSelected ? DEMO_ANNUAL : DEMO_MONTHLY);
+    const cleanSelectedPrice = rawSelectedPrice.replace(/\s{2,}/g, ' ').trim();
+    const selectedPrice = cleanSelectedPrice;
+    const selectedPeriod = annualSelected
+        ? t('paywallPeriodYearFull') || t('paywallPeriodYear') || 'year'
+        : t('paywallPeriodMonthFull') || t('paywallPeriodMonth') || 'month';
+
+    const pathCompletedDays = usePathStore((s) => s.completedDays);
+    const pathIsStarted = usePathStore((s) => s.isStarted);
+    const completedCount = pathCompletedDays?.length ?? 0;
+    const hasStartedPath = pathIsStarted && completedCount > 0;
+
+    const getNextStageInfo = (completed: number) => {
+        if (completed < 7) {
+            return {
+                stageNum: 2,
+                nameKey: PATH_STAGES.release.nameKey,
+                purposeKey: PATH_STAGES.release.purposeKey,
+                defaultName: PATH_STAGES.release.defaultName,
+                defaultPurpose: PATH_STAGES.release.defaultPurpose,
+            };
+        }
+        if (completed < 14) {
+            return {
+                stageNum: 3,
+                nameKey: PATH_STAGES.action.nameKey,
+                purposeKey: PATH_STAGES.action.purposeKey,
+                defaultName: PATH_STAGES.action.defaultName,
+                defaultPurpose: PATH_STAGES.action.defaultPurpose,
+            };
+        }
+        return {
+            stageNum: 4,
+            nameKey: PATH_STAGES.integration.nameKey,
+            purposeKey: PATH_STAGES.integration.purposeKey,
+            defaultName: PATH_STAGES.integration.defaultName,
+            defaultPurpose: PATH_STAGES.integration.defaultPurpose,
+        };
+    };
+
+    const nextStage = getNextStageInfo(completedCount);
+    const nextStageName = t(nextStage.nameKey) || nextStage.defaultName;
+    const nextStagePurpose = t(nextStage.purposeKey) || nextStage.defaultPurpose;
+    const progressText = completedCount >= 3
+        ? t('pathLockedProgressWithInsight').replace('{{count}}', String(completedCount))
+        : completedCount === 1
+        ? t('paywallPathProgressCompletedSingle')
+        : t('pathLockedProgressCount').replace('{{count}}', String(completedCount));
+
     const handlePurchase = async () => {
         if (!selectedPackage || isPurchasing) return;
         if (posthog) {
-            posthog.capture('trial_button_clicked');
+            posthog.capture(isSelectedPackageTrialEligible ? 'trial_button_clicked' : 'subscribe_button_clicked');
         }
         setIsPurchasing(true);
         try {
@@ -232,12 +394,16 @@ export const PaywallScreen: React.FC<Props> = ({ navigation }) => {
                 return;
             }
 
-            const lp = lifePathNumber ?? numerologyResults?.lifePath ?? 9;
+            const lp = Number(lifePathNumber ?? numerologyResults?.lifePath ?? 9) || 9;
             const branchForJourney =
                 branchId && String(branchId).length > 0 ? branchId : 'growth';
             const userBirthDate = userProfile?.birthdate || useOnboardingStore.getState().birthDate || new Date().toISOString();
 
-            scheduleSubscriberJourney(lp, branchForJourney, language).catch((err) =>
+            const targetBranch = resolvePathBranch(branchId, focusId, relationshipStatus);
+            usePathStore.getState().startPath(targetBranch);
+
+            const userGender = userProfile?.identity || userProfile?.gender || useOnboardingStore.getState().gender;
+            scheduleSubscriberJourney(lp, branchForJourney, language, userGender).catch((err) =>
                 console.warn('scheduleSubscriberJourney error:', err),
             );
             scheduleMonthlyForecastNotifications(lp, userBirthDate, branchForJourney, language).catch((err) =>
@@ -272,10 +438,14 @@ export const PaywallScreen: React.FC<Props> = ({ navigation }) => {
         try {
             const info = await restorePurchases();
             if (info && computeIsPro(info)) {
-                const lp = lifePathNumber ?? numerologyResults?.lifePath ?? 9;
+                const lp = Number(lifePathNumber ?? numerologyResults?.lifePath ?? 9) || 9;
                 const branchForJourney =
                     branchId && String(branchId).length > 0 ? branchId : 'growth';
                 const userBirthDate = userProfile?.birthdate || useOnboardingStore.getState().birthDate || new Date().toISOString();
+
+                const targetBranch = resolvePathBranch(branchId, focusId, relationshipStatus);
+                usePathStore.getState().startPath(targetBranch);
+
                 scheduleSubscriberJourney(lp, branchForJourney, language).catch((err) =>
                     console.warn('scheduleSubscriberJourney (restore) error:', err),
                 );
@@ -317,9 +487,6 @@ export const PaywallScreen: React.FC<Props> = ({ navigation }) => {
 
     const useMagicalBg = isOnboarding;
 
-    const annualSelected = annualPackage ? selectedPackage?.identifier === annualPackage.identifier : false;
-    const monthlySelected = monthlyPackage ? selectedPackage?.identifier === monthlyPackage.identifier : false;
-
     const planSection = loadingOfferings ? (
         <View style={styles.loadingBox}>
             <ActivityIndicator size="large" color={Colors.primary} />
@@ -330,35 +497,52 @@ export const PaywallScreen: React.FC<Props> = ({ navigation }) => {
     ) : (
         <>
             <View style={styles.cardsRow}>
-                {/* Annual first; default selection is monthly when available */}
+                {/* Annual plan (Default option) */}
                 <View style={[styles.cardColumn, styles.annualColumn]}>
                     <AnimatedPlanCard
                         isSelected={!!annualPackage && annualSelected}
                         onPress={() => annualPackage && setSelectedPackage(annualPackage)}
                         hero
                     >
-                        <MysticalText variant="body" style={styles.packageTitle}>
-                            {t('paywallYearly')}
-                        </MysticalText>
-                        <Text style={styles.annualPriceMain} maxFontSizeMultiplier={1.08}>
-                            {annualPackage?.product.priceString ?? DEMO_ANNUAL}
-                            <Text style={styles.annualPriceSuffix}>/yr</Text>
-                        </Text>
-                        <Text style={styles.priceMonthlyEquiv} maxFontSizeMultiplier={1.05}>
-                            {annualPackage
-                                ? t('paywallAnnualEquivalentPerMonth').replace(
-                                      '{{price}}',
-                                      formatMonthlyEquivalent(annualPackage),
-                                  )
-                                : `Only ${DEMO_ANNUAL_PER_MO}/month`}
-                        </Text>
-                        {savePercent != null && savePercent > 0 ? (
-                            <View style={styles.savePill}>
-                                <Text style={styles.savePillText}>
-                                    {t('paywallSavePercent').replace('{{n}}', String(savePercent))}
+                        <View style={[styles.cardHeaderRow, isRTL && styles.cardHeaderRowRtl]}>
+                            <MysticalText variant="body" style={styles.packageTitle}>
+                                {t('paywallYearly')}
+                            </MysticalText>
+                            {savePercent != null && savePercent > 0 ? (
+                                <View style={styles.savePill}>
+                                    <Text style={styles.savePillText}>
+                                        {t('paywallSavePercent').replace('{{n}}', String(savePercent))}
+                                    </Text>
+                                </View>
+                            ) : null}
+                        </View>
+                        <View style={[styles.priceInlineRow, isRTL && styles.priceInlineRowRtl]}>
+                            <Text style={[styles.annualPriceMain, styles.ltrText]} maxFontSizeMultiplier={1.08}>
+                                {annualPackage?.product.priceString ?? DEMO_ANNUAL}
+                            </Text>
+                            <Text style={styles.annualPriceSuffix} maxFontSizeMultiplier={1.08}>
+                                {` / ${t('paywallPeriodYear') || 'yr'}`}
+                            </Text>
+                        </View>
+                        {annualPackage ? (
+                            <View style={[styles.annualSubInlineRow, isRTL && styles.annualSubInlineRowRtl]}>
+                                <Text style={[styles.annualTotalSub, styles.ltrText]} maxFontSizeMultiplier={1.05}>
+                                    {formatMonthlyEquivalent(annualPackage)}
+                                </Text>
+                                <Text style={styles.annualTotalSub} maxFontSizeMultiplier={1.05}>
+                                    {` / ${t('paywallPeriodMonth') || 'mo'}`}
                                 </Text>
                             </View>
-                        ) : null}
+                        ) : (
+                            <View style={[styles.annualSubInlineRow, isRTL && styles.annualSubInlineRowRtl]}>
+                                <Text style={[styles.annualTotalSub, styles.ltrText]} maxFontSizeMultiplier={1.05}>
+                                    {DEMO_ANNUAL_PER_MO}
+                                </Text>
+                                <Text style={styles.annualTotalSub} maxFontSizeMultiplier={1.05}>
+                                    {` / ${t('paywallPeriodMonth') || 'mo'}`}
+                                </Text>
+                            </View>
+                        )}
                     </AnimatedPlanCard>
                 </View>
                 {/* Option B: Monthly */}
@@ -372,10 +556,14 @@ export const PaywallScreen: React.FC<Props> = ({ navigation }) => {
                         <MysticalText variant="body" style={styles.packageTitle}>
                             {t('paywallMonthly')}
                         </MysticalText>
-                        <Text style={styles.packagePriceGold} maxFontSizeMultiplier={1.1}>
-                            {monthlyPackage?.product.priceString ?? DEMO_MONTHLY}
-                            <Text style={styles.perMonth}>{t('paywallPricePerMonthSuffix')}</Text>
-                        </Text>
+                        <View style={[styles.priceInlineRow, isRTL && styles.priceInlineRowRtl]}>
+                            <Text style={[styles.packagePriceGold, styles.ltrText]} maxFontSizeMultiplier={1.1}>
+                                {monthlyPackage?.product.priceString ?? DEMO_MONTHLY}
+                            </Text>
+                            <Text style={styles.perMonth} maxFontSizeMultiplier={1.1}>
+                                {` / ${t('paywallPeriodMonth') || 'mo'}`}
+                            </Text>
+                        </View>
                     </AnimatedPlanCard>
                 </View>
             </View>
@@ -388,11 +576,14 @@ export const PaywallScreen: React.FC<Props> = ({ navigation }) => {
     );
 
     const stickyFooter = (
-        <View style={styles.bottomDock}>
+        <View style={[styles.bottomDock, { paddingBottom: bottomPad }]}>
             <LinearGradient
                 colors={['transparent', 'rgba(8, 6, 20, 0.94)', 'rgba(8, 6, 20, 0.98)']}
                 locations={[0, 0.25, 1]}
-                style={styles.bottomDockFade}
+                style={[
+                    styles.bottomDockFade,
+                    { height: (Platform.OS === 'ios' ? 210 : 172) + bottomPad },
+                ]}
                 pointerEvents="none"
             />
             <View style={styles.bottomDockInner}>
@@ -450,13 +641,33 @@ export const PaywallScreen: React.FC<Props> = ({ navigation }) => {
                         {isPurchasing ? (
                             <ActivityIndicator color="#1a1408" size="small" />
                         ) : (
-                            <Text style={styles.ctaLabel} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.82}>
-                                {t('paywallCtaTryFree')}
+                            <Text style={styles.ctaLabel} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.82}>
+                                {isSelectedPackageTrialEligible
+                                    ? t('paywallHybridCtaTryFreeCancel')
+                                    : `${t('continue') || 'Continue'} · \u200E${cleanSelectedPrice}\u200E/${selectedPeriod}`}
                             </Text>
                         )}
                     </LinearGradient>
                 </Pressable>
-                <MysticalText style={styles.trustMini}>{t('paywallTrustLine')}</MysticalText>
+                <View style={styles.ctaSubtextWrap}>
+                    <Text style={[styles.postTrialPriceText, isRTL && styles.rtlText]}>
+                        {isSelectedPackageTrialEligible
+                            ? (t('paywallPostTrialPricing') || '3 days free, then {{price}}/{{period}}')
+                                .replace('{{price}}', `\u200E${cleanSelectedPrice}\u200E`)
+                                .replace('{{period}}', selectedPeriod)
+                                .replace(/\s{2,}/g, ' ')
+                                .trim()
+                            : (annualSelected && annualPackage
+                                ? (t('paywallBilledAnnuallyAt') || 'Billed annually at {{price}}')
+                                      .replace('{{price}}', `\u200E${cleanSelectedPrice}\u200E`)
+                                      .replace(/\s{2,}/g, ' ')
+                                      .trim()
+                                : `${cleanSelectedPrice} / ${selectedPeriod}`.replace(/\s{2,}/g, ' ').trim())}
+                    </Text>
+                    {isSelectedPackageTrialEligible ? (
+                        <MysticalText style={styles.trustMini}>{t('paywallTrustLine')}</MysticalText>
+                    ) : null}
+                </View>
             </View>
         </View>
     );
@@ -479,56 +690,120 @@ export const PaywallScreen: React.FC<Props> = ({ navigation }) => {
                     keyboardShouldPersistTaps="handled"
                 >
                     <View style={[styles.header, isOnboarding && styles.headerOnboardingPaywall]}>
-                        {isOnboarding ? (
-                            <Text style={styles.onboardingHeroTitle} maxFontSizeMultiplier={1.15}>
-                                {t(onboardingHeroTitleKey)}
-                            </Text>
-                        ) : (
-                            <>
-                                <MysticalText variant="h1" style={styles.title}>
-                                    {t('paywallTitle')}
-                                </MysticalText>
-                                <MysticalText style={styles.subtitle}>{t('paywallSubtitle')}</MysticalText>
-                            </>
-                        )}
+                        <MysticalText variant="h1" style={styles.hybridTitle}>
+                            {hybridHeaderTitle}
+                        </MysticalText>
                     </View>
 
                     <View style={styles.features}>
-                        {isOnboarding
-                            ? onboardingPaywallFeatures.map((item, idx) => {
-                                  const title = t(item.titleKey);
-                                  const subtitle = t(item.subtitleKey);
-                                  return (
-                                      <View key={`${item.titleKey}-${idx}`} style={styles.obFeatureRow}>
-                                          <View style={styles.checkGoldRing}>
-                                              <Check color={Colors.primary} size={16} strokeWidth={2.8} />
-                                          </View>
-                                          <View style={styles.obFeatureTextCol}>
-                                              <Text style={styles.obFeatureTitle} maxFontSizeMultiplier={1.12}>
-                                                  {title}
-                                              </Text>
-                                              {subtitle ? (
-                                                  <Text style={styles.obFeatureSub} maxFontSizeMultiplier={1.1}>
-                                                      {subtitle}
-                                                  </Text>
-                                              ) : null}
-                                          </View>
-                                      </View>
-                                  );
-                              })
-                            : PAYWALL_FEATURES.map((key) => (
-                                  <View key={key} style={styles.featureRow}>
-                                      <CheckCircle2 color={Colors.primary} size={20} style={styles.check} />
-                                      <MysticalText variant="body" style={styles.featureText}>
-                                          {t(key)}
-                                      </MysticalText>
-                                  </View>
-                              ))}
+                        {hybridFeatureKeys.map((key) => (
+                            <View key={key} style={[styles.featureRow, isRTL && styles.featureRowRtl]}>
+                                <Sparkles color={Colors.primary} size={22} style={styles.featureIcon} />
+                                <MysticalText variant="body" style={styles.featureText}>
+                                    {t(key)}
+                                </MysticalText>
+                            </View>
+                        ))}
                     </View>
 
-                    <View style={styles.planPushSpacer} />
+                    {isUserTrialEligible ? (
+                        <View style={styles.timelineCard}>
+                            <MysticalText variant="caption" style={styles.timelineHeading}>
+                                {t('paywallHybridTimelineHeading')}
+                            </MysticalText>
+                            <View style={styles.timelineSteps}>
+                                {TIMELINE_STEP_KEYS.map((stepKey, index) => (
+                                    <View
+                                        key={stepKey}
+                                        style={[styles.timelineStepBlock, isRTL && styles.timelineStepBlockRtl]}
+                                    >
+                                        <View style={styles.timelineRail}>
+                                            <View style={styles.timelineDot} />
+                                            {index < TIMELINE_STEP_KEYS.length - 1 ? (
+                                                <View style={styles.timelineConnector} />
+                                            ) : null}
+                                        </View>
+                                        <MysticalText variant="body" style={styles.timelineStepText}>
+                                            {t(stepKey)}
+                                        </MysticalText>
+                                    </View>
+                                ))}
+                            </View>
+                            <View style={[styles.timelineContinuationWrap, isRTL && styles.timelineContinuationWrapRtl]}>
+                                <Sparkles size={14} color={Colors.primary} style={styles.timelineContinuationIcon} />
+                                <MysticalText variant="caption" style={styles.timelineContinuationText}>
+                                    {t('paywallPathContinuation')}
+                                </MysticalText>
+                            </View>
+                        </View>
+                    ) : hasStartedPath ? (
+                        /* Case A: Started path progress card */
+                        <View style={styles.timelineCard}>
+                            <MysticalText variant="caption" style={styles.timelineHeading}>
+                                {t('paywallPathProgressHeading')}
+                            </MysticalText>
+                            <View style={[styles.progressContentRow, isRTL && styles.progressContentRowRtl]}>
+                                <Sparkles size={18} color={Colors.primary} style={styles.progressIcon} />
+                                <Text style={[styles.progressTextMain, isRTL && styles.rtlText]}>
+                                    {progressText}
+                                </Text>
+                            </View>
+                            <View style={styles.progressBarTrack}>
+                                <View
+                                    style={[
+                                        styles.progressBarFill,
+                                        { width: `${Math.min(100, Math.max(6, Math.round((completedCount / 30) * 100)))}%` },
+                                    ]}
+                                />
+                            </View>
+                            <View style={[styles.timelineContinuationWrap, isRTL && styles.timelineContinuationWrapRtl]}>
+                                <Sparkles size={14} color={Colors.primary} style={styles.timelineContinuationIcon} />
+                                <View style={styles.nextStageTextCol}>
+                                    <Text style={[styles.nextStageTitle, isRTL && styles.rtlText]}>
+                                        {`${t('paywallPathNextStage')}: ${nextStageName}`}
+                                    </Text>
+                                    <Text style={[styles.nextStagePurpose, isRTL && styles.rtlText]}>
+                                        {nextStagePurpose}
+                                    </Text>
+                                </View>
+                            </View>
+                        </View>
+                    ) : (
+                        /* Case B: Four path stages card */
+                        <View style={styles.timelineCard}>
+                            <MysticalText variant="caption" style={styles.timelineHeading}>
+                                {t('paywallPathStagesHeading')}
+                            </MysticalText>
+                            <View style={styles.stagesList}>
+                                {(['clarity', 'release', 'action', 'integration'] as PathStage[]).map((stageKey, idx) => {
+                                    const stage = PATH_STAGES[stageKey];
+                                    const stageName = t(stage.nameKey) || stage.defaultName;
+                                    const stagePurpose = t(stage.purposeKey) || stage.defaultPurpose;
+                                    return (
+                                        <View key={stageKey} style={[styles.stageItemRow, isRTL && styles.stageItemRowRtl]}>
+                                            <View style={styles.stageNumberCircle}>
+                                                <Text style={styles.stageNumberText}>{idx + 1}</Text>
+                                            </View>
+                                            <View style={[styles.stageTextCol, isRTL && styles.stageTextColRtl]}>
+                                                <Text style={[styles.stageNameHeading, isRTL && styles.rtlText]}>
+                                                    {stageName}
+                                                </Text>
+                                                <Text style={[styles.stagePurposeSubtitle, isRTL && styles.rtlText]}>
+                                                    {stagePurpose}
+                                                </Text>
+                                            </View>
+                                        </View>
+                                    );
+                                })}
+                            </View>
+                        </View>
+                    )}
 
+                    <MysticalText variant="caption" style={styles.choosePlanLabel}>
+                        {t('paywallHybridChoosePlan')}
+                    </MysticalText>
                     <View style={styles.planSectionWrap}>{planSection}</View>
+                    <View style={styles.planPushSpacer} />
                 </ScrollView>
             </KeyboardAvoidingView>
 
@@ -542,7 +817,7 @@ export const PaywallScreen: React.FC<Props> = ({ navigation }) => {
                         return;
                     }
                     if (isOnboarding) {
-                        navigation.replace('Analysis');
+                        navigation.replace('Analysis', {});
                     }
                 }}
                 hitSlop={{ top: 16, bottom: 16, left: 16, right: 16 }}
@@ -613,106 +888,135 @@ const styles = StyleSheet.create({
         marginBottom: 14,
     },
     headerOnboardingPaywall: {
-        marginBottom: 20,
-    },
-    onboardingHeroTitle: {
-        color: '#faf8ff',
-        fontSize: 26,
-        lineHeight: 32,
-        textAlign: 'center',
-        fontWeight: '500',
-        paddingHorizontal: 8,
-        ...Platform.select({
-            ios: { fontFamily: 'Georgia' },
-            android: { fontFamily: 'serif' },
-        }),
+        marginBottom: 16,
     },
     title: {
         color: Colors.text,
         textAlign: 'center',
         marginBottom: 10,
     },
-    subtitle: {
-        color: Colors.textSecondary,
+    hybridTitle: {
+        color: Colors.text,
         textAlign: 'center',
-        fontSize: 16,
-        fontWeight: '600',
-        lineHeight: 24,
-        paddingHorizontal: 10,
-        marginTop: 6,
-        opacity: 0.92,
+        marginBottom: 4,
+        paddingHorizontal: 4,
+        lineHeight: 30,
+        fontSize: 22,
+        fontWeight: '800',
     },
     features: {
-        marginTop: 6,
-        marginBottom: 12,
+        marginTop: 4,
+        marginBottom: 6,
     },
     featureRow: {
         flexDirection: 'row',
-        alignItems: 'center',
-        marginBottom: 13,
+        alignItems: 'flex-start',
+        marginBottom: 14,
     },
-    check: {
-        marginRight: 12,
+    featureRowRtl: {
+        flexDirection: 'row-reverse',
+    },
+    featureIcon: {
+        marginEnd: 12,
+        marginTop: 2,
         flexShrink: 0,
     },
     featureText: {
         color: Colors.text,
         flex: 1,
         fontSize: 15,
+        lineHeight: 22,
     },
-    obFeatureRow: {
+    timelineCard: {
+        marginTop: 10,
+        marginBottom: 20,
+        paddingVertical: 16,
+        paddingHorizontal: 14,
+        borderRadius: 16,
+        backgroundColor: 'rgba(255,255,255,0.05)',
+        borderWidth: 1,
+        borderColor: 'rgba(212, 175, 55, 0.22)',
+        borderStartWidth: 3,
+        borderStartColor: 'rgba(212, 175, 55, 0.75)',
+    },
+    timelineStepBlockRtl: {
+        flexDirection: 'row-reverse',
+    },
+    timelineHeading: {
+        color: Colors.primary,
+        fontWeight: '800',
+        fontSize: 13,
+        letterSpacing: 0.6,
+        textTransform: 'uppercase',
+        textAlign: 'center',
+        marginBottom: 14,
+    },
+    timelineSteps: {
+        gap: 0,
+    },
+    timelineStepBlock: {
         flexDirection: 'row',
-        alignItems: 'flex-start',
-        marginBottom: 12,
-        gap: 14,
+        alignItems: 'stretch',
+        gap: 12,
     },
-    checkGoldRing: {
-        width: 30,
-        height: 30,
-        borderRadius: 15,
-        borderWidth: 2,
-        borderColor: Colors.primary,
-        backgroundColor: 'rgba(212, 175, 55, 0.14)',
+    timelineRail: {
+        width: 26,
         alignItems: 'center',
-        justifyContent: 'center',
-        marginTop: 1,
-        shadowColor: Colors.primary,
-        shadowOffset: { width: 0, height: 0 },
-        shadowOpacity: 0.35,
-        shadowRadius: 6,
-        ...Platform.select({
-            android: { elevation: 3 },
-        }),
     },
-    obFeatureTextCol: {
+    timelineDot: {
+        width: 10,
+        height: 10,
+        borderRadius: 5,
+        backgroundColor: Colors.primary,
+        marginTop: 5,
+    },
+    timelineConnector: {
+        width: 2,
         flex: 1,
+        minHeight: 14,
+        marginTop: 2,
+        backgroundColor: 'rgba(212, 175, 55, 0.35)',
+    },
+    timelineStepText: {
+        flex: 1,
+        color: Colors.text,
+        fontSize: 14,
+        lineHeight: 21,
         paddingTop: 1,
     },
-    obFeatureTitle: {
-        color: 'rgba(252, 250, 255, 0.98)',
-        fontSize: 16,
-        lineHeight: 22,
-        fontWeight: '700',
-        marginBottom: 5,
-        letterSpacing: 0.15,
-        ...Platform.select({
-            ios: { fontFamily: 'Avenir Next' },
-            android: { fontFamily: 'sans-serif' },
-        }),
+    timelineContinuationWrap: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: 8,
+        marginTop: 14,
+        paddingTop: 12,
+        borderTopWidth: 1,
+        borderTopColor: 'rgba(212, 175, 55, 0.16)',
     },
-    obFeatureSub: {
-        color: 'rgba(148, 156, 178, 0.95)',
-        fontSize: 14,
-        lineHeight: 20,
-        fontWeight: '400',
-        ...Platform.select({
-            ios: { fontFamily: 'Avenir Next' },
-            android: { fontFamily: 'sans-serif' },
-        }),
+    timelineContinuationWrapRtl: {
+        flexDirection: 'row-reverse',
+    },
+    timelineContinuationIcon: {
+        opacity: 0.9,
+    },
+    timelineContinuationText: {
+        flex: 1,
+        color: 'rgba(255, 255, 255, 0.8)',
+        fontSize: 12.5,
+        lineHeight: 18,
+        fontWeight: '500',
+    },
+    choosePlanLabel: {
+        textAlign: 'center',
+        color: Colors.textSecondary,
+        fontSize: 13,
+        fontWeight: '700',
+        marginBottom: 10,
+        letterSpacing: 0.3,
     },
     planPushSpacer: {
         flexGrow: 1,
-        minHeight: 6,
+        minHeight: 8,
     },
     planSectionWrap: {
         marginBottom: 0,
@@ -757,16 +1061,25 @@ const styles = StyleSheet.create({
         justifyContent: 'flex-start',
         paddingTop: 12,
     },
+    cardHeaderRow: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        justifyContent: 'space-between',
+        marginBottom: 2,
+    },
+    cardHeaderRowRtl: {
+        flexDirection: 'row-reverse',
+    },
     packageTitle: {
         color: Colors.text,
-        marginBottom: 4,
+        marginBottom: 2,
         fontSize: 14,
         fontWeight: '700',
     },
     annualPriceMain: {
         color: Colors.primary,
         fontWeight: '800',
-        fontSize: 15,
+        fontSize: 16,
         marginTop: 0,
     },
     annualPriceSuffix: {
@@ -774,34 +1087,162 @@ const styles = StyleSheet.create({
         fontWeight: '600',
         fontSize: 12,
     },
+    annualTotalSub: {
+        color: 'rgba(200, 206, 220, 0.85)',
+        fontWeight: '500',
+        fontSize: 11,
+        lineHeight: 14,
+    },
+    annualTotalSubRtl: {
+        textAlign: 'right',
+    },
+    annualSubInlineRow: {
+        flexDirection: 'row',
+        alignItems: 'baseline',
+        marginTop: 2,
+    },
+    annualSubInlineRowRtl: {
+        flexDirection: 'row-reverse',
+    },
+    progressContentRow: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: 10,
+        marginBottom: 10,
+    },
+    progressContentRowRtl: {
+        flexDirection: 'row-reverse',
+    },
+    progressIcon: {
+        flexShrink: 0,
+    },
+    progressTextMain: {
+        flex: 1,
+        color: Colors.text,
+        fontSize: 14,
+        lineHeight: 20,
+        fontWeight: '600',
+    },
+    progressBarTrack: {
+        height: 5,
+        borderRadius: 3,
+        backgroundColor: 'rgba(255, 255, 255, 0.1)',
+        overflow: 'hidden',
+        marginBottom: 8,
+    },
+    progressBarFill: {
+        height: '100%',
+        borderRadius: 3,
+        backgroundColor: Colors.primary,
+    },
+    nextStageTextCol: {
+        flex: 1,
+    },
+    nextStageTitle: {
+        color: Colors.primary,
+        fontSize: 12.5,
+        fontWeight: '700',
+        marginBottom: 2,
+    },
+    nextStagePurpose: {
+        color: 'rgba(200, 206, 220, 0.85)',
+        fontSize: 12,
+        lineHeight: 16,
+    },
+    stagesList: {
+        gap: 12,
+        marginTop: 2,
+    },
+    stageItemRow: {
+        flexDirection: 'row',
+        alignItems: 'flex-start',
+        gap: 12,
+    },
+    stageItemRowRtl: {
+        flexDirection: 'row-reverse',
+    },
+    stageNumberCircle: {
+        width: 22,
+        height: 22,
+        borderRadius: 11,
+        backgroundColor: 'rgba(212, 175, 55, 0.18)',
+        borderWidth: 1,
+        borderColor: Colors.primary,
+        alignItems: 'center',
+        justifyContent: 'center',
+        marginTop: 1,
+    },
+    stageNumberText: {
+        color: Colors.primary,
+        fontSize: 11,
+        fontWeight: '800',
+    },
+    stageTextCol: {
+        flex: 1,
+    },
+    stageTextColRtl: {
+        alignItems: 'flex-end',
+    },
+    stageNameHeading: {
+        color: Colors.text,
+        fontSize: 14,
+        fontWeight: '700',
+        marginBottom: 2,
+    },
+    stagePurposeSubtitle: {
+        color: 'rgba(200, 206, 220, 0.85)',
+        fontSize: 12.5,
+        lineHeight: 17,
+    },
     packagePriceGold: {
         color: Colors.primary,
         fontWeight: '700',
-        fontSize: 15,
+        fontSize: 16,
+        marginTop: 0,
+    },
+    priceInlineRow: {
+        flexDirection: 'row',
+        alignItems: 'baseline',
+    },
+    priceInlineRowRtl: {
+        flexDirection: 'row-reverse',
+    },
+    ltrText: {
+        writingDirection: 'ltr',
+    },
+    ctaSubtextWrap: {
+        alignItems: 'center',
+        marginTop: 6,
+        gap: 2,
+    },
+    postTrialPriceText: {
+        fontSize: 12,
+        fontWeight: '700',
+        color: Colors.primary,
+        textAlign: 'center',
+        letterSpacing: 0.2,
+    },
+    rtlText: {
+        textAlign: 'right',
     },
     perMonth: {
         color: 'rgba(200, 206, 220, 0.85)',
         fontWeight: '500',
         fontSize: 12,
     },
-    priceMonthlyEquiv: {
-        color: '#f4e4a8',
-        fontWeight: '800',
-        fontSize: 12,
-        marginTop: 4,
-    },
     savePill: {
-        marginTop: 5,
-        alignSelf: 'flex-start',
-        backgroundColor: 'rgba(212, 175, 55, 0.2)',
+        backgroundColor: 'rgba(212, 175, 55, 0.22)',
         paddingHorizontal: 6,
-        paddingVertical: 3,
+        paddingVertical: 2,
         borderRadius: 6,
+        borderWidth: 1,
+        borderColor: 'rgba(212, 175, 55, 0.4)',
     },
     savePillText: {
         color: Colors.primary,
         fontWeight: '800',
         fontSize: 10,
+        letterSpacing: 0.2,
     },
     noPackages: {
         color: Colors.textSecondary,
@@ -826,7 +1267,7 @@ const styles = StyleSheet.create({
     },
     bottomDockInner: {
         paddingTop: 8,
-        paddingBottom: 10,
+        paddingBottom: 6,
     },
     dockLinksBlock: {
         width: '100%',

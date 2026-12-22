@@ -3,7 +3,7 @@
     "name": "Echoes",
     "slug": "numerologiaai",
     "owner": "kretay",
-    "version": "1.1.4",
+    "version": "1.2.0",
     "orientation": "portrait",
     "icon": "./assets/numrologyAI_logo.png",
     "userInterfaceStyle": "light",
@@ -33,6 +33,24 @@
       "favicon": "./assets/favicon.png"
     },
     "plugins": [
+      [
+        "expo-build-properties",
+        {
+          "ios": {
+            "extraPods": [
+              {
+                "name": "TikTokBusinessSDK",
+                "version": "~> 1.6.1",
+                "modular_headers": true
+              }
+            ]
+          },
+          "android": {
+            "extraProguardRules": "-keep class com.tiktok.** { *; }\n-keep class com.android.billingclient.api.** { *; }\n-keep class androidx.lifecycle.** { *; }\n-keep class com.android.installreferrer.** { *; }"
+          }
+        }
+      ],
+      "./plugins/withTikTokIosPods.js",
       "@react-native-community/datetimepicker",
       "expo-localization",
       [
@@ -53,7 +71,8 @@
           "advertiserIDCollectionEnabled": true,
           "iosUserTrackingPermission": "We use this identifier to measure installs from ads and improve campaign performance."
         }
-      ]
+      ],
+      "expo-build-properties"
     ],
     "extra": {
       "eas": {

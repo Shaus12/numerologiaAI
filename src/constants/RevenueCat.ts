@@ -9,8 +9,6 @@ export const RevenueCatConfig = {
      */
     androidApiKey: 'goog_RcWNrNzLjAQCXUHFrsNElNZjTBd',
     entitlementId: 'NumerologiaAI Pro',
-    alternativeIds: ['monthly', 'yearly', 'numerologia_pro'],
-    offeringId: 'default',
 };
 
 /** True if Android is still using the placeholder key (offerings won't load, purchases won't work). */

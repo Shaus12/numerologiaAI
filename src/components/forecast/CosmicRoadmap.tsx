@@ -1,11 +1,12 @@
-import React, { useEffect, useRef, useMemo } from 'react';
-import { View, StyleSheet, ScrollView, Animated } from 'react-native';
+import React, { useEffect, useRef, useMemo, useState } from 'react';
+import { View, StyleSheet, ScrollView, Animated, TouchableOpacity } from 'react-native';
 import { MysticalText } from '../ui/MysticalText';
 import { Colors } from '../../constants/Colors';
 import { Compass, Star } from 'lucide-react-native';
 import { NumerologyEngine } from '../../utils/numerology';
 import { PersonalYearInsights } from '../../data/forecastData';
 import { useSettings } from '../../context/SettingsContext';
+import { ScoreExplanationModal } from '../shared/ScoreExplanationModal';
 
 interface CosmicRoadmapProps {
     birthdate?: string;
@@ -43,14 +44,25 @@ const ProgressBar = ({ score, color, isRtl }: { score: number, color: string, is
 };
 
 export const CosmicRoadmap: React.FC<CosmicRoadmapProps> = ({ birthdate, lifePathNumber }) => {
-    const { t, language, textDirection } = useSettings();
-    const isRtl = textDirection === 'rtl';
+    const { t, language, isRTL } = useSettings();
+    const isRtl = isRTL;
+
+    const [selectedYearData, setSelectedYearData] = useState<{
+        year: number;
+        py: number;
+        harmony: number;
+    } | null>(null);
 
     const lpn = useMemo(() => {
         if (lifePathNumber) return lifePathNumber;
         if (birthdate) return NumerologyEngine.calculateLifePath(birthdate);
         return 1; // Fallback
     }, [birthdate, lifePathNumber]);
+
+    const harmonyBreakdown = useMemo(() => {
+        if (!selectedYearData) return null;
+        return NumerologyEngine.getHarmonyScoreBreakdown(lpn, selectedYearData.py, t);
+    }, [lpn, selectedYearData, t]);
 
     const years = [2025, 2026, 2027];
     const zodiacMap: Record<number, string> = {
@@ -96,10 +108,17 @@ export const CosmicRoadmap: React.FC<CosmicRoadmapProps> = ({ birthdate, lifePat
                                 <MysticalText variant="h2" style={[styles.yearText, { textAlign: isRtl ? 'right' : 'left' }]}>{data.year}</MysticalText>
                                 <MysticalText style={[styles.zodiacText, { textAlign: isRtl ? 'right' : 'left' }]}>{data.zodiac}</MysticalText>
                             </View>
-                            <View style={styles.scoreBadge}>
-                                <MysticalText style={[styles.scoreText, { color: data.color }]}>{data.harmony}%</MysticalText>
+                            <TouchableOpacity
+                                style={styles.scoreBadge}
+                                activeOpacity={0.75}
+                                onPress={() => setSelectedYearData({ year: data.year, py: data.py, harmony: data.harmony })}
+                            >
+                                <View style={[styles.scoreRow, { flexDirection: isRtl ? 'row-reverse' : 'row' }]}>
+                                    <MysticalText style={[styles.scoreText, { color: data.color }]}>{data.harmony}%</MysticalText>
+                                    <MysticalText style={styles.infoIndicator}>ⓘ</MysticalText>
+                                </View>
                                 <MysticalText style={styles.scoreLabel}>{t('harmonyScoreLabel') || 'התאמה'}</MysticalText>
-                            </View>
+                            </TouchableOpacity>
                         </View>
 
                         <ProgressBar score={data.harmony} color={data.color} isRtl={isRtl} />
@@ -136,6 +155,37 @@ export const CosmicRoadmap: React.FC<CosmicRoadmapProps> = ({ birthdate, lifePat
                     <MysticalText style={styles.dailyDesc}>{t('roadmapDescTomorrow') || 'זמן למשפחה'}</MysticalText>
                 </View>
             </View>
+
+            {harmonyBreakdown && selectedYearData && (
+                <ScoreExplanationModal
+                    visible={selectedYearData !== null}
+                    onClose={() => setSelectedYearData(null)}
+                    title={`${selectedYearData.year} ${t('scoreExplainTitleHarmony') || 'Harmony Calculation'}`}
+                    score={harmonyBreakdown.score}
+                    tierLabel={harmonyBreakdown.tierLabel}
+                    formula={`LP ${harmonyBreakdown.lifePath} × PY ${harmonyBreakdown.personalYear}`}
+                    items={[
+                        {
+                            label: t('scoreExplainLifePath') || 'Life Path',
+                            value: harmonyBreakdown.lifePath,
+                        },
+                        {
+                            label: t('scoreExplainPersonalYear') || 'Personal Year',
+                            value: harmonyBreakdown.personalYear,
+                        },
+                        {
+                            label: t('scoreExplainBaseResonance') || 'Base Harmonic Affinity',
+                            value: `${harmonyBreakdown.baseScore}%`,
+                        },
+                        {
+                            label: t('scoreExplainModulation') || 'Harmonic Shift',
+                            value: `${harmonyBreakdown.harmonicOffset >= 0 ? '+' : ''}${harmonyBreakdown.harmonicOffset}%`,
+                            positive: harmonyBreakdown.harmonicOffset > 0 ? true : harmonyBreakdown.harmonicOffset < 0 ? false : null,
+                        },
+                    ]}
+                    explanation={harmonyBreakdown.explanation}
+                />
+            )}
         </ScrollView>
     );
 };
@@ -201,6 +251,18 @@ const styles = StyleSheet.create({
     },
     scoreBadge: {
         alignItems: 'center',
+        padding: 4,
+        borderRadius: 8,
+    },
+    scoreRow: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: 3,
+    },
+    infoIndicator: {
+        fontSize: 11,
+        color: 'rgba(255,255,255,0.4)',
+        marginTop: -6,
     },
     scoreText: {
         fontSize: 22,

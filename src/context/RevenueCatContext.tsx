@@ -3,11 +3,13 @@ import { InteractionManager, Platform } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import Purchases, { CustomerInfo, PurchasesPackage, LOG_LEVEL } from 'react-native-purchases';
 import { RevenueCatConfig } from '../constants/RevenueCat';
+import { usePathStore, resolveCurrentBranch } from '../../store/pathStore';
 
 const IS_PRO_CACHE_KEY = 'rc_is_pro_cached';
 
 interface RevenueCatContextType {
     isPro: boolean;
+    hasBillingIssue: boolean;
     isLoading: boolean;
     purchasePackage: (pack: PurchasesPackage) => Promise<void>;
     restorePurchases: () => Promise<CustomerInfo | null>;
@@ -25,14 +27,19 @@ export const useRevenueCat = () => {
     return context;
 };
 
-/** True only when the app’s Pro entitlement (or configured alternative ids) is active — not merely “any” entitlement or subscription. */
+/** True only when the app’s Pro entitlement ("NumerologiaAI Pro") is active. */
 export function computeIsPro(info: CustomerInfo | null): boolean {
     if (!info?.entitlements) return false;
 
     const active = info.entitlements.active || {};
-    if (active[RevenueCatConfig.entitlementId] !== undefined) return true;
-    if (RevenueCatConfig.alternativeIds?.some((id) => active[id] !== undefined)) return true;
-    return false;
+    return active[RevenueCatConfig.entitlementId] !== undefined;
+}
+
+/** True when customer info indicates a billing issue (e.g. payment retry / grace period state). */
+export function computeHasBillingIssue(info: CustomerInfo | null): boolean {
+    if (!info?.entitlements) return false;
+    const all = Object.values(info.entitlements.all || {});
+    return all.some((ent) => ent.billingIssueDetectedAt !== null && (ent.isActive || ent.willRenew));
 }
 
 async function ensureConfigured(): Promise<boolean> {
@@ -52,6 +59,7 @@ async function ensureConfigured(): Promise<boolean> {
 
 export const RevenueCatProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
     const [isPro, setIsPro] = useState(false);
+    const [hasBillingIssue, setHasBillingIssue] = useState(false);
     const [isLoading, setIsLoading] = useState(true);
     const configuredRef = useRef(false);
 
@@ -63,12 +71,42 @@ export const RevenueCatProvider: React.FC<{ children: ReactNode }> = ({ children
         });
     }, []);
 
+    const updateCustomerStatus = useCallback((info: CustomerInfo | null) => {
+        if (!info) return;
+        const activePro = computeIsPro(info);
+        updateIsPro(activePro);
+        setHasBillingIssue(computeHasBillingIssue(info));
+
+        // Start the path for existing subscribers on app launch & CustomerInfo update
+        if (activePro && !usePathStore.getState().isStarted) {
+            resolveCurrentBranch()
+                .then((branch) => {
+                    if (!usePathStore.getState().isStarted) {
+                        usePathStore.getState().startPath(branch);
+                    }
+                })
+                .catch(() => {});
+        }
+    }, [updateIsPro]);
+
+    useEffect(() => {
+        if (isPro && !usePathStore.getState().isStarted) {
+            resolveCurrentBranch()
+                .then((branch) => {
+                    if (!usePathStore.getState().isStarted) {
+                        usePathStore.getState().startPath(branch);
+                    }
+                })
+                .catch(() => {});
+        }
+    }, [isPro]);
+
     useEffect(() => {
         let cancelled = false;
         let listenerAdded = false;
 
         const updateListener = (info: CustomerInfo) => {
-            if (!cancelled) updateIsPro(computeIsPro(info));
+            if (!cancelled) updateCustomerStatus(info);
         };
 
         /**
@@ -86,7 +124,7 @@ export const RevenueCatProvider: React.FC<{ children: ReactNode }> = ({ children
                 const info = await Purchases.getCustomerInfo();
                 if (cancelled) return;
                 if (info) {
-                    updateIsPro(computeIsPro(info));
+                    updateCustomerStatus(info);
                 }
 
                 try {
@@ -113,30 +151,30 @@ export const RevenueCatProvider: React.FC<{ children: ReactNode }> = ({ children
                 } catch (_) {}
             }
         };
-    }, [updateIsPro]);
+    }, [updateCustomerStatus]);
 
     const purchasePackage = useCallback(async (pack: PurchasesPackage) => {
         if (!configuredRef.current) await ensureConfigured();
         try {
             const { customerInfo: info } = await Purchases.purchasePackage(pack);
-            if (info) updateIsPro(computeIsPro(info));
+            if (info) updateCustomerStatus(info);
         } catch (e: any) {
             console.error('Purchase error:', e);
             throw e;
         }
-    }, [updateIsPro]);
+    }, [updateCustomerStatus]);
 
     const restorePurchases = useCallback(async () => {
         if (!configuredRef.current) await ensureConfigured();
         try {
             const info = await Purchases.restorePurchases();
-            if (info) updateIsPro(computeIsPro(info));
+            if (info) updateCustomerStatus(info);
             return info;
         } catch (e) {
             console.error('Restore error:', e);
             return null;
         }
-    }, [updateIsPro]);
+    }, [updateCustomerStatus]);
 
     const presentPaywall = useCallback(async (): Promise<boolean> => {
         if (!configuredRef.current) await ensureConfigured();
@@ -150,16 +188,15 @@ export const RevenueCatProvider: React.FC<{ children: ReactNode }> = ({ children
         try {
             const info = await Purchases.getCustomerInfo();
             if (info) {
-                const pro = computeIsPro(info);
-                updateIsPro(pro);
-                return pro;
+                updateCustomerStatus(info);
+                return computeIsPro(info);
             }
             return false;
         } catch (e) {
             console.error('Error refreshing customer info after paywall:', e);
             return false;
         }
-    }, [updateIsPro]);
+    }, [updateCustomerStatus]);
 
     const presentCustomerCenter = useCallback(async () => {
         if (!configuredRef.current) await ensureConfigured();
@@ -173,12 +210,13 @@ export const RevenueCatProvider: React.FC<{ children: ReactNode }> = ({ children
 
     const contextValue = useMemo(() => ({
         isPro,
+        hasBillingIssue,
         isLoading,
         purchasePackage,
         restorePurchases,
         presentPaywall,
         presentCustomerCenter,
-    }), [isPro, isLoading, purchasePackage, restorePurchases, presentPaywall, presentCustomerCenter]);
+    }), [isPro, hasBillingIssue, isLoading, purchasePackage, restorePurchases, presentPaywall, presentCustomerCenter]);
 
     return (
         <RevenueCatContext.Provider value={contextValue}>
